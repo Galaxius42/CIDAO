@@ -17,7 +17,7 @@ test('tableau de bord enseignant avec données fictives', async ({ page }) => {
 
 test('éditeur nodal : modifier une réplique et enregistrer une nouvelle version', async ({ page, request }) => {
   await page.goto('/#/content');
-  await expect(page.getByTestId('pack-version')).toHaveText('v1.4.0');
+  await expect(page.getByTestId('pack-version')).toHaveText('v1.5.0');
   await page.getByTestId('edit-dialogue-leo').click();
   const flow = page.getByTestId('flow');
   await expect(flow.locator('.react-flow__node')).toHaveCount(9);
@@ -34,7 +34,7 @@ test('éditeur nodal : modifier une réplique et enregistrer une nouvelle versio
   // Le contenu servi par l'API a bien changé et le pack est versionné.
   const pack = await (await request.get('/api/packs/academie-elementa')).json();
   expect(pack.dialogues.leo.nodes.avant.text).toContain('elle a une mission pour toi');
-  expect(pack.manifest.version).toBe('1.4.1');
+  expect(pack.manifest.version).toBe('1.5.1');
 });
 
 test('création sans programmation à partir d’un modèle', async ({ page }) => {
@@ -75,9 +75,44 @@ test('balance des réactions : ajouter une équation avec aperçu de la solution
   await page.screenshot({ path: 'test-results/screens/12-studio-balance.png', fullPage: true });
 
   await page.getByTestId('save-minigame').click();
-  await expect(page.getByTestId('minigame-saved')).toContainText('1.0.1');
+  await expect(page.getByTestId('minigame-saved')).toContainText('1.1.1');
   const pack = await (await page.request.get('/api/packs/academie-elementa')).json();
   const added = pack.minigames['balance-reactions'].targets[4];
   expect(added.id).toBe('synthese-de-l-ammoniac');
   expect(added.reactants.map((s: { formula: string }) => s.formula)).toEqual(['N2', 'H2']);
+});
+
+test('épreuve expert : le professeur règle chrono, essais et nombre de questions', async ({ page }) => {
+  await page.goto('/#/content');
+  await page.getByTestId('edit-minigame-echelle-ph').click();
+  const form = page.getByTestId('expert-form');
+  await expect(form).toBeVisible();
+  await expect(page.getByTestId('expert-enabled')).toBeChecked();
+
+  // Chrono : temps total de 90 s.
+  await page.getByTestId('expert-timer-mode').click();
+  await page.getByRole('option', { name: "Temps total de l'épreuve" }).click();
+  await page.getByTestId('expert-timer-seconds').fill('90');
+  // Essais illimités.
+  await page.getByTestId('expert-attempts').click();
+  await page.getByRole('option', { name: 'Illimités' }).click();
+  // Plus de questions que de cibles : refusé par le serveur (références croisées).
+  await page.getByTestId('expert-questions').fill('40');
+  await page.getByTestId('save-minigame').click();
+  await expect(page.getByTestId('minigame-issues')).toContainText('questions');
+  await page.getByTestId('expert-questions').fill('3');
+  await form.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${SHOTS}/13-studio-expert.png` });
+  await page.getByTestId('save-minigame').click();
+  await expect(page.getByTestId('minigame-saved')).toBeVisible();
+
+  const pack = await (await page.request.get('/api/packs/academie-elementa')).json();
+  expect(pack.minigames['echelle-ph'].expert).toMatchObject({ questions: 3, attempts: null, timer: { mode: 'total', seconds: 90 } });
+
+  // Désactiver l'épreuve : le bloc disparaît du contenu.
+  await page.getByTestId('expert-enabled').click();
+  await page.getByTestId('save-minigame').click();
+  await expect(page.getByTestId('minigame-saved')).toBeVisible();
+  const after = await (await page.request.get('/api/packs/academie-elementa')).json();
+  expect(after.minigames['echelle-ph'].expert).toBeUndefined();
 });

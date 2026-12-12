@@ -7,8 +7,9 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBackRounded';
 import SaveIcon from '@mui/icons-material/SaveRounded';
 import AddIcon from '@mui/icons-material/AddRounded';
 import DeleteIcon from '@mui/icons-material/DeleteOutlineRounded';
-import { ELEMENTS, elementBySymbol, MINIGAME_KIND_LABEL, minigameSchema, minigameTargets, type AtomBuilderConfig, type MinigameConfig } from '@elementa/core';
+import { ELEMENTS, elementBySymbol, MINIGAME_KIND_LABEL, minigameSchema, minigameTargets, type AtomBuilderConfig, type Badge, type MinigameConfig } from '@elementa/core';
 import { EquationForm } from './EquationForm';
+import { ExpertForm } from './ExpertForm';
 import { IonTestsForm, PeriodicTableForm, PhScaleForm, StateChangesForm } from './LabForms';
 import { api, ApiError, PACK_ID } from '../api';
 
@@ -17,9 +18,11 @@ export function MinigameEditor({ minigameId, onBack }: { minigameId: string; onB
   const [cfg, setCfg] = useState<MinigameConfig | null>(null);
   const [issues, setIssues] = useState<string[]>([]);
   const [saved, setSaved] = useState<string | null>(null);
+  const [badges, setBadges] = useState<Record<string, Badge>>({});
 
   useEffect(() => {
     api.pack(PACK_ID).then((p) => {
+      setBadges(p.badges);
       const m = p.minigames[minigameId];
       if (m) setCfg(structuredClone(m));
       else setIssues([`Mini-jeu « ${minigameId} » introuvable`]);
@@ -55,6 +58,7 @@ export function MinigameEditor({ minigameId, onBack }: { minigameId: string; onB
       </Stack>
       {issues.length > 0 && <Alert severity="error" data-testid="minigame-issues"><ul style={{ margin: 0, paddingLeft: 16 }}>{issues.map((i) => <li key={i}>{i}</li>)}</ul></Alert>}
       <MinigameForm cfg={cfg} onChange={setCfg} />
+      <ExpertForm cfg={cfg} onChange={setCfg} badges={badges} />
       <Snackbar open={!!saved} autoHideDuration={3500} onClose={() => setSaved(null)}>
         <Alert severity="success" variant="filled" data-testid="minigame-saved">{saved}</Alert>
       </Snackbar>
