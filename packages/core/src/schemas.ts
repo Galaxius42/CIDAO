@@ -7,6 +7,10 @@
  */
 import { z } from 'zod';
 import { equationIssues } from './equation';
+import { matterIssues, MATTER_STATES } from './matter';
+import { periodicCell } from './periodic';
+import { ionTargetIssues } from './ions';
+import { phIssues } from './ph';
 
 export const idSchema = z
   .string()
@@ -239,7 +243,165 @@ export const equationBalancerSchema = z
   });
 export type EquationBalancerConfig = z.infer<typeof equationBalancerSchema>;
 
-export const minigameSchema = z.discriminatedUnion('type', [atomBuilderSchema, equationBalancerSchema]);
+/** Identifiants de cibles uniques dans un mini-jeu. */
+function uniqueIds(ids: string[], ctx: z.RefinementCtx, field = 'id') {
+  const seen = new Set<string>();
+  ids.forEach((id, i) => {
+    if (seen.has(id)) ctx.addIssue({ code: 'custom', path: ['targets', i, field], message: `« ${id} » en double` });
+    seen.add(id);
+  });
+}
+
+const minigameBase = {
+  id: idSchema,
+  version: semverSchema,
+  title: z.string(),
+  intro: z.string(),
+  level: z.enum(['college', 'lycee']),
+  completionXp: z.number().int().nonnegative(),
+};
+
+/* --- États de la matière ------------------------------------------- */
+
+export const stateChangesTargetSchema = z.object({
+  id: idSchema,
+  /** Nom de la substance avec son article : « l'eau », « le diazote ». */
+  substance: z.string().min(1).max(40),
+  /** Températures de changement d'état (°C, pression atmosphérique). */
+  melting: z.number(),
+  boiling: z.number(),
+  /** Température de départ (°C). */
+  start: z.number(),
+  goal: z.enum(MATTER_STATES),
+  /** Couleur des particules (facultative). */
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+  hint: z.string(),
+  fact: z.string().optional(),
+  xp: z.number().int().nonnegative(),
+});
+export type StateChangesTarget = z.infer<typeof stateChangesTargetSchema>;
+
+export const stateChangesSchema = z
+  .object({
+    ...minigameBase,
+    type: z.literal('state-changes'),
+    /** Plage et pas du thermostat (°C). */
+    minTemperature: z.number().default(-100),
+    maxTemperature: z.number().default(200),
+    step: z.number().int().min(1).max(50).default(10),
+    targets: z.array(stateChangesTargetSchema).min(1),
+  })
+  .superRefine((cfg, ctx) => {
+    uniqueIds(cfg.targets.map((t) => t.id), ctx);
+    if (cfg.minTemperature >= cfg.maxTemperature) ctx.addIssue({ code: 'custom', path: ['maxTemperature'], message: 'plage de températures vide' });
+    cfg.targets.forEach((t, i) => {
+      for (const message of matterIssues(t, cfg)) ctx.addIssue({ code: 'custom', path: ['targets', i], message });
+    });
+  });
+export type StateChangesConfig = z.infer<typeof stateChangesSchema>;
+
+/* --- Tableau périodique --------------------------------------------- */
+
+const elementSymbolSchema = z.string().refine((s) => periodicCell(s) !== null, 'élément inconnu (Z de 1 à 20)');
+
+export const periodicTableTargetSchema = z.object({
+  symbol: elementSymbolSchema,
+  hint: z.string(),
+  fact: z.string().optional(),
+  xp: z.number().int().nonnegative(),
+});
+export type PeriodicTableTarget = z.infer<typeof periodicTableTargetSchema>;
+
+export const periodicTableSchema = z
+  .object({
+    ...minigameBase,
+    type: z.literal('periodic-table'),
+    /** Afficher la répartition des électrons de l'élément à placer (sinon : seulement Z). */
+    showConfiguration: z.boolean().default(true),
+    /** Éléments déjà placés au départ, pour se repérer. */
+    landmarks: z.array(elementSymbolSchema).default([]),
+    targets: z.array(periodicTableTargetSchema).min(1),
+  })
+  .superRefine((cfg, ctx) => {
+    uniqueIds(cfg.targets.map((t) => t.symbol), ctx, 'symbol');
+    cfg.targets.forEach((t, i) => {
+      if (cfg.landmarks.includes(t.symbol))
+        ctx.addIssue({ code: 'custom', path: ['targets', i, 'symbol'], message: `« ${t.symbol} » est déjà placé comme repère` });
+    });
+  });
+export type PeriodicTableConfig = z.infer<typeof periodicTableSchema>;
+
+/* --- Tests d'ions ------------------------------------------------- */
+
+export const ionTestsTargetSchema = z.object({
+  id: idSchema,
+  /** Nom du flacon : « Flacon A ». */
+  label: z.string().min(1).max(40),
+  /** Ion présent (voir IONS dans ions.ts). */
+  ion: idSchema,
+  /** Ions proposés à l'élève (dont le bon). */
+  choices: z.array(idSchema).min(2).max(6),
+  hint: z.string(),
+  fact: z.string().optional(),
+  xp: z.number().int().nonnegative(),
+});
+export type IonTestsTarget = z.infer<typeof ionTestsTargetSchema>;
+
+export const ionTestsSchema = z
+  .object({
+    ...minigameBase,
+    type: z.literal('ion-tests'),
+    /** Réactifs disponibles sur la paillasse (voir REAGENTS dans ions.ts). */
+    reagents: z.array(idSchema).min(1),
+    targets: z.array(ionTestsTargetSchema).min(1),
+  })
+  .superRefine((cfg, ctx) => {
+    uniqueIds(cfg.targets.map((t) => t.id), ctx);
+    cfg.targets.forEach((t, i) => {
+      for (const message of ionTargetIssues(t, cfg.reagents)) ctx.addIssue({ code: 'custom', path: ['targets', i], message });
+    });
+  });
+export type IonTestsConfig = z.infer<typeof ionTestsSchema>;
+
+/* --- pH ------------------------------------------------------------- */
+
+export const phScaleTargetSchema = z.object({
+  id: idSchema,
+  /** Nom de la solution : « Jus de citron ». */
+  solution: z.string().min(1).max(40),
+  ph: z.number().min(0).max(14),
+  /** « nature » : acide / neutre / basique ; « dilution » : en plus, effet d'une dilution sur le pH. */
+  question: z.enum(['nature', 'dilution']).default('nature'),
+  hint: z.string(),
+  fact: z.string().optional(),
+  xp: z.number().int().nonnegative(),
+});
+export type PhScaleTarget = z.infer<typeof phScaleTargetSchema>;
+
+export const phScaleSchema = z
+  .object({
+    ...minigameBase,
+    type: z.literal('ph-scale'),
+    /** Écart toléré (en unités de pH) dans la lecture du papier. */
+    tolerance: z.number().int().min(0).max(2).default(1),
+    targets: z.array(phScaleTargetSchema).min(1),
+  })
+  .superRefine((cfg, ctx) => {
+    uniqueIds(cfg.targets.map((t) => t.id), ctx);
+    cfg.targets.forEach((t, i) => {
+      for (const message of phIssues(t)) ctx.addIssue({ code: 'custom', path: ['targets', i, 'ph'], message });
+    });
+  });
+export type PhScaleConfig = z.infer<typeof phScaleSchema>;
+
+export const minigameSchema = z.discriminatedUnion('type', [
+  atomBuilderSchema,
+  equationBalancerSchema,
+  stateChangesSchema,
+  periodicTableSchema,
+  ionTestsSchema,
+  phScaleSchema,
+]);
 export type MinigameConfig = z.infer<typeof minigameSchema>;
 
 /* ------------------------------------------------------------------ */

@@ -8,3 +8,8 @@ export * from './session';
 export * from './dialogue';
 export * from './pack';
 export * from './live';
+export * from './matter';
+export * from './periodic';
+export * from './ions';
+export * from './ph';
+export * from './labs';

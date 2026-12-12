@@ -74,6 +74,23 @@ describe('pack académie', () => {
     expect(seen).toContain('rapport-reactions-faux');
     expect(s.questStatus('equilibre-reactions')).toBe('completed');
     expect(s.state.badges).toContain('lavoisier-en-herbe');
-    expect(talk('professeure-ionis')).toEqual(['apres-quete']);
+
+    // Quête 3 : les ateliers de Bécher, dans l'ordre
+    expect(talk('professeure-ionis', ['Quels'])).toEqual(['apres-quete', 'ateliers-liste', 'ateliers-mission']);
+    expect(s.questStatus('ateliers-becher')).toBe('active');
+    for (const [node, minigame] of [
+      ['atelier-etats', 'etats-matiere'],
+      ['atelier-tableau', 'tableau-periodique'],
+      ['atelier-ions', 'tests-ions'],
+      ['atelier-ph', 'echelle-ph'],
+    ] as const) {
+      expect(talk('becher', [''])).toEqual([node]);
+      expect(opened.at(-1)).toBe(minigame);
+      s.completeMinigame(minigame, 50);
+    }
+    expect(s.questStatus('ateliers-becher')).toBe('completed');
+    expect(s.state.badges).toContain('chimiste-de-paillasse');
+    expect(talk('professeure-ionis')).toEqual(['ateliers-fin']);
+    expect(talk('becher')).toEqual(['entrainement']);
   });
 });
