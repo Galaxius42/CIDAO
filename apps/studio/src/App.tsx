@@ -1,0 +1,73 @@
+import { useEffect, useState } from 'react';
+import {
+  Alert, AppBar, Box, Chip, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Toolbar, Typography,
+} from '@mui/material';
+import DashboardIcon from '@mui/icons-material/SpaceDashboardRounded';
+import LibraryIcon from '@mui/icons-material/AutoStoriesRounded';
+import PlayIcon from '@mui/icons-material/SportsEsportsRounded';
+import { useHashRoute } from './useHashRoute';
+import { api } from './api';
+import { Dashboard } from './pages/Dashboard';
+import { ContentLibrary } from './pages/ContentLibrary';
+import { DialogueEditor } from './pages/DialogueEditor';
+import { MinigameEditor } from './pages/MinigameEditor';
+
+const DRAWER = 248;
+const GAME_URL: string = import.meta.env.VITE_GAME_URL ?? 'http://localhost:5173';
+
+export function App() {
+  const [route, go] = useHashRoute();
+  const [storage, setStorage] = useState<string | null>(null);
+  const [offline, setOffline] = useState(false);
+  const page = route[0] ?? 'dashboard';
+
+  useEffect(() => {
+    api.health().then((h) => setStorage(h.storage)).catch(() => setOffline(true));
+  }, []);
+
+  const nav = [
+    { id: 'dashboard', label: 'Tableau de bord', icon: <DashboardIcon /> },
+    { id: 'content', label: 'Contenus pédagogiques', icon: <LibraryIcon /> },
+  ];
+
+  return (
+    <Box sx={{ display: 'flex', minHeight: '100vh' }}>
+      <AppBar position="fixed" elevation={0} sx={{ zIndex: (t) => t.zIndex.drawer + 1, background: 'linear-gradient(90deg,#2a1d55,#4b2f96)' }}>
+        <Toolbar sx={{ gap: 2 }}>
+          <Typography sx={{ fontFamily: '"Pixelify Sans"', fontSize: 26, letterSpacing: 3 }}>ELEMENTA</Typography>
+          <Typography sx={{ opacity: 0.75 }}>Studio enseignant</Typography>
+          <Box sx={{ flex: 1 }} />
+          <Chip size="small" label="Données fictives de démonstration" sx={{ bgcolor: 'rgba(255,211,107,.9)', fontWeight: 600 }} />
+          {storage && <Chip size="small" variant="outlined" sx={{ color: '#fff', borderColor: 'rgba(255,255,255,.4)' }} label={`Stockage : ${storage === 'prisma' ? 'PostgreSQL' : 'mémoire'}`} />}
+        </Toolbar>
+      </AppBar>
+      <Drawer variant="permanent" sx={{ width: DRAWER, [`& .MuiDrawer-paper`]: { width: DRAWER, boxSizing: 'border-box', borderRight: '1px solid #e6e1f5' } }}>
+        <Toolbar />
+        <List sx={{ px: 1 }}>
+          {nav.map((n) => (
+            <ListItemButton
+              key={n.id}
+              selected={page === n.id || (n.id === 'content' && (page === 'dialogue' || page === 'minigame'))}
+              onClick={() => go(n.id)}
+              sx={{ borderRadius: 2, mb: 0.5 }}
+            >
+              <ListItemIcon sx={{ minWidth: 40 }}>{n.icon}</ListItemIcon>
+              <ListItemText primary={n.label} />
+            </ListItemButton>
+          ))}
+          <ListItemButton component="a" href={GAME_URL} target="_blank" sx={{ borderRadius: 2 }}>
+            <ListItemIcon sx={{ minWidth: 40 }}><PlayIcon /></ListItemIcon>
+            <ListItemText primary="Ouvrir le jeu" secondary="Tester comme un élève" />
+          </ListItemButton>
+        </List>
+      </Drawer>
+      <Box component="main" sx={{ flex: 1, p: 3, pt: 11, minWidth: 0 }}>
+        {offline && <Alert severity="error" sx={{ mb: 2 }}>Le serveur ELEMENTA est injoignable. Lancez <code>pnpm dev:server</code>.</Alert>}
+        {page === 'dashboard' && <Dashboard />}
+        {page === 'content' && <ContentLibrary onOpen={(kind, id) => go(`${kind}/${id}`)} />}
+        {page === 'dialogue' && route[1] && <DialogueEditor dialogueId={route[1]} onBack={() => go('content')} />}
+        {page === 'minigame' && route[1] && <MinigameEditor minigameId={route[1]} onBack={() => go('content')} />}
+      </Box>
+    </Box>
+  );
+}
