@@ -24,7 +24,12 @@
   d'états physiques (s, l, g, aq) ; la masse affichée par la balance utilise A = Z + N (masses approchées).
 - Les quêtes ont des objectifs séquentiels uniquement (pas d'objectifs parallèles ni de branches).
 - Art généré par code : soigné mais de niveau prototype ; il est conçu pour être remplacé fichier par
-  fichier par un·e artiste.
+  fichier par un·e artiste (cahier des charges : `docs/art-kit.md`).
+- Les cartes de normales sont déduites de la luminance : relief plausible mais approximatif (une zone
+  claire « ressort » même si elle est plate). Des `_n.png` peints à la main donneront un meilleur rendu.
+- Bloom et filtres caméra : coût GPU non profilé sur matériel scolaire ; le réglage « Effets visuels »
+  les désactive (au rechargement de la scène). Le shader de vignette de Phaser 4.3 assombrit
+  linéairement depuis le centre, d'où une force volontairement très faible.
 - Le studio n'a pas encore d'éditeur visuel de quêtes ni de cartes (les cartes s'éditent dans Tiled).
 - Accessibilité : clavier complet dans le jeu, mais pas encore de mode daltonien, de lecteur d'écran
   pour les dialogues ni de remappage des touches.

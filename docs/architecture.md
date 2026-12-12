@@ -64,7 +64,11 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
 - **Rendu** : `pixelArt`, zoom entier selon la fenêtre, calques Tiled `Ground/Shade/Walls/Decor/Above`,
   collisions par propriété `collides`, lumières Phaser 4 (`lights.enable()` + `setLighting(true)`) lues
   depuis le calque d'objets `Lights` avec halos additifs et scintillement, particules (poussière, lucioles,
-  fontaine, étincelles du banc, bulles). Repli Canvas : pas de lumières, l'ambiance reste lisible.
+  fontaine, étincelles du banc, bulles). Tileset et sprites chargés avec leur carte de normales (`_n.png`)
+  pour le relief. Post-traitement caméra (filtres Phaser 4) : étalonnage par zone (`ColorMatrix`, propriétés
+  Tiled `grade-*` du calque `Zones`), halo lumineux (`AddEffectBloom`) et vignettage léger. Tuiles animées
+  au format Tiled (`animation`) jouées par `World.animateTiles`. Repli Canvas ou « Effets visuels » coupés :
+  ni lumières ni filtres, l'ambiance reste lisible (ADR 0008).
 - **Tactile** : sur écran tactile (`pointer: coarse`, ou `?touch`), `ui/TouchControls.tsx` affiche un
   joystick et des boutons ; ils écrivent dans `state/touch.ts`, lu à chaque frame par `World`. Le banc
   atomique se place à droite (paysage) ou en bas (portrait) ; `AtomLab.panelRect()` suit le même découpage.

@@ -61,7 +61,7 @@ pnpm test                # tests unitaires (core, server)
 pnpm typecheck
 pnpm test:e2e            # Playwright : lance ses propres serveurs (ports 3101/5183/5184, copie du contenu)
 pnpm content:validate    # valide tous les packs de content/
-pnpm art:generate        # régénère tileset + sprites (art original)
+pnpm art:generate        # régénère tileset + sprites + normal maps (_n) + kit artiste (docs/art-kit)
 pnpm map:generate        # régénère la carte de départ de l'académie (.tmj)
 ```
 

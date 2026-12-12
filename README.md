@@ -17,6 +17,10 @@ démonstration, et un studio enseignant (tableau de bord sur données fictives, 
 
 ![Balance des réactions : la balance s'équilibre quand les atomes se conservent](docs/images/balance-reactions.png)
 
+![Avant / après : relief (normal maps), halos et ambiance par zone](docs/images/graphismes-avant-apres.jpg)
+
+Pour remplacer l'art généré par de l'art fait main : [`docs/art-kit.md`](docs/art-kit.md).
+
 ## Démarrage rapide
 
 Prérequis : Node ≥ 22.12 et pnpm 10.28.0 (`corepack enable`).

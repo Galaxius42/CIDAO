@@ -12,3 +12,4 @@ version majeure, changement de format de contenu) ajoute un fichier numéroté i
 | [0005](0005-serveur-fastify-prisma-memoire.md) | Fastify + Prisma 7, repli en mémoire |
 | [0006](0006-studio-mui9-xyflow13.md) | Studio : MUI 9 et React Flow 13 |
 | [0007](0007-deploiement-docker-caddy.md) | Déploiement Docker Compose + Caddy |
+| [0008](0008-relief-et-post-traitement.md) | Normal maps générées, post-traitement caméra, tuiles animées |
