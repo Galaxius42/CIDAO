@@ -2,8 +2,9 @@
 
 ## Périmètre volontairement réduit (première livraison)
 
-- **Un seul pack, une seule carte** (l'Académie), deux quêtes, deux types de mini-jeux
-  (construction d'atomes, équilibrage d'équations). Le programme complet n'est pas couvert.
+- **Un seul pack, une seule carte** (l'Académie), trois quêtes, six mini-jeux (construction d'atomes,
+  équilibrage d'équations, changements d'état, tableau périodique, tests d'ions, pH). Le programme
+  complet n'est pas couvert.
 - **Mode classe en direct** volontairement simple : réactions prédéfinies, pas de discussion ni
   d'interaction entre avatars (pas d'échange d'objets, pas de mini-jeu à plusieurs) ; résultats des
   défis non enregistrés après la séance ; salles en mémoire d'un seul processus (un redémarrage les
@@ -26,6 +27,10 @@
   au-delà (pas de sous-couches s/p/d).
 - Balance des réactions : éléments 1 à 20 seulement, 3 réactifs et 3 produits au plus, pas d'ions ni
   d'états physiques (s, l, g, aq) ; la masse affichée par la balance utilise A = Z + N (masses approchées).
+- Ateliers : changements d'état à pression atmosphérique uniquement (pas de sublimation ni de
+  condensation possibles avec le thermostat, même si les mots sont proposés) ; tableau périodique limité
+  à Z ≤ 20 (8 colonnes affichées : 1, 2, 13 à 18) ; tests d'ions limités à six ions et trois réactifs ;
+  pH lu au papier à l'unité près (pas de pH-mètre) et teintes approchées du papier universel.
 - Les quêtes ont des objectifs séquentiels uniquement (pas d'objectifs parallèles ni de branches).
 - Art généré par code : soigné mais de niveau prototype ; il est conçu pour être remplacé fichier par
   fichier par un·e artiste (cahier des charges : `docs/art-kit.md`).
@@ -44,7 +49,7 @@
 
 1. Authentification et rattachement des sauvegardes aux élèves → tableau de bord réel.
 2. Brouillons / publication du contenu, historique consultable dans le studio (git).
-3. Nouveaux mini-jeux : tableau périodique, ions et équations ioniques, molécules (ketcher, cf.
-   `reused-components.md`).
+3. Nouveaux mini-jeux : équations ioniques, molécules (ketcher, cf. `reused-components.md`),
+   courbe de changement d'état (température en fonction du temps), pH-mètre et titrages au lycée.
 4. Éditeur de quêtes nodal (React Flow) et prévisualisation du dialogue dans le studio.
 5. Nouvelles zones et cartes, art final.

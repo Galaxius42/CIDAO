@@ -80,8 +80,9 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
 - Bibliothèque de contenu, création à partir de modèles (`content/templates`, champs à remplir, sans code).
 - Éditeur nodal de dialogues (React Flow) : nœuds = répliques, arêtes = `next` / choix ; validation zod
   locale avant envoi, puis validation serveur. Les positions des nœuds sont stockées dans `editor`.
-- Éditeurs des mini-jeux (formulaires) : banc atomique, et balance des réactions avec aperçu de la
-  solution calculée à chaque frappe (une équation impossible est signalée avant l'enregistrement).
+- Éditeurs des mini-jeux (formulaires) : banc atomique, balance des réactions avec aperçu de la
+  solution calculée à chaque frappe (une équation impossible est signalée avant l'enregistrement),
+  et les quatre ateliers (`LabForms.tsx`) avec un aperçu de validation par cible.
 
 ## `apps/server`
 
@@ -90,6 +91,16 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
   modification, minor pour une création). Les identifiants sont validés (pas de traversée de chemin).
 - `repositories/` : interface `Repository` avec deux implémentations — mémoire (démo, données fictives
   déterministes) et Prisma 7 (`@prisma/adapter-pg`).
+
+## Ateliers (mini-jeux à socle commun)
+
+- `packages/core` : `matter.ts` (états de la matière), `periodic.ts` (tableau périodique), `ions.ts`
+  (tests d'ions, réactifs et précipités de référence), `ph.ts` (papier pH, nature, dilution) ; `labs.ts`
+  pour l'accès générique (`minigameTargets`, `newLabAnswer`, `checkLabAnswer`).
+- `apps/game` : état `lab` du store ; `ui/labs/LabPanel.tsx` (panneau commun) + un corps par atelier ;
+  scènes `MatterLab` (modèle particulaire, thermomètre), `PeriodicLab` (atome en couches), `IonLab`
+  (flacon, tubes, précipités), `PhLab` (papier pH, échelle de teintes), toutes dérivées de `LabScene`.
+- Choix et justification : ADR 0010.
 
 ## Mode classe en direct (multijoueur)
 
@@ -121,8 +132,8 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
 
 | Niveau | Outil | Contenu |
 | --- | --- | --- |
-| Règles de jeu | Vitest (`packages/core`) | atome, XP, chargement de pack, quête complète |
+| Règles de jeu | Vitest (`packages/core`) | atome, équations, ateliers (états, tableau, ions, pH), XP, chargement de pack, trois quêtes complètes |
 | Mode classe | Vitest (`core`, faux pairs) + vrais WebSocket (`server`) | salle, débit, défis, reprise, retrait, refus |
 | API | Vitest + `fastify.inject` | lecture/écriture validée, semver, modèles, sauvegardes |
 | Contenu | `pnpm content:validate` | schémas + références + calques/spawns des cartes |
-| Navigateur | Playwright (WebGL SwiftShader) | menu, déplacements/collisions, quête complète au clavier, sauvegarde/reprise, téléphone (paysage et portrait) au toucher, studio, classe en direct (enseignant·e + 2 élèves dans 3 navigateurs) |
+| Navigateur | Playwright (WebGL SwiftShader) | menu, déplacements/collisions, quête complète au clavier, sauvegarde/reprise, téléphone (paysage et portrait) au toucher, studio, quatre ateliers joués avec erreurs commentées, classe en direct (enseignant·e + 2 élèves dans 3 navigateurs, défis atome et pH) |

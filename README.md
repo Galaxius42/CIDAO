@@ -7,7 +7,8 @@ contenu pédagogique sans programmer.
 Cette première livraison est une *tranche verticale* jouable : menu principal, Académie des sciences
 explorable (éclairage dynamique, particules, collisions), personnage animé, 3 PNJ, système de dialogues,
 quête principale « L'Éveil de l'Atome », mini-jeu de construction d'atomes, seconde quête « Rien ne se perd »
-avec la **balance des réactions** (équilibrage d'équations chimiques, 4e), XP et niveaux, sauvegarde de
+avec la **balance des réactions** (équilibrage d'équations chimiques, 4e), troisième quête « Les ateliers
+de Bécher » avec **quatre ateliers** (changements d'état, tableau périodique, tests d'ions, pH), XP et niveaux, sauvegarde de
 démonstration, et un studio enseignant (tableau de bord sur données fictives, éditeur nodal de dialogues,
 éditeurs des mini-jeux, création à partir de modèles).
 
@@ -64,6 +65,28 @@ pnpm test:e2e
 
 Sur téléphone ou tablette, un joystick tactile, un bouton d'action (« Parler ») et un bouton menu
 apparaissent automatiquement ; dialogues, menus et banc atomique se jouent au toucher.
+
+## Les ateliers de Bécher
+
+Après « Rien ne se perd », la Pr Ionis confie la quête « Les ateliers de Bécher » : quatre mini-jeux,
+à faire dans l'ordre auprès de Bécher au laboratoire (puis rejouables librement).
+
+| Atelier | L'élève… | Notions (cycle 4) |
+| --- | --- | --- |
+| Thermostat des états | chauffe / refroidit un échantillon en observant ses particules, puis nomme le ou les changements d'état | états, températures de changement d'état, palier |
+| Grand tableau | range un élément d'après son atome (couches occupées → ligne, électrons externes → colonne) | tableau périodique, familles |
+| Flacons sans étiquette | verse des réactifs sur des échantillons, observe les précipités, conclut | tests de Cu²⁺, Fe²⁺, Fe³⁺, Zn²⁺, Cl⁻, SO₄²⁻ |
+| Nuancier du pH | trempe le papier pH, lit la teinte, classe la solution, prévoit l'effet d'une dilution | acide / neutre / basique, dilution |
+
+Chaque erreur est commentée (« À 0 °C, l'eau est en plein changement d'état… »). Tout le contenu
+(substances, éléments, flacons, solutions, indices) se modifie dans le studio ; les ateliers peuvent
+aussi être lancés comme **défis** en mode classe. Formats : [docs/content.md](docs/content.md#types-de-mini-jeux).
+
+| États de la matière | Tableau périodique |
+| --- | --- |
+| ![Thermostat des états](docs/images/atelier-etats.png) | ![Grand tableau](docs/images/atelier-tableau.png) |
+| **Tests d'ions** | **pH** |
+| ![Flacons sans étiquette](docs/images/atelier-ions.png) | ![Nuancier du pH](docs/images/atelier-ph.png) |
 
 ## Jouer en classe (multijoueur)
 

@@ -26,7 +26,7 @@ Le jeu charge le contenu à l'ouverture de la page : recharger l'onglet du jeu p
 | `npcs.json` | PNJ : sprite, carte, point d'apparition (calque `Spawns`), dialogue, animation d'attente |
 | `quests/*.json` | objectifs séquentiels avec `trigger` (`talk`, `minigame`, `flag`, `zone`) et récompenses |
 | `dialogues/*.json` | points d'entrée conditionnels (`entries`) et nœuds (texte, choix, effets, suite) |
-| `minigames/*.json` | configuration d'un mini-jeu : `atom-builder` (banc atomique) ou `equation-balancer` (balance des réactions) |
+| `minigames/*.json` | configuration d'un mini-jeu, selon `type` (voir ci-dessous) |
 | `badges.json` | badges attribuables |
 | `emotes.json` | réactions du mode classe (9 au plus) : `id`, `icon` (emoji), `label` ; l'ordre donne les touches 1–9 |
 | `maps/*.tmj` | cartes Tiled (calques `Ground`, `Shade`, `Walls`, `Decor`, `Above`, objets `Spawns`, `Lights`, `Zones`) |
@@ -67,3 +67,19 @@ du calque `Lights` (propriétés `color`, `radius`, `intensity`, `flicker`).
 `pnpm art:generate` régénère le tileset et les sprites. Un PNG d'artiste peut remplacer un PNG généré à
 format identique (personnages 16×24, feuille 4×4 : bas, gauche, droite, haut ; tuiles 16×16 de mêmes noms,
 cf. `academie.tiles.json`).
+
+## Types de mini-jeux
+
+| `type` | Atelier | Une cible = | Contrôles automatiques |
+| --- | --- | --- | --- |
+| `atom-builder` | Banc atomique | un élément (`symbol`) à construire | élément connu |
+| `equation-balancer` | Balance des réactions | une équation (`reactants`, `products`) | formules, solution ≤ `maxCoefficient` |
+| `state-changes` | Thermostat des états | une substance (`substance`, `melting`, `boiling`, `start`, `goal`) | fusion < ébullition, départ hors palier, état visé atteignable avec `minTemperature`/`maxTemperature`/`step` |
+| `periodic-table` | Grand tableau | un élément (`symbol`, Z ≤ 20) à ranger ; `landmarks` déjà placés | élément connu, pas déjà repère |
+| `ion-tests` | Flacons sans étiquette | un flacon (`label`, `ion`, `choices`) ; `reagents` disponibles | ions et réactifs connus, ion distinguable des autres propositions avec ces réactifs |
+| `ph-scale` | Nuancier du pH | une solution (`solution`, `ph`, `question` : `nature` ou `dilution`) | pH = 7 ou écart ≥ 1 avec 7 (lisible au papier) |
+
+Ions disponibles (`ion`, `choices`) : `cuivre-ii`, `fer-ii`, `fer-iii`, `zinc`, `chlorure`, `sulfate`.
+Réactifs (`reagents`) : `soude`, `nitrate-argent`, `chlorure-baryum`. Les résultats des tests et les
+teintes du papier pH sont des données de référence de `packages/core` (`ions.ts`, `ph.ts`).
+Chaque cible a aussi `hint` (indice), `fact` (anecdote après réussite, facultative) et `xp`.

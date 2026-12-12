@@ -27,7 +27,7 @@ async function student(browser: Browser, code: string, pseudo: string, at: [numb
 }
 
 test('classe en direct : se voir, réagir, défi lancé par le prof et suivi des résultats', async ({ browser }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(240_000);
   const prof = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
   await prof.goto(`${STUDIO}/#/live`);
   await prof.getByTestId('live-title').fill('4e B — Les atomes');
@@ -99,6 +99,27 @@ test('classe en direct : se voir, réagir, défi lancé par le prof et suivi des
   await expect(prof.getByTestId('live-challenge-progress')).toHaveText('1 / 2 ont réussi');
   await expect(prof.getByTestId('live-result-Léo')).toContainText('en cours');
   await prof.screenshot({ path: `${SHOTS}/31-studio-classe-en-direct.png` });
+
+  // Deuxième défi, sur un atelier : mesurer le pH du jus de citron (on arrête d'abord le premier)
+  await prof.getByTestId('live-challenge-stop').click();
+  await expect(ines.getByTestId('live-challenge')).toBeHidden();
+  await prof.getByTestId('live-minigame').click();
+  await prof.getByTestId('live-minigame-echelle-ph').click();
+  await prof.getByTestId('live-target').click();
+  await prof.getByTestId('live-target-jus-citron').click();
+  await prof.getByTestId('live-challenge-start').click();
+  await expect(prof.getByTestId('live-challenge-progress')).toHaveText('0 / 2 ont réussi');
+  await expect(ines.getByTestId('live-challenge')).toContainText('Jus de citron');
+  await ines.getByTestId('challenge-start').click();
+  await expect(ines.getByTestId('lab-target')).toHaveText('Jus de citron');
+  await ines.getByTestId('ph-dip').click();
+  await ines.getByTestId('ph-value-2').click();
+  await ines.getByTestId('ph-nature-acide').click();
+  await ines.getByTestId('lab-validate').click();
+  await expect(ines.getByTestId('lab-feedback')).toContainText('Mesure juste');
+  await ines.getByTestId('lab-next').click();
+  await expect(ines.getByTestId('lab-panel')).toBeHidden();
+  await expect(prof.getByTestId('live-result-Inès')).toContainText('✔ réussi (1 essai)');
 
   // Retrait d'un élève par le prof
   prof.once('dialog', (d) => void d.accept());
