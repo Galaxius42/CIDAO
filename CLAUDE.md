@@ -101,3 +101,14 @@ Une fonctionnalité n'est **pas** terminée parce qu'elle compile. Elle l'est qu
 - UI : thème v2 (`ui/theme-v2.css`, `docs/art-direction.md`) avec les nouveaux packs ; police Inter
   lisible pour les textes pédagogiques.
 - Commits en français, petits et thématiques.
+
+## 8. Compte rendu de fin de mise à jour (demande du porteur du projet)
+
+À chaque mise à jour livrée, le message final **doit** se terminer par les commandes exactes pour
+récupérer et lancer le jeu sur le poste du porteur (Windows, PowerShell) : `git fetch`, `git switch`
+sur la bonne branche, `git pull`, `pnpm install` si les dépendances ont changé, `pnpm dev`, et les
+adresses à ouvrir (jeu, studio), avec les options utiles (ex. `?art=lpc`).
+
+**Branches** : ne jamais changer de branche de travail sans le dire. Si le travail est sur une nouvelle
+branche, **demander** au porteur s'il faut l'unifier (fusionner) avec la branche habituelle avant de le
+faire, et donner les commandes correspondant à son choix.
