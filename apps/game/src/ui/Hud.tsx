@@ -1,0 +1,87 @@
+import { useEffect, useState } from 'react';
+import { useStore } from '../state/useStore';
+import { store } from '../state/store';
+import { Portrait } from './Portrait';
+
+export function Hud() {
+  const { session, area, prompt, dialogue } = useStore();
+  const [areaVisible, setAreaVisible] = useState(false);
+
+  useEffect(() => {
+    if (!area) return;
+    setAreaVisible(true);
+    const t = setTimeout(() => setAreaVisible(false), 2600);
+    return () => clearTimeout(t);
+  }, [area]);
+
+  if (!session) return null;
+  const lvl = session.level;
+  const mainId = session.pack.manifest.mainQuest;
+  const quest = session.pack.quests[mainId];
+  const status = session.questStatus(mainId);
+  const objective = session.currentObjective(mainId);
+  const giver = session.pack.npcs.find((n) => n.id === quest?.giver);
+
+  return (
+    <div className="hud" aria-live="polite">
+      <section className="hud-player glass" data-testid="hud-player">
+        <Portrait sprite="player" scale={3} accent="#f08a3c" />
+        <div className="hud-player-info">
+          <div className="hud-name">{session.state.player.name}</div>
+          <div className="hud-level">
+            <span className="level-badge" data-testid="hud-level">Niv. {lvl.level}</span>
+            <span className="level-title">{lvl.title}</span>
+          </div>
+          <div className="xp-bar" role="progressbar" aria-valuemin={0} aria-valuemax={lvl.needed} aria-valuenow={lvl.current} aria-label="Expérience">
+            <div className="xp-fill" style={{ width: `${Math.round(lvl.progress * 100)}%` }} />
+          </div>
+          <div className="xp-text" data-testid="hud-xp">
+            {lvl.current} / {lvl.needed} XP
+          </div>
+        </div>
+        {session.state.badges.length > 0 && (
+          <div className="hud-badges" title="Badges">
+            {session.state.badges.map((b) => (
+              <span key={b} className="badge-icon" title={session.pack.badges[b]?.name}>⚛</span>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {quest && (
+        <section className="hud-quest glass" data-testid="hud-quest">
+          <div className="quest-kicker">{status === 'completed' ? 'Quête terminée' : 'Quête principale'}</div>
+          <div className="quest-title">{quest.title}</div>
+          {status === 'inactive' && <div className="quest-objective">Parle à {giver?.name ?? 'la directrice'} dans son bureau, au nord du grand hall.</div>}
+          {status === 'active' && objective && (
+            <>
+              <div className="quest-objective" data-testid="quest-objective">
+                <span className="dot" /> {objective.description}
+              </div>
+              <ol className="quest-steps">
+                {quest.objectives.map((o) => (
+                  <li key={o.id} className={session.state.quests[mainId]?.completedObjectives.includes(o.id) ? 'done' : o.id === objective.id ? 'current' : ''} />
+                ))}
+              </ol>
+            </>
+          )}
+          {status === 'completed' && <div className="quest-objective">Bravo ! D'autres missions arrivent bientôt.</div>}
+        </section>
+      )}
+
+      <div className={`hud-area ${areaVisible ? 'visible' : ''}`}>{area}</div>
+
+      {prompt && !dialogue && (
+        <div className="hud-prompt" data-testid="hud-prompt">
+          <kbd>E</kbd> {prompt}
+        </div>
+      )}
+
+      <div className="hud-controls">
+        <span><kbd>ZQSD</kbd>/<kbd>WASD</kbd>/<kbd>↑↓←→</kbd> se déplacer</span>
+        <span><kbd>E</kbd> interagir</span>
+        <button className="link-btn" onClick={() => store.setPaused(true)}><kbd>Échap</kbd> menu</button>
+      </div>
+    </div>
+  );
+}
