@@ -12,7 +12,14 @@ import {
   newLabAnswer,
   targetIndexOf,
   newSave,
+  attemptsLeft,
+  drawExpertQuestions,
+  expertClock,
+  expertSummary,
   type AnswerOf,
+  type ExpertQuestionResult,
+  type ExpertSettings,
+  type ExpertSummary,
   type LabConfig,
   type AtomBuilderConfig,
   type EquationBalancerConfig,
@@ -71,6 +78,30 @@ export interface LabState<C extends LabConfig = LabConfig> {
   status: 'building' | 'success' | 'error' | 'complete';
 }
 
+/**
+ * Épreuve expert en cours : questions tirées, chronomètre, essais, indices, résultats.
+ * Elle pilote le mini-jeu ouvert (minigame, reaction ou lab) question par question.
+ */
+export interface ExpertRun {
+  minigameId: string;
+  title: string;
+  settings: ExpertSettings;
+  /** Indices des cibles, dans l'ordre de l'épreuve. */
+  order: number[];
+  /** Question en cours (index dans `order`). */
+  q: number;
+  results: ExpertQuestionResult[];
+  startedAt: number;
+  questionStartedAt: number;
+  attempts: number;
+  hintUsed: boolean;
+  /** La question en cours est terminée (réussie ou perdue) : on attend « suivante ». */
+  questionOver: boolean;
+  /** Bilan final (affiché à la place du mini-jeu). */
+  summary: ExpertSummary | null;
+  record: { firstPass: boolean; newBest: boolean } | null;
+}
+
 export type Quality = 'economy' | 'standard' | 'high';
 
 export interface Settings {
@@ -109,6 +140,7 @@ export interface AppState {
   minigame: MinigameState | null;
   reaction: ReactionState | null;
   lab: LabState | null;
+  expert: ExpertRun | null;
   paused: boolean;
   toasts: Toast[];
   area: string | null;
@@ -130,6 +162,7 @@ let state: AppState = {
   minigame: null,
   reaction: null,
   lab: null,
+  expert: null,
   paused: false,
   toasts: [],
   area: null,
@@ -187,7 +220,7 @@ export const store = {
     const data = save ?? newSave(pack.manifest.id, pack.manifest.version, pack.manifest.start.map, -1, -1, playerName);
     const session = new GameSession(pack, data);
     unbindSession = bindSessionToasts(session);
-    set({ session, screen: 'playing', dialogue: null, minigame: null, reaction: null, lab: null, paused: false, toasts: [], revision: state.revision + 1 });
+    set({ session, screen: 'playing', dialogue: null, minigame: null, reaction: null, lab: null, expert: null, paused: false, toasts: [], revision: state.revision + 1 });
     if (fresh) {
       store.toast('info', `Bienvenue, ${data.player.name} !`, 'Explore l\'académie et parle à la Pr Ionis, au nord du grand hall.');
     }
@@ -198,7 +231,7 @@ export const store = {
     unbindSession?.();
     unbindSession = null;
     runner = null;
-    set({ session: null, screen: 'menu', dialogue: null, minigame: null, reaction: null, lab: null, paused: false, toasts: [], area: null, prompt: null });
+    set({ session: null, screen: 'menu', dialogue: null, minigame: null, reaction: null, lab: null, expert: null, paused: false, toasts: [], area: null, prompt: null });
   },
 
   save(silent = true) {
@@ -270,7 +303,7 @@ export const store = {
       store.save();
       const pending = pendingMinigame;
       pendingMinigame = null;
-      if (pending) store.openMinigame(pending);
+      if (pending) store.openMinigame(pending.id, undefined, pending.expert);
     }
   },
 
@@ -280,10 +313,24 @@ export const store = {
     set({ live });
   },
 
-  /** Ouvre un mini-jeu ; avec `challenge`, directement sur la cible du défi de la classe. */
-  openMinigame(minigameId: string, challenge?: { id: string; target: string }) {
+  /**
+   * Ouvre un mini-jeu ; avec `challenge`, directement sur la cible du défi de la classe ;
+   * avec `expert`, l'épreuve expert (seulement si le mini-jeu est réussi et en possède une).
+   */
+  openMinigame(minigameId: string, challenge?: { id: string; target: string }, expert = false) {
     const config = state.session?.pack.minigames[minigameId];
     if (!config) return;
+    if (expert) {
+      if (!config.expert || !state.session!.minigameProgress(minigameId).completed) return;
+      store.openMinigame(minigameId);
+      const order = drawExpertQuestions(config.targets.length, config.expert);
+      const now = performance.now();
+      set({
+        expert: { minigameId, title: config.title, settings: config.expert, order, q: 0, results: [], startedAt: now, questionStartedAt: now, attempts: 0, hintUsed: false, questionOver: false, summary: null, record: null },
+      });
+      goToTarget(order[0]!);
+      return;
+    }
     const progress = state.session!.minigameProgress(minigameId);
     const run = challenge ? { id: challenge.id, attempts: 0 } : undefined;
     if (isLabConfig(config)) {
@@ -320,12 +367,12 @@ export const store = {
   },
 
   setAtom(atom: AtomState) {
-    if (!state.minigame) return;
+    if (!state.minigame || state.expert?.questionOver) return;
     set({ minigame: { ...state.minigame, atom, status: 'building', feedback: [] } });
   },
 
   minigameResult(success: boolean, feedback: string[]) {
-    if (!state.minigame) return;
+    if (!state.minigame || state.expert?.questionOver) return;
     set({ minigame: { ...state.minigame, status: success ? 'success' : 'error', feedback } });
   },
 
@@ -341,12 +388,12 @@ export const store = {
   },
 
   setCoefficients(coefficients: number[]) {
-    if (!state.reaction) return;
+    if (!state.reaction || state.expert?.questionOver) return;
     set({ reaction: { ...state.reaction, coefficients, status: 'building', feedback: [] } });
   },
 
   reactionResult(success: boolean, feedback: string[]) {
-    if (!state.reaction) return;
+    if (!state.reaction || state.expert?.questionOver) return;
     set({ reaction: { ...state.reaction, status: success ? 'success' : 'error', feedback } });
   },
 
@@ -363,12 +410,12 @@ export const store = {
 
   /** Met à jour la réponse en cours d'un atelier (efface le dernier retour). */
   setLabAnswer<C extends LabConfig>(answer: AnswerOf<C>) {
-    if (!state.lab) return;
+    if (!state.lab || state.expert?.questionOver) return;
     set({ lab: { ...state.lab, answer, status: 'building', feedback: [] } as LabState });
   },
 
   labResult(success: boolean, feedback: string[]) {
-    if (!state.lab) return;
+    if (!state.lab || state.expert?.questionOver) return;
     set({ lab: { ...state.lab, status: success ? 'success' : 'error', feedback } });
   },
 
@@ -385,10 +432,106 @@ export const store = {
 
   closeMinigame() {
     lastModalClose = performance.now();
-    set({ minigame: null, reaction: null, lab: null });
+    set({ minigame: null, reaction: null, lab: null, expert: null });
     store.save();
   },
+
+  /* ---------------------------- mode expert ---------------------------- */
+
+  /** Réponse proposée pendant une épreuve expert (remplace la récompense du mode normal). */
+  expertAnswer(ok: boolean, feedback: string[]) {
+    const run = state.expert;
+    if (!run || run.questionOver || run.summary) return;
+    const attempts = run.attempts + 1;
+    if (ok) {
+      set({ expert: endQuestion({ ...run, attempts }, true) });
+      return showResult('success', feedback);
+    }
+    const left = attemptsLeft(run.settings, attempts);
+    if (left > 0) {
+      set({ expert: { ...run, attempts } });
+      const essais = left === Infinity ? '' : ` Essai${left > 1 ? 's' : ''} restant${left > 1 ? 's' : ''} : ${left}.`;
+      return showResult('error', run.settings.feedback === 'immediate' ? feedback : [`Ce n'est pas la bonne réponse.${essais} Prends le temps de vérifier avant de valider.`]);
+    }
+    set({ expert: endQuestion({ ...run, attempts }, false) });
+    showResult('error', ['Plus d’essai pour cette question. Voici ce qui n’allait pas :', ...feedback]);
+  },
+
+  /** Indice affiché (compté pour la pénalité). */
+  expertHint() {
+    if (state.expert && !state.expert.hintUsed) set({ expert: { ...state.expert, hintUsed: true } });
+  },
+
+  /** Vérifie le chronomètre ; appelé régulièrement par le HUD de l'épreuve. */
+  expertTick() {
+    const run = state.expert;
+    if (!run || run.summary || run.questionOver) return;
+    const now = performance.now();
+    const clock = expertClock(run.settings.timer, (now - run.startedAt) / 1000, (now - run.questionStartedAt) / 1000);
+    if (!clock?.expired) return;
+    if (run.settings.timer.mode === 'total') {
+      // Temps de l'épreuve écoulé : la question en cours et les suivantes sont perdues.
+      const ended = endQuestion(run, false, true);
+      const rest = run.order.slice(run.q + 1).map((target) => ({ target, solved: false, attempts: 0, hintUsed: false, seconds: 0, timedOut: true }));
+      return finish({ ...ended, results: [...ended.results, ...rest] });
+    }
+    set({ expert: endQuestion(run, false, true) });
+    showResult('error', ['Temps écoulé pour cette question.']);
+  },
+
+  /** Question suivante, ou bilan à la fin de l'épreuve. */
+  expertNext() {
+    const run = state.expert;
+    if (!run || !run.questionOver) return;
+    const q = run.q + 1;
+    if (q >= run.order.length) return finish(run);
+    set({ expert: { ...run, q, attempts: 0, hintUsed: false, questionOver: false, questionStartedAt: performance.now() } });
+    goToTarget(run.order[q]!);
+  },
+
+  /** Relance la même épreuve (nouveau tirage). */
+  expertRetry() {
+    const run = state.expert;
+    if (!run) return;
+    store.openMinigame(run.minigameId, undefined, true);
+  },
 };
+
+/** Clôt la question en cours et enregistre son résultat. */
+function endQuestion(run: ExpertRun, solved: boolean, timedOut = false): ExpertRun {
+  const result: ExpertQuestionResult = {
+    target: run.order[run.q]!,
+    solved,
+    attempts: run.attempts,
+    hintUsed: run.hintUsed,
+    seconds: (performance.now() - run.questionStartedAt) / 1000,
+    ...(timedOut ? { timedOut } : {}),
+  };
+  return { ...run, questionOver: true, results: [...run.results, result] };
+}
+
+/** Bilan, records et récompenses ; le mini-jeu se ferme derrière la fenêtre de résultat. */
+function finish(run: ExpertRun) {
+  const summary = expertSummary(run.results, run.settings, run.order.length, (performance.now() - run.startedAt) / 1000);
+  const record = state.session?.recordExpertRun(run.minigameId, summary) ?? null;
+  set({ expert: { ...run, questionOver: true, summary, record }, minigame: null, reaction: null, lab: null });
+  store.save();
+}
+
+/** Affiche un résultat dans le mini-jeu ouvert, quel que soit son type. */
+function showResult(status: 'success' | 'error', feedback: string[]) {
+  if (state.lab) set({ lab: { ...state.lab, status, feedback } });
+  else if (state.reaction) set({ reaction: { ...state.reaction, status, feedback } });
+  else if (state.minigame) set({ minigame: { ...state.minigame, status, feedback } });
+}
+
+/** Place le mini-jeu ouvert sur une cible donnée, réponse remise à zéro. */
+function goToTarget(index: number) {
+  const { lab, reaction, minigame } = state;
+  if (lab) set({ lab: { ...lab, targetIndex: index, answer: newLabAnswer(lab.config, index), feedback: [], status: 'building' } as LabState });
+  else if (reaction) set({ reaction: { ...reaction, targetIndex: index, coefficients: freshCoefficients(reaction.config, index), feedback: [], status: 'building' } });
+  else if (minigame) set({ minigame: { ...minigame, targetIndex: index, atom: { ...EMPTY_ATOM }, feedback: [], status: 'building' } });
+}
 
 function freshCoefficients(config: EquationBalancerConfig, index: number): number[] {
   const t = config.targets[index]!;
@@ -397,11 +540,11 @@ function freshCoefficients(config: EquationBalancerConfig, index: number): numbe
 
 /** Une fenêtre (dialogue ou mini-jeu) bloque-t-elle l'exploration ? */
 export function isModalOpen(s: AppState): boolean {
-  return !!(s.dialogue || s.minigame || s.reaction || s.lab);
+  return !!(s.dialogue || s.minigame || s.reaction || s.lab || s.expert);
 }
 
 /** Un mini-jeu demandé pendant un dialogue s'ouvre à la fin de celui-ci. */
-let pendingMinigame: string | null = null;
+let pendingMinigame: { id: string; expert: boolean } | null = null;
 
 function bindSessionToasts(session: GameSession): () => void {
   const offs = [
@@ -414,9 +557,9 @@ function bindSessionToasts(session: GameSession): () => void {
     session.on('xp', ({ amount, reason }) => store.toast('xp', `+${amount} XP`, reason)),
     session.on('levelUp', ({ level, title }) => store.toast('level', `Niveau ${level} !`, title)),
     session.on('badge', ({ badge }) => store.toast('badge', 'Badge obtenu', session.pack.badges[badge]?.name ?? badge)),
-    session.on('openMinigame', ({ minigame }) => {
-      if (state.dialogue) pendingMinigame = minigame;
-      else store.openMinigame(minigame);
+    session.on('openMinigame', ({ minigame, expert }) => {
+      if (state.dialogue) pendingMinigame = { id: minigame, expert: !!expert };
+      else store.openMinigame(minigame, undefined, !!expert);
     }),
   ];
   return () => offs.forEach((off) => off());

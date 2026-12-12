@@ -7,7 +7,13 @@ import { EventBus, GameEvents } from '../EventBus';
 
 /** Camarades du mode classe : autant de tenues que LIVE.looks. */
 export const CLASSMATE_SHEETS = Array.from({ length: LIVE.looks }, (_, i) => `classmate-${i}`);
-export const CHARACTER_SHEETS = ['player', 'npc-ionis', 'npc-leo', 'npc-becher', ...CLASSMATE_SHEETS] as const;
+/** Feuilles toujours chargées ; celles des PNJ viennent du pack de contenu (`npcs.json`). */
+export const CHARACTER_SHEETS = ['player', ...CLASSMATE_SHEETS] as const;
+
+function characterSheets(): string[] {
+  const npcs = store.get().pack?.npcs.map((n) => n.sprite) ?? [];
+  return [...new Set<string>([...CHARACTER_SHEETS, ...npcs])];
+}
 const FX = ['soft-dot', 'glow', 'sparkle', 'pixel', 'proton', 'neutron', 'electron', 'quest-marker', 'talk-bubble'];
 
 /** Clé du cache où l'on garde le JSON brut d'une carte de pack d'art (re-parsé à chaque création). */
@@ -25,7 +31,7 @@ export class Boot extends Phaser.Scene {
   preload() {
     const pack = store.get().pack!;
     const lit = store.get().settings.quality !== 'economy';
-    for (const key of CHARACTER_SHEETS) {
+    for (const key of characterSheets()) {
       const found = characterAsset(key);
       if (!found) throw new Error(`Personnage « ${key} » absent du registre graphique`);
       const { pack: owner, asset } = found;
@@ -61,7 +67,7 @@ export class Boot extends Phaser.Scene {
   }
 
   async create() {
-    for (const key of CHARACTER_SHEETS) {
+    for (const key of characterSheets()) {
       const { asset } = characterAsset(key)!;
       for (const [name, anim] of Object.entries(asset.animations)) {
         this.anims.create({

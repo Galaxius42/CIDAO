@@ -1,12 +1,13 @@
 import { Fragment, useEffect, useState } from 'react';
 import { analyzeEquation, checkEquation, formatFormula, type EquationSpecies } from '@elementa/core';
 import { store } from '../state/store';
+import { HintToggle, expertNextLabel } from './expert/HintToggle';
 import { useStore } from '../state/useStore';
 import { reportChallengeAttempt } from '../state/live';
 
 /** Panneau de commande de la balance des réactions (la balance elle-même est dessinée par ReactionLab). */
 export function ReactionPanel() {
-  const { reaction, session } = useStore();
+  const { reaction, session, expert } = useStore();
   const [showHint, setShowHint] = useState(false);
 
   useEffect(() => setShowHint(false), [reaction?.targetIndex]);
@@ -17,7 +18,7 @@ export function ReactionPanel() {
       if (!r || r.status === 'complete') return;
       if (e.key === 'Enter') {
         e.preventDefault();
-        if (r.status === 'success') next();
+        if (r.status === 'success' || store.get().expert?.questionOver) next();
         else validate();
       } else if (e.key === 'Escape') {
         e.preventDefault();
@@ -34,7 +35,7 @@ export function ReactionPanel() {
   const analysis = analyzeEquation(target, coefficients);
   const progress = session.minigameProgress(config.id);
   const nr = target.reactants.length;
-  const locked = status === 'success';
+  const locked = status === 'success' || !!expert?.questionOver;
 
   const side = (list: EquationSpecies[], offset: number) =>
     list.map((sp, i) => {
@@ -72,13 +73,13 @@ export function ReactionPanel() {
         <button className="icon-btn" onClick={() => store.closeMinigame()} aria-label="Quitter la balance des réactions" title="Quitter (Échap)">×</button>
       </header>
 
-      <ol className="atom-steps">
+      {!expert && <ol className="atom-steps">
         {config.targets.map((t, i) => (
           <li key={t.id} title={t.label} className={progress.completedTargets.includes(t.id) ? 'done' : i === targetIndex ? 'current' : ''}>
             {i + 1}
           </li>
         ))}
-      </ol>
+      </ol>}
 
       {status === 'complete' ? (
         <div className="atom-complete" data-testid="reaction-complete">
@@ -101,7 +102,7 @@ export function ReactionPanel() {
                 <Fragment key={`p${i}`}>{i > 0 && <span className="eq-op">+</span>}{term(sp, coefficients[nr + i]!)}</Fragment>
               ))}
             </div>
-            <button className="link-btn" onClick={() => setShowHint((v) => !v)}>{showHint ? "Masquer l'indice" : 'Afficher un indice'}</button>
+            <HintToggle show={showHint} onToggle={() => setShowHint((v) => !v)} testId="reaction-hint-toggle" />
           </section>
           {showHint && <p className="atom-hint">{target.hint}</p>}
 
@@ -131,16 +132,16 @@ export function ReactionPanel() {
 
           {(feedback.length > 0 || status === 'success') && (
             <div className={`atom-feedback ${status}`} role="alert" data-testid="reaction-feedback">
-              {status === 'success' && <strong>Équation équilibrée ! +{target.xp} XP</strong>}
-              {status === 'error' && <strong>Pas encore…</strong>}
+              {status === 'success' && <strong>Équation équilibrée !{expert ? '' : ` +${target.xp} XP`}</strong>}
+              {status === 'error' && <strong>{expert?.questionOver ? 'Question perdue' : 'Pas encore…'}</strong>}
               <ul>{feedback.map((f) => <li key={f}>{f}</li>)}</ul>
             </div>
           )}
 
           <footer className="atom-actions">
-            {status === 'success' ? (
+            {status === 'success' || expert?.questionOver ? (
               <button className="btn primary" autoFocus onClick={next} data-testid="reaction-next">
-                {reaction.challenge ? 'Défi réussi : retour à la classe' : targetIndex + 1 < config.targets.length ? 'Équation suivante →' : 'Terminer'}
+                {expertNextLabel() ?? (reaction.challenge ? 'Défi réussi : retour à la classe' : targetIndex + 1 < config.targets.length ? 'Équation suivante →' : 'Terminer')}
               </button>
             ) : (
               <button className="btn primary" onClick={validate} data-testid="reaction-validate">
@@ -168,6 +169,7 @@ function validate() {
   const target = r.config.targets[r.targetIndex]!;
   session.recordAttempt(r.config.id);
   const result = checkEquation(target, r.coefficients);
+  if (store.get().expert) return store.expertAnswer(result.ok, result.feedback);
   if (result.ok) {
     session.completeTarget(r.config.id, target.id, target.xp, `Équation équilibrée : ${target.label}`);
     store.reactionResult(true, result.feedback);
@@ -180,6 +182,7 @@ function validate() {
 function next() {
   const { reaction: r, session } = store.get();
   if (!r || !session) return;
+  if (store.get().expert) return store.expertNext();
   // Défi de la classe : une seule cible, on revient dans l'académie.
   if (r.challenge) return store.closeMinigame();
   if (r.targetIndex + 1 >= r.config.targets.length) session.completeMinigame(r.config.id, r.config.completionXp);

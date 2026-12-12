@@ -463,3 +463,39 @@ canvas { touch-action: none; }
 .credits-h3 { font-size: 0.95rem; margin: 0.6rem 0 0.2rem; color: var(--muted); }
 .credits ul { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.45; }
 .credits a { color: var(--cyan); }
+
+/* ── Épreuves expertes ──────────────────────────────────────────── */
+.expert-hud { position: absolute; top: 16px; left: 16px; right: 432px; z-index: 16; display: flex; gap: 18px; align-items: center; padding: 10px 16px; flex-wrap: wrap; }
+.expert-hud-title { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+.expert-hud-title strong { font-size: 1rem; }
+.expert-hud-stat { display: flex; flex-direction: column; align-items: center; position: relative; min-width: 72px; }
+.expert-hud-stat span { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.expert-hud-stat strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.expert-hud-stat.timer strong { color: var(--gold); }
+.expert-hud-stat.timer.urgent strong { color: var(--danger, #ff7a7a); animation: expert-pulse 0.5s ease-in-out infinite alternate; }
+.expert-hud-stat.timer.overtime strong { color: var(--muted); }
+.expert-bar { display: block; width: 100%; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); overflow: hidden; margin-top: 3px; }
+.expert-bar::after { content: ''; display: block; height: 100%; width: calc(var(--p) * 100%); background: currentColor; color: var(--gold); }
+@keyframes expert-pulse { to { opacity: 0.55; } }
+.expert-result-backdrop { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(8, 6, 18, 0.55); padding: 16px; }
+.expert-result { width: min(520px, 100%); padding: 24px; display: flex; flex-direction: column; gap: 12px; text-align: center; animation: slidein 0.3s ease-out; }
+.expert-result h2 { margin: 0; font-size: 1.6rem; }
+.expert-stars { font-size: 2.2rem; letter-spacing: 0.2em; color: rgba(255, 255, 255, 0.18); }
+.expert-stars .on { color: var(--gold); text-shadow: 0 0 12px rgba(255, 211, 107, 0.45); }
+.expert-result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.expert-result-grid div { display: flex; flex-direction: column; padding: 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); }
+.expert-result-grid span { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+.expert-result-grid strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.expert-result-grid small { color: var(--muted); }
+.expert-note { margin: 0; }
+.expert-note.success { color: var(--success); font-weight: 600; }
+.expert-best { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.expert-result-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .expert-hud { left: 6px; right: 6px; top: 6px; gap: 10px; padding: 6px 10px; }
+  .expert-hud-title { display: none; }
+  .expert-on .atom-panel { top: 76px; }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .expert-on .atom-panel { top: auto; }
+}

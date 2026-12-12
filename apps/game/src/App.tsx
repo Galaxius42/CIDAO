@@ -10,6 +10,8 @@ import { DialogBox } from './ui/DialogBox';
 import { AtomBuilderPanel } from './ui/AtomBuilderPanel';
 import { ReactionPanel } from './ui/ReactionPanel';
 import { LabPanel } from './ui/labs/LabPanel';
+import { ExpertHud } from './ui/expert/ExpertHud';
+import { ExpertResult } from './ui/expert/ExpertResult';
 import { PauseMenu } from './ui/PauseMenu';
 import { Toasts } from './ui/Toasts';
 import { LiveHud } from './ui/LiveHud';
@@ -42,16 +44,18 @@ export function App() {
   }, [s.settings.textScale, s.settings.reducedMotion]);
 
   return (
-    <div className={`app ${s.minigame || s.reaction || s.lab ? 'minigame-open' : ''} ${s.live ? 'live-on' : ''}`}>
+    <div className={`app ${s.minigame || s.reaction || s.lab || s.expert ? 'minigame-open' : ''} ${s.expert ? 'expert-on' : ''} ${s.live ? 'live-on' : ''}`}>
       {s.pack && <PhaserGame />}
       {s.screen === 'loading' && <LoadingScreen error={s.loadError} />}
       {s.screen === 'menu' && <MainMenu />}
-      {s.screen === 'playing' && !s.minigame && !s.reaction && !s.lab && <Hud />}
-      {s.screen === 'playing' && !s.minigame && !s.reaction && !s.lab && <LiveHud />}
+      {s.screen === 'playing' && !s.minigame && !s.reaction && !s.lab && !s.expert && <Hud />}
+      {s.screen === 'playing' && !s.minigame && !s.reaction && !s.lab && !s.expert && <LiveHud />}
       {s.dialogue && <DialogBox />}
       {s.minigame && <AtomBuilderPanel />}
       {s.reaction && <ReactionPanel />}
       {s.lab && <LabPanel />}
+      {s.expert && !s.expert.summary && <ExpertHud />}
+      {s.expert?.summary && <ExpertResult />}
       {s.paused && <PauseMenu />}
       <Toasts />
     </div>

@@ -3,6 +3,7 @@ import { analyzeAtom, checkAtom, electronConfigLabel, elementBySymbol, type Atom
 import { store } from '../state/store';
 import { useStore } from '../state/useStore';
 import { reportChallengeAttempt } from '../state/live';
+import { HintToggle, expertNextLabel } from './expert/HintToggle';
 
 type Kind = keyof AtomState;
 
@@ -13,7 +14,7 @@ const PARTICLES: { kind: Kind; label: string; charge: string; icon: string; key:
 ];
 
 export function AtomBuilderPanel() {
-  const { minigame, session } = useStore();
+  const { minigame, session, expert } = useStore();
   const [showHint, setShowHint] = useState(false);
 
   useEffect(() => setShowHint(false), [minigame?.targetIndex]);
@@ -28,7 +29,7 @@ export function AtomBuilderPanel() {
         e.preventDefault();
       } else if (e.key === 'Enter') {
         e.preventDefault();
-        if (mg.status === 'success') next();
+        if (mg.status === 'success' || store.get().expert?.questionOver) next();
         else validate();
       } else if (e.key === 'Escape') {
         e.preventDefault();
@@ -56,13 +57,13 @@ export function AtomBuilderPanel() {
         <button className="icon-btn" onClick={() => store.closeMinigame()} aria-label="Quitter le banc atomique" title="Quitter (Échap)">×</button>
       </header>
 
-      <ol className="atom-steps">
+      {!expert && <ol className="atom-steps">
         {config.targets.map((t, i) => (
           <li key={t.symbol} className={progress.completedTargets.includes(t.symbol) ? 'done' : i === targetIndex ? 'current' : ''}>
             {t.symbol}
           </li>
         ))}
-      </ol>
+      </ol>}
 
       {status === 'complete' ? (
         <div className="atom-complete" data-testid="atom-complete">
@@ -82,7 +83,7 @@ export function AtomBuilderPanel() {
             <div>
               <div className="target-label">Construis un atome de</div>
               <div className="target-name" data-testid="atom-target">{targetEl.name}</div>
-              <button className="link-btn" onClick={() => setShowHint((v) => !v)}>{showHint ? "Masquer l'indice" : 'Afficher un indice'}</button>
+              <HintToggle show={showHint} onToggle={() => setShowHint((v) => !v)} testId="atom-hint-toggle" />
             </div>
           </section>
           {showHint && <p className="atom-hint">{target.hint}</p>}
@@ -121,16 +122,16 @@ export function AtomBuilderPanel() {
 
           {feedback.length > 0 && (
             <div className={`atom-feedback ${status}`} role="alert" data-testid="atom-feedback">
-              {status === 'success' && <strong>Atome conforme ! +{target.xp} XP</strong>}
-              {status === 'error' && <strong>Pas encore…</strong>}
+              {status === 'success' && <strong>Atome conforme !{expert ? '' : ` +${target.xp} XP`}</strong>}
+              {status === 'error' && <strong>{expert?.questionOver ? 'Question perdue' : 'Pas encore…'}</strong>}
               <ul>{feedback.map((f) => <li key={f}>{f}</li>)}</ul>
             </div>
           )}
 
           <footer className="atom-actions">
-            {status === 'success' ? (
+            {status === 'success' || expert?.questionOver ? (
               <button className="btn primary" autoFocus onClick={next} data-testid="atom-next">
-                {minigame.challenge ? 'Défi réussi : retour à la classe' : targetIndex + 1 < config.targets.length ? 'Atome suivant →' : 'Terminer le protocole'}
+                {expertNextLabel() ?? (minigame.challenge ? 'Défi réussi : retour à la classe' : targetIndex + 1 < config.targets.length ? 'Atome suivant →' : 'Terminer le protocole')}
               </button>
             ) : (
               <button className="btn primary" onClick={validate} disabled={atom.protons + atom.neutrons + atom.electrons === 0} data-testid="atom-validate">
@@ -159,6 +160,7 @@ function validate() {
   const z = elementBySymbol(target.symbol)!.z;
   session.recordAttempt(mg.config.id);
   const result = checkAtom(mg.atom, target, z);
+  if (store.get().expert) return store.expertAnswer(result.success, result.success ? (target.fact ? [target.fact] : []) : result.feedback);
   if (result.success) {
     session.completeTarget(mg.config.id, target.symbol, target.xp);
     store.minigameResult(true, target.fact ? [target.fact] : []);
@@ -171,6 +173,7 @@ function validate() {
 function next() {
   const { minigame: mg, session } = store.get();
   if (!mg || !session) return;
+  if (store.get().expert) return store.expertNext();
   // Défi de la classe : une seule cible, on revient dans l'académie.
   if (mg.challenge) return store.closeMinigame();
   if (mg.targetIndex + 1 >= mg.config.targets.length) session.completeMinigame(mg.config.id, mg.config.completionXp);

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { checkLabAnswer, minigameTargets, MINIGAME_KIND_LABEL, type LabConfig } from '@elementa/core';
 import { store, type LabState } from '../../state/store';
 import { useStore } from '../../state/useStore';
+import { HintToggle, expertNextLabel } from '../expert/HintToggle';
 import { reportChallengeAttempt } from '../../state/live';
 import { MatterBody } from './MatterBody';
 import { PeriodicBody } from './PeriodicBody';
@@ -21,7 +22,7 @@ const UI: Record<LabConfig['type'], { validate: string; next: string; success: s
  * Le corps (commandes propres à l'atelier) dépend du type ; la scène Phaser correspondante dessine l'expérience.
  */
 export function LabPanel() {
-  const { lab, session } = useStore();
+  const { lab, session, expert } = useStore();
   const [showHint, setShowHint] = useState(false);
 
   useEffect(() => setShowHint(false), [lab?.targetIndex, lab?.config.id]);
@@ -35,7 +36,7 @@ export function LabPanel() {
         store.closeMinigame();
       } else if (e.key === 'Enter' && (e.target as HTMLElement)?.tagName !== 'BUTTON') {
         e.preventDefault();
-        if (l.status === 'success') next();
+        if (l.status === 'success' || store.get().expert?.questionOver) next();
         else validate();
       }
     };
@@ -76,13 +77,13 @@ export function LabPanel() {
         <button className="icon-btn" onClick={() => store.closeMinigame()} aria-label={`Quitter : ${config.title}`} title="Quitter (Échap)">×</button>
       </header>
 
-      <ol className="atom-steps">
+      {!expert && <ol className="atom-steps">
         {targets.map((t, i) => (
           <li key={t.key} title={config.type === 'ion-tests' ? undefined : t.label} className={progress.completedTargets.includes(t.key) ? 'done' : i === targetIndex ? 'current' : ''}>
             {config.type === 'periodic-table' ? t.key : i + 1}
           </li>
         ))}
-      </ol>
+      </ol>}
 
       {status === 'complete' ? (
         <div className="atom-complete" data-testid="lab-complete">
@@ -95,21 +96,21 @@ export function LabPanel() {
         <>
           {targetIndex === 0 && status === 'building' && progress.completedTargets.length === 0 && !lab.challenge && <p className="lab-intro">{config.intro}</p>}
           {body}
-          <button className="link-btn" onClick={() => setShowHint((v) => !v)} data-testid="lab-hint-toggle">{showHint ? 'Masquer l\'indice' : 'Afficher un indice'}</button>
+          <HintToggle show={showHint} onToggle={() => setShowHint((v) => !v)} testId="lab-hint-toggle" />
           {showHint && <p className="atom-hint" data-testid="lab-hint">{target.hint}</p>}
 
           {(feedback.length > 0 || status === 'success') && (
             <div className={`atom-feedback ${status}`} role="alert" data-testid="lab-feedback">
-              {status === 'success' && <strong>{ui.success} +{target.xp} XP</strong>}
-              {status === 'error' && <strong>Pas encore…</strong>}
+              {status === 'success' && <strong>{ui.success}{expert ? '' : ` +${target.xp} XP`}</strong>}
+              {status === 'error' && <strong>{expert?.questionOver ? 'Question perdue' : 'Pas encore…'}</strong>}
               <ul>{feedback.map((f) => <li key={f}>{f}</li>)}</ul>
             </div>
           )}
 
           <footer className="atom-actions">
-            {status === 'success' ? (
+            {status === 'success' || expert?.questionOver ? (
               <button className="btn primary" autoFocus onClick={next} data-testid="lab-next">
-                {lab.challenge ? 'Défi réussi : retour à la classe' : targetIndex + 1 < config.targets.length ? ui.next : 'Terminer'}
+                {expertNextLabel() ?? (lab.challenge ? 'Défi réussi : retour à la classe' : targetIndex + 1 < config.targets.length ? ui.next : 'Terminer')}
               </button>
             ) : (
               <button className="btn primary" onClick={validate} data-testid="lab-validate">
@@ -128,6 +129,7 @@ function validate() {
   if (!lab || !session || lab.status === 'success' || lab.status === 'complete') return;
   session.recordAttempt(lab.config.id);
   const result = checkLabAnswer(lab.config, lab.targetIndex, lab.answer);
+  if (store.get().expert) return store.expertAnswer(result.ok, result.feedback);
   if (result.ok) {
     const ref = minigameTargets(lab.config)[lab.targetIndex]!;
     session.completeTarget(lab.config.id, ref.key, lab.config.targets[lab.targetIndex]!.xp, `${lab.config.title} : ${ref.label}`);
@@ -139,6 +141,7 @@ function validate() {
 function next() {
   const { lab, session } = store.get();
   if (!lab || !session) return;
+  if (store.get().expert) return store.expertNext();
   // Défi de la classe : une seule cible, on revient dans l'académie.
   if (lab.challenge) return store.closeMinigame();
   if (lab.targetIndex + 1 >= lab.config.targets.length) session.completeMinigame(lab.config.id, lab.config.completionXp);
@@ -147,7 +150,7 @@ function next() {
 
 /** Raccourci typé pour modifier la réponse de l'atelier ouvert (ignoré après une réussite). */
 export function updateAnswer<C extends LabConfig>(lab: LabState<C>, patch: Partial<LabState<C>['answer']> | LabState<C>['answer']) {
-  if (lab.status === 'success') return;
+  if (lab.status === 'success' || store.get().expert?.questionOver) return;
   const current = lab.answer;
   const answer = current && typeof current === 'object' && patch && typeof patch === 'object' ? { ...current, ...patch } : patch;
   store.setLabAnswer<C>(answer as LabState<C>['answer']);
