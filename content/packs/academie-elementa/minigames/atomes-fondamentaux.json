@@ -1,16 +1,22 @@
 {
   "id": "atomes-fondamentaux",
   "type": "atom-builder",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Banc atomique — Atomes fondamentaux",
   "intro": "Assemble protons, neutrons et électrons pour reproduire chaque atome. Le nombre de protons fixe l'identité de l'élément.",
   "level": "college",
   "showShells": true,
-  "maxParticles": { "protons": 10, "neutrons": 12, "electrons": 12 },
+  "maxParticles": {
+    "protons": 10,
+    "neutrons": 12,
+    "electrons": 12
+  },
   "targets": [
     {
       "symbol": "He",
-      "acceptedNeutrons": [2],
+      "acceptedNeutrons": [
+        2
+      ],
       "charge": 0,
       "hint": "L'hélium a pour numéro atomique Z = 2. Son isotope le plus courant a un nombre de masse A = 4.",
       "fact": "L'hélium est le deuxième élément le plus abondant de l'Univers : il est fabriqué dans le cœur des étoiles.",
@@ -18,7 +24,10 @@
     },
     {
       "symbol": "C",
-      "acceptedNeutrons": [6, 7],
+      "acceptedNeutrons": [
+        6,
+        7
+      ],
       "charge": 0,
       "hint": "Le carbone a Z = 6. Le carbone 12 (A = 12) est le plus répandu.",
       "fact": "Le carbone 14, un isotope radioactif, permet de dater des restes organiques jusqu'à environ 50 000 ans.",
@@ -26,12 +35,29 @@
     },
     {
       "symbol": "O",
-      "acceptedNeutrons": [8],
+      "acceptedNeutrons": [
+        8
+      ],
       "charge": 0,
       "hint": "L'oxygène a Z = 8 et A = 16. Pense à bien remplir la couche K avant la couche L.",
       "fact": "L'oxygène représente environ 21 % de l'air que nous respirons.",
       "xp": 50
     }
   ],
-  "completionXp": 60
+  "completionXp": 60,
+  "expert": {
+    "shuffle": true,
+    "questions": 3,
+    "timer": {
+      "mode": "per-question",
+      "seconds": 45,
+      "onTimeout": "fail"
+    },
+    "attempts": 2,
+    "hints": "penalty",
+    "feedback": "deferred",
+    "passPercent": 60,
+    "xp": 40,
+    "badge": "esprit-expert"
+  }
 }

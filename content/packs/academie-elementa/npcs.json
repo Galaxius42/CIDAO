@@ -34,5 +34,17 @@
     "dialogue": "becher",
     "idle": "hover",
     "accent": "#38bdf8"
+  },
+  {
+    "id": "dr-kelvin",
+    "name": "Dr Kelvin",
+    "role": "Responsable des épreuves expertes",
+    "sprite": "npc-kelvin",
+    "map": "academie",
+    "spawn": "npc-kelvin",
+    "facing": "down",
+    "dialogue": "dr-kelvin",
+    "idle": "breathe",
+    "accent": "#7cd5c4"
   }
 ]

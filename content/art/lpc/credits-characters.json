@@ -78,7 +78,8 @@
         "classmate-2",
         "classmate-3",
         "classmate-4",
-        "classmate-5"
+        "classmate-5",
+        "npc-kelvin"
       ]
     },
     "feet/shoes/basic/thin": {
@@ -107,7 +108,8 @@
         "classmate-2",
         "classmate-3",
         "classmate-4",
-        "classmate-5"
+        "classmate-5",
+        "npc-kelvin"
       ]
     },
     "legs/pants/thin": {
@@ -141,7 +143,8 @@
         "classmate-2",
         "classmate-3",
         "classmate-4",
-        "classmate-5"
+        "classmate-5",
+        "npc-kelvin"
       ]
     },
     "torso/clothes/shortsleeve/tshirt": {
@@ -245,7 +248,8 @@
       ],
       "notes": "see details at https://opengameart.org/content/lpc-character-bases",
       "files": [
-        "npc-ionis"
+        "npc-ionis",
+        "npc-kelvin"
       ]
     },
     "torso/clothes/longsleeve/longsleeve2_buttoned": {
@@ -266,7 +270,8 @@
       ],
       "notes": "original by ElizaWy; spellcast/thrust/shoot/hurt/male adapted from original by JaidynReiman",
       "files": [
-        "npc-ionis"
+        "npc-ionis",
+        "npc-kelvin"
       ]
     },
     "torso/clothes/robe": {
@@ -321,7 +326,8 @@
       ],
       "notes": "",
       "files": [
-        "npc-ionis"
+        "npc-ionis",
+        "npc-kelvin"
       ]
     },
     "hair/bangs_bun": {
@@ -376,7 +382,8 @@
       "notes": "Original by bluecarrot16, animations by ElizaWy.",
       "files": [
         "npc-leo",
-        "classmate-4"
+        "classmate-4",
+        "npc-kelvin"
       ]
     },
     "head/heads/human/female": {
@@ -398,7 +405,8 @@
       "files": [
         "classmate-0",
         "classmate-2",
-        "classmate-5"
+        "classmate-5",
+        "npc-kelvin"
       ]
     },
     "hair/long_straight": {

@@ -228,6 +228,7 @@ const spawns = [
   point('npc-ionis', 'spawn', 22.5, 5.6),
   point('npc-leo', 'spawn', 7.5, 18.4),
   point('npc-becher', 'spawn', 36, 7.2),
+  point('npc-kelvin', 'spawn', 24.5, 16.6),
 ];
 
 const lights = [

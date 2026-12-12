@@ -1,7 +1,7 @@
 {
   "id": "balance-reactions",
   "type": "equation-balancer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Balance des réactions",
   "intro": "Lors d'une transformation chimique, les atomes se réarrangent : aucun n'apparaît, aucun ne disparaît. Ajuste les coefficients pour qu'il y ait autant d'atomes de chaque sorte des deux côtés de la flèche.",
   "level": "college",
@@ -104,5 +104,20 @@
       "xp": 50
     }
   ],
-  "completionXp": 60
+  "completionXp": 60,
+  "expert": {
+    "shuffle": true,
+    "questions": 4,
+    "timer": {
+      "mode": "total",
+      "seconds": 180,
+      "onTimeout": "fail"
+    },
+    "attempts": 2,
+    "hints": "hidden",
+    "feedback": "deferred",
+    "passPercent": 60,
+    "xp": 50,
+    "badge": "esprit-expert"
+  }
 }

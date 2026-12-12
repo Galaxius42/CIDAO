@@ -1,19 +1,66 @@
 {
   "id": "tableau-periodique",
   "type": "periodic-table",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Le grand tableau",
   "intro": "Range chaque élément dans le tableau périodique. Observe son atome : le nombre de couches occupées donne la ligne, le nombre d'électrons sur la couche externe donne la colonne.",
   "level": "college",
   "showConfiguration": true,
-  "landmarks": ["H", "He"],
-  "targets": [
-    { "symbol": "Li", "hint": "Le lithium a 3 électrons : 2 sur la couche K, 1 sur la couche L.", "fact": "Le lithium est le métal des batteries de nos téléphones.", "xp": 15 },
-    { "symbol": "C", "hint": "Le carbone a 4 électrons sur sa couche externe.", "fact": "Le carbone est l'élément de base de toutes les molécules du vivant.", "xp": 15 },
-    { "symbol": "O", "hint": "Compte les électrons de la couche L de l'oxygène.", "xp": 15 },
-    { "symbol": "Na", "hint": "11 électrons : (K)2 (L)8 (M)1. Combien de couches occupées ?", "fact": "Le sodium réagit violemment avec l'eau : on le conserve dans l'huile.", "xp": 20 },
-    { "symbol": "Cl", "hint": "Il ne manque qu'un électron au chlore pour compléter sa couche externe.", "fact": "Le chlore et le sodium forment le chlorure de sodium : le sel de cuisine.", "xp": 20 },
-    { "symbol": "Ar", "hint": "La couche externe de l'argon est pleine, comme celle du néon.", "fact": "L'argon, gaz noble très peu réactif, remplit certaines ampoules et protège les soudures.", "xp": 20 }
+  "landmarks": [
+    "H",
+    "He"
   ],
-  "completionXp": 50
+  "targets": [
+    {
+      "symbol": "Li",
+      "hint": "Le lithium a 3 électrons : 2 sur la couche K, 1 sur la couche L.",
+      "fact": "Le lithium est le métal des batteries de nos téléphones.",
+      "xp": 15
+    },
+    {
+      "symbol": "C",
+      "hint": "Le carbone a 4 électrons sur sa couche externe.",
+      "fact": "Le carbone est l'élément de base de toutes les molécules du vivant.",
+      "xp": 15
+    },
+    {
+      "symbol": "O",
+      "hint": "Compte les électrons de la couche L de l'oxygène.",
+      "xp": 15
+    },
+    {
+      "symbol": "Na",
+      "hint": "11 électrons : (K)2 (L)8 (M)1. Combien de couches occupées ?",
+      "fact": "Le sodium réagit violemment avec l'eau : on le conserve dans l'huile.",
+      "xp": 20
+    },
+    {
+      "symbol": "Cl",
+      "hint": "Il ne manque qu'un électron au chlore pour compléter sa couche externe.",
+      "fact": "Le chlore et le sodium forment le chlorure de sodium : le sel de cuisine.",
+      "xp": 20
+    },
+    {
+      "symbol": "Ar",
+      "hint": "La couche externe de l'argon est pleine, comme celle du néon.",
+      "fact": "L'argon, gaz noble très peu réactif, remplit certaines ampoules et protège les soudures.",
+      "xp": 20
+    }
+  ],
+  "completionXp": 50,
+  "expert": {
+    "shuffle": true,
+    "questions": 6,
+    "timer": {
+      "mode": "total",
+      "seconds": 120,
+      "onTimeout": "fail"
+    },
+    "attempts": 1,
+    "hints": "hidden",
+    "feedback": "deferred",
+    "passPercent": 60,
+    "xp": 40,
+    "badge": "esprit-expert"
+  }
 }

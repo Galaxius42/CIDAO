@@ -269,6 +269,7 @@ const spawns = [
   point('npc-ionis', 18.6, 9.6),
   point('npc-leo', 8.5, 11.4),
   point('npc-becher', 33, 10.2),
+  point('npc-kelvin', 27.5, 18.4),
 ];
 const lightsObjs = [
   // Lumière du jour par les fenêtres (couleur selon la pièce)

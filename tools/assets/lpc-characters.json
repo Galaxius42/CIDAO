@@ -1,45 +1,281 @@
 {
   "$comment": "Recettes des personnages composés à partir des calques du Universal LPC Spritesheet Character Generator (art d'artistes, CC-BY-SA 3.0 / GPL 3.0 / OGA-BY 3.0). Régénérer : pnpm art:lpc",
-  "animations": ["walk", "idle", "emote", "sit"],
+  "animations": [
+    "walk",
+    "idle",
+    "emote",
+    "sit"
+  ],
   "characters": {
     "player": {
-      "body": "teen", "skin": "light",
+      "body": "teen",
+      "skin": "light",
       "layers": [
-        ["feet/shoes/feet_shoes_basic.json", "brown"],
-        ["legs/pants/legs_pants.json", "navy"],
-        ["torso/shirts/shortsleeve/torso_clothes_tshirt.json", "teal"],
-        ["head/heads/human/heads_human_male.json"],
-        ["hair/short/hair_bedhead.json", "dark_brown"]
+        [
+          "feet/shoes/feet_shoes_basic.json",
+          "brown"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "navy"
+        ],
+        [
+          "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+          "teal"
+        ],
+        [
+          "head/heads/human/heads_human_male.json"
+        ],
+        [
+          "hair/short/hair_bedhead.json",
+          "dark_brown"
+        ]
       ]
     },
     "npc-ionis": {
-      "body": "female", "skin": "light",
+      "body": "female",
+      "skin": "light",
       "layers": [
-        ["feet/shoes/feet_shoes_basic.json", "black"],
-        ["legs/pants/legs_pants.json", "slate"],
-        ["torso/shirts/longsleeve/torso_clothes_longsleeve2_buttoned.json", "lavender"],
-        ["torso/shirts/torso_clothes_robe.json", "white"],
-        ["head/heads/human/heads_human_female_elderly.json"],
-        ["hair/braids/hair_bangs_bun.json", "white"],
-        ["headwear/accessories/glasses/facial_glasses_round.json", "silver"]
+        [
+          "feet/shoes/feet_shoes_basic.json",
+          "black"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "slate"
+        ],
+        [
+          "torso/shirts/longsleeve/torso_clothes_longsleeve2_buttoned.json",
+          "lavender"
+        ],
+        [
+          "torso/shirts/torso_clothes_robe.json",
+          "white"
+        ],
+        [
+          "head/heads/human/heads_human_female_elderly.json"
+        ],
+        [
+          "hair/braids/hair_bangs_bun.json",
+          "white"
+        ],
+        [
+          "headwear/accessories/glasses/facial_glasses_round.json",
+          "silver"
+        ]
       ]
     },
     "npc-leo": {
-      "body": "teen", "skin": "bronze",
+      "body": "teen",
+      "skin": "bronze",
       "layers": [
-        ["feet/shoes/feet_shoes_basic.json", "white"],
-        ["legs/pants/legs_pants.json", "charcoal"],
-        ["torso/shirts/shortsleeve/torso_clothes_tshirt.json", "forest"],
-        ["head/heads/human/heads_human_male.json"],
-        ["hair/afro/hair_natural.json", "black"],
-        ["headwear/accessories/glasses/facial_glasses.json", "black"]
+        [
+          "feet/shoes/feet_shoes_basic.json",
+          "white"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "charcoal"
+        ],
+        [
+          "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+          "forest"
+        ],
+        [
+          "head/heads/human/heads_human_male.json"
+        ],
+        [
+          "hair/afro/hair_natural.json",
+          "black"
+        ],
+        [
+          "headwear/accessories/glasses/facial_glasses.json",
+          "black"
+        ]
       ]
     },
-    "classmate-0": { "body": "teen", "skin": "light", "layers": [["feet/shoes/feet_shoes_basic.json", "black"], ["legs/pants/legs_pants.json", "charcoal"], ["torso/shirts/shortsleeve/torso_clothes_tshirt.json", "red"], ["head/heads/human/heads_human_female.json"], ["hair/long/hair_long_straight.json", "ginger"]] },
-    "classmate-1": { "body": "teen", "skin": "brown", "layers": [["feet/shoes/feet_shoes_basic.json", "white"], ["legs/pants/legs_pants.json", "slate"], ["torso/shirts/longsleeve/torso_clothes_longsleeve2_polo.json", "teal"], ["head/heads/human/heads_human_male.json"], ["hair/curly/hair_curly_short.json", "black"]] },
-    "classmate-2": { "body": "teen", "skin": "amber", "layers": [["feet/shoes/feet_shoes_basic.json", "black"], ["legs/pants/legs_pants.json", "navy"], ["torso/shirts/longsleeve/torso_clothes_longsleeve2_cardigan.json", "orange"], ["head/heads/human/heads_human_female.json"], ["hair/braids/hair_bangs_bun.json", "black"]] },
-    "classmate-3": { "body": "teen", "skin": "olive", "layers": [["feet/shoes/feet_shoes_basic.json", "brown"], ["legs/pants/legs_pants.json", "navy"], ["torso/shirts/shortsleeve/torso_clothes_tshirt.json", "purple"], ["head/heads/human/heads_human_male.json"], ["hair/short/hair_bedhead.json", "chestnut"]] },
-    "classmate-4": { "body": "teen", "skin": "black", "layers": [["feet/shoes/feet_shoes_basic.json", "white"], ["legs/pants/legs_pants.json", "gray"], ["torso/shirts/shortsleeve/torso_clothes_tshirt.json", "yellow"], ["head/heads/human/heads_human_male.json"], ["hair/afro/hair_natural.json", "black"], ["headwear/accessories/glasses/facial_glasses.json", "black"]] },
-    "classmate-5": { "body": "teen", "skin": "light", "layers": [["feet/shoes/feet_shoes_basic.json", "brown"], ["legs/pants/legs_pants.json", "bluegray"], ["torso/shirts/longsleeve/torso_clothes_longsleeve2_polo.json", "green"], ["head/heads/human/heads_human_female.json"], ["hair/bob/hair_bob.json", "blonde"]] }
+    "classmate-0": {
+      "body": "teen",
+      "skin": "light",
+      "layers": [
+        [
+          "feet/shoes/feet_shoes_basic.json",
+          "black"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "charcoal"
+        ],
+        [
+          "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+          "red"
+        ],
+        [
+          "head/heads/human/heads_human_female.json"
+        ],
+        [
+          "hair/long/hair_long_straight.json",
+          "ginger"
+        ]
+      ]
+    },
+    "classmate-1": {
+      "body": "teen",
+      "skin": "brown",
+      "layers": [
+        [
+          "feet/shoes/feet_shoes_basic.json",
+          "white"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "slate"
+        ],
+        [
+          "torso/shirts/longsleeve/torso_clothes_longsleeve2_polo.json",
+          "teal"
+        ],
+        [
+          "head/heads/human/heads_human_male.json"
+        ],
+        [
+          "hair/curly/hair_curly_short.json",
+          "black"
+        ]
+      ]
+    },
+    "classmate-2": {
+      "body": "teen",
+      "skin": "amber",
+      "layers": [
+        [
+          "feet/shoes/feet_shoes_basic.json",
+          "black"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "navy"
+        ],
+        [
+          "torso/shirts/longsleeve/torso_clothes_longsleeve2_cardigan.json",
+          "orange"
+        ],
+        [
+          "head/heads/human/heads_human_female.json"
+        ],
+        [
+          "hair/braids/hair_bangs_bun.json",
+          "black"
+        ]
+      ]
+    },
+    "classmate-3": {
+      "body": "teen",
+      "skin": "olive",
+      "layers": [
+        [
+          "feet/shoes/feet_shoes_basic.json",
+          "brown"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "navy"
+        ],
+        [
+          "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+          "purple"
+        ],
+        [
+          "head/heads/human/heads_human_male.json"
+        ],
+        [
+          "hair/short/hair_bedhead.json",
+          "chestnut"
+        ]
+      ]
+    },
+    "classmate-4": {
+      "body": "teen",
+      "skin": "black",
+      "layers": [
+        [
+          "feet/shoes/feet_shoes_basic.json",
+          "white"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "gray"
+        ],
+        [
+          "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+          "yellow"
+        ],
+        [
+          "head/heads/human/heads_human_male.json"
+        ],
+        [
+          "hair/afro/hair_natural.json",
+          "black"
+        ],
+        [
+          "headwear/accessories/glasses/facial_glasses.json",
+          "black"
+        ]
+      ]
+    },
+    "classmate-5": {
+      "body": "teen",
+      "skin": "light",
+      "layers": [
+        [
+          "feet/shoes/feet_shoes_basic.json",
+          "brown"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "bluegray"
+        ],
+        [
+          "torso/shirts/longsleeve/torso_clothes_longsleeve2_polo.json",
+          "green"
+        ],
+        [
+          "head/heads/human/heads_human_female.json"
+        ],
+        [
+          "hair/bob/hair_bob.json",
+          "blonde"
+        ]
+      ]
+    },
+    "npc-kelvin": {
+      "body": "female",
+      "skin": "brown",
+      "layers": [
+        [
+          "feet/shoes/feet_shoes_basic.json",
+          "black"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "navy"
+        ],
+        [
+          "torso/shirts/longsleeve/torso_clothes_longsleeve2_buttoned.json",
+          "teal"
+        ],
+        [
+          "head/heads/human/heads_human_female.json"
+        ],
+        [
+          "hair/afro/hair_natural.json",
+          "black"
+        ],
+        [
+          "headwear/accessories/glasses/facial_glasses_round.json",
+          "gold"
+        ]
+      ]
+    }
   }
 }
