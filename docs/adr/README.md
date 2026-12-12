@@ -1,0 +1,14 @@
+# Décisions d'architecture (ADR)
+
+Format court : contexte, décision, conséquences. Toute décision structurante (nouveau moteur, montée de
+version majeure, changement de format de contenu) ajoute un fichier numéroté ici.
+
+| N° | Décision |
+| --- | --- |
+| [0001](0001-phaser4-moteur-unique.md) | Phaser 4 comme moteur unique, sans RPG-JS |
+| [0002](0002-ui-react-au-dessus-de-phaser.md) | UI en React au-dessus du canvas, pont par un store |
+| [0003](0003-contenu-json-zod-versionne.md) | Contenu en JSON validé par zod, versionné par semver + git |
+| [0004](0004-cartes-tiled-et-art-genere.md) | Cartes Tiled et art pixel généré par code |
+| [0005](0005-serveur-fastify-prisma-memoire.md) | Fastify + Prisma 7, repli en mémoire |
+| [0006](0006-studio-mui9-xyflow13.md) | Studio : MUI 9 et React Flow 13 |
+| [0007](0007-deploiement-docker-caddy.md) | Déploiement Docker Compose + Caddy |

@@ -1,12 +1,82 @@
-# React + Vite
+# ELEMENTA — plateforme RPG éducative de chimie
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+ELEMENTA est un RPG 2D en pixel art (vue de dessus) pour apprendre la chimie au collège et au lycée,
+avec un **laboratoire de mini-jeux** et un **studio enseignant** qui permet de créer et de modifier le
+contenu pédagogique sans programmer.
 
-Currently, two official plugins are available:
+Cette première livraison est une *tranche verticale* jouable : menu principal, Académie des sciences
+explorable (éclairage dynamique, particules, collisions), personnage animé, 3 PNJ, système de dialogues,
+quête principale « L'Éveil de l'Atome », mini-jeu de construction d'atomes, XP et niveaux, sauvegarde de
+démonstration, et un studio enseignant (tableau de bord sur données fictives, éditeur nodal de dialogues,
+éditeur de mini-jeu, création à partir de modèles).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Jeu | Banc atomique | Studio enseignant |
+| --- | --- | --- |
+| ![Dialogue avec la Pr Ionis](docs/images/jeu-dialogue.png) | ![Banc atomique](docs/images/banc-atomique.png) | ![Éditeur nodal de dialogues](docs/images/studio-editeur.png) |
 
-## Expanding the ESLint configuration
+## Démarrage rapide
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Prérequis : Node ≥ 22.12 et pnpm 10.28.0 (`corepack enable`).
+
+```bash
+pnpm install
+```
+
+```bash
+pnpm dev
+```
+
+- Jeu : http://localhost:5173 (ajouter `?debug` pour l'API d'inspection `window.__ELEMENTA__`)
+- Studio enseignant : http://localhost:5174
+- API : http://localhost:3001/api/health
+
+Sans base de données, le serveur stocke les sauvegardes et les classes fictives **en mémoire**.
+Pour PostgreSQL, voir [docs/deployment.md](docs/deployment.md).
+
+Commandes de vérification :
+
+```bash
+pnpm typecheck && pnpm test && pnpm content:validate
+```
+
+```bash
+pnpm test:e2e
+```
+
+## Commandes de jeu
+
+| Action | Touches |
+| --- | --- |
+| Se déplacer | ZQSD, WASD ou flèches |
+| Parler / interagir | E, Espace ou Entrée |
+| Choisir une réponse | 1–9 ou flèches + Entrée |
+| Banc atomique | P / N / E ajoutent un proton / neutron / électron (Maj + touche pour retirer) |
+| Menu pause, journal, sauvegarde | Échap |
+
+## Organisation
+
+```
+apps/game      RPG + laboratoire (Phaser 4.3, React 19, Vite 8)
+apps/studio    Studio enseignant (React 19, MUI 9, React Flow 13)
+apps/server    API Fastify 5 (Prisma 7 / PostgreSQL 16, ou mémoire)
+packages/core  Schémas zod du contenu + moteurs purs (quêtes, dialogues, XP, atome, sauvegarde)
+content/       Contenu pédagogique versionné (JSON, cartes Tiled, tilesets) + modèles
+tools/         Générateurs d'art pixel et de carte, validation du contenu
+e2e/           Tests Playwright en vrai navigateur
+docs/          Architecture, ADR, composants réutilisés, limites, déploiement
+legacy/        Ancien site présent dans le dépôt avant ELEMENTA (conservé, hors périmètre)
+```
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Créer du contenu](docs/content.md)
+- [Composants open source étudiés et réutilisés](docs/reused-components.md)
+- [Décisions d'architecture (ADR)](docs/adr/)
+- [Déploiement Docker + Caddy](docs/deployment.md)
+- [Limites connues et suite](docs/limits.md)
+- [CLAUDE.md](CLAUDE.md) — règles permanentes pour les contributeur·rices et les agents
+
+Toutes les données d'élèves de ce dépôt sont **fictives**. Tout l'art est **original**, généré par
+`tools/art` ; ELEMENTA s'inspire de la qualité de jeux comme Eastward, CrossCode ou Sea of Stars sans
+reprendre leurs ressources ni leurs univers.

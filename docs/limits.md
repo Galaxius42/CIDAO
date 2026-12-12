@@ -1,0 +1,39 @@
+# Limites connues et suite
+
+## Périmètre volontairement réduit (première livraison)
+
+- **Un seul pack, une seule carte** (l'Académie), une quête principale, un type de mini-jeu
+  (construction d'atomes). Le programme complet n'est pas couvert.
+- **Pas de multijoueur**, pas de comptes : un seul emplacement de sauvegarde de démonstration (`demo`),
+  stocké dans le navigateur et copié sur le serveur.
+- **Pas d'authentification** sur le studio ni sur l'API d'écriture du contenu : à ajouter avant toute
+  mise en ligne (rôles enseignant·e / élève, lien avec les classes Prisma).
+- **Données enseignant fictives** : le tableau de bord n'est pas encore alimenté par les vraies
+  sauvegardes des élèves (le schéma Prisma `Student`/`SaveSlot` le permet).
+
+## Limites techniques
+
+- Écritures de contenu concurrentes non arbitrées (dernier enregistrement gagnant) ; pas de verrou ni
+  de brouillon/publication.
+- Le jeu charge le pack à l'ouverture de la page : recharger pour voir une modification faite dans le studio.
+- Le réglage « effets visuels » s'applique aux particules au (re)chargement de la scène.
+- Le moteur de dialogues ne gère pas encore de variables (nom du joueur dans le texte, compteurs).
+- Mini-jeu : modèle de Bohr simplifié (couches K, L, M ; Z ≤ 20), conforme au collège / seconde, pas
+  au-delà (pas de sous-couches s/p/d).
+- Les quêtes ont des objectifs séquentiels uniquement (pas d'objectifs parallèles ni de branches).
+- Art généré par code : soigné mais de niveau prototype ; il est conçu pour être remplacé fichier par
+  fichier par un·e artiste.
+- Le studio n'a pas encore d'éditeur visuel de quêtes ni de cartes (les cartes s'éditent dans Tiled).
+- Accessibilité : clavier complet dans le jeu, mais pas encore de mode daltonien, de lecteur d'écran
+  pour les dialogues ni de remappage des touches.
+- Les tests e2e tournent en WebGL logiciel (SwiftShader) : ils vérifient le comportement et
+  l'affichage, pas les performances. Le jeu n'a pas été profilé sur matériel scolaire réel.
+
+## Pistes pour la suite
+
+1. Authentification et rattachement des sauvegardes aux élèves → tableau de bord réel.
+2. Brouillons / publication du contenu, historique consultable dans le studio (git).
+3. Nouveaux mini-jeux : équilibrage d'équations, tableau périodique, molécules (ketcher, cf.
+   `reused-components.md`).
+4. Éditeur de quêtes nodal (React Flow) et prévisualisation du dialogue dans le studio.
+5. Nouvelles zones et cartes, art final.
