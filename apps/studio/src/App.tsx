@@ -5,12 +5,14 @@ import {
 import DashboardIcon from '@mui/icons-material/SpaceDashboardRounded';
 import LibraryIcon from '@mui/icons-material/AutoStoriesRounded';
 import PlayIcon from '@mui/icons-material/SportsEsportsRounded';
+import LiveIcon from '@mui/icons-material/GroupsRounded';
 import { useHashRoute } from './useHashRoute';
 import { api } from './api';
 import { Dashboard } from './pages/Dashboard';
 import { ContentLibrary } from './pages/ContentLibrary';
 import { DialogueEditor } from './pages/DialogueEditor';
 import { MinigameEditor } from './pages/MinigameEditor';
+import { LiveClass } from './pages/LiveClass';
 
 const DRAWER = 248;
 const GAME_URL: string = import.meta.env.VITE_GAME_URL ?? 'http://localhost:5173';
@@ -27,6 +29,7 @@ export function App() {
 
   const nav = [
     { id: 'dashboard', label: 'Tableau de bord', icon: <DashboardIcon /> },
+    { id: 'live', label: 'Classe en direct', icon: <LiveIcon /> },
     { id: 'content', label: 'Contenus pédagogiques', icon: <LibraryIcon /> },
   ];
 
@@ -64,6 +67,7 @@ export function App() {
       <Box component="main" sx={{ flex: 1, p: 3, pt: 11, minWidth: 0 }}>
         {offline && <Alert severity="error" sx={{ mb: 2 }}>Le serveur ELEMENTA est injoignable. Lancez <code>pnpm dev:server</code>.</Alert>}
         {page === 'dashboard' && <Dashboard />}
+        {page === 'live' && <LiveClass />}
         {page === 'content' && <ContentLibrary onOpen={(kind, id) => go(`${kind}/${id}`)} />}
         {page === 'dialogue' && route[1] && <DialogueEditor dialogueId={route[1]} onBack={() => go('content')} />}
         {page === 'minigame' && route[1] && <MinigameEditor minigameId={route[1]} onBack={() => go('content')} />}

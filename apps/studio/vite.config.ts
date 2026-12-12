@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     allowedHosts: ['.trycloudflare.com', '.pinggy.link', '.loca.lt'],
-    proxy: { '/api': process.env.API_PROXY ?? 'http://localhost:3001' },
+    proxy: { '/api': { target: process.env.API_PROXY ?? 'http://localhost:3001', ws: true } },
   },
   build: { chunkSizeWarningLimit: 1500 },
 });
