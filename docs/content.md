@@ -116,3 +116,6 @@ l'élève le rejoue auprès de Dr Kelvin une fois le mini-jeu réussi (ADR 0012)
 Score : 100 pts par question réussie, −25 par essai supplémentaire, −25 si l'indice pénalisé est
 affiché (minimum 10), plus un bonus de rapidité avec chronomètre. Étoiles : 1 si réussie, 2 à 75 %,
 3 à 90 %. Le meilleur score, le meilleur temps et le nombre d'essais sont gardés dans la sauvegarde.
+
+Captures (relues, tests e2e `expert.spec.ts` et `studio.spec.ts`) : `docs/images/expert/` — dialogue de
+Kelvin, question en cours, échec, réussite, chrono dépassé, Kelvin en style LPC, réglages du studio.
