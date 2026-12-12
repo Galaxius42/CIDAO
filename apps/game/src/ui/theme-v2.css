@@ -1,0 +1,130 @@
+/*
+ * Design system v2 — interface de l'Art Benchmark (packs d'art autres que « classic »).
+ * Activé par <html data-ui="v2"> (cf. state/art.ts). L'interface classique reste intacte.
+ *
+ * Palette : fond #101B23, surface #1C2D35, accent sarcelle #7CD5C4, information #62A8E5,
+ * quête/récompense sable #D9BA78, texte #EDF5F3. Pas de néon ni de halo : contraste, aplats,
+ * bordures fines. Typographie unique Inter (lisible, sans confusion Z/2, O/0, I/1/l).
+ */
+[data-ui='v2'] {
+  --bg: #101b23;
+  --surface: #1c2d35;
+  --surface-2: #233a44;
+  --surface-3: #2c4753;
+  --line: rgba(237, 245, 243, 0.12);
+  --line-strong: rgba(124, 213, 196, 0.45);
+  --ink: #edf5f3;
+  --muted: #a9bfc0;
+  --teal: #7cd5c4;
+  --blue: #62a8e5;
+  --sand: #d9ba78;
+  --violet: var(--teal);
+  --violet-deep: #2f6f66;
+  --cyan: var(--blue);
+  --gold: var(--sand);
+  --pink: #e59bb4;
+  --danger: #ef8a7d;
+  --success: #8fd694;
+  --glass: rgba(28, 45, 53, 0.96);
+  --glass-border: var(--line);
+  --radius: 10px;
+  --font-pixel: var(--font-ui);
+  /* 0 barré, l à queue, I à empattements : aucune confusion avec O, 1 ou I. */
+  font-feature-settings: 'zero' 1, 'cv05' 1, 'cv08' 1, 'ss02' 0;
+}
+[data-ui='v2'] body { font-feature-settings: inherit; }
+
+/* Surfaces : aplats opaques, ombre portée courte, pas de flou ni de lueur. */
+[data-ui='v2'] .glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: none;
+  box-shadow: 0 8px 24px rgba(4, 10, 14, 0.45);
+}
+[data-ui='v2'] kbd { font-family: var(--font-ui); font-weight: 600; background: var(--surface-2); border-color: var(--line); }
+
+/* Titres : graisse plutôt que police décorative. */
+[data-ui='v2'] .hud-name,
+[data-ui='v2'] .quest-title,
+[data-ui='v2'] .dialog-name,
+[data-ui='v2'] .toast-title,
+[data-ui='v2'] .atom-header h2,
+[data-ui='v2'] .menu-form h2,
+[data-ui='v2'] .menu-buttons h2,
+[data-ui='v2'] .journal-quest h3 { font-weight: 650; letter-spacing: 0; }
+[data-ui='v2'] .quest-kicker { font-weight: 650; letter-spacing: 0.12em; font-size: 0.7rem; }
+
+/* Boutons */
+[data-ui='v2'] .btn { font-weight: 600; font-size: 1rem; letter-spacing: 0; background: var(--surface-2); border-color: var(--line); border-radius: 8px; }
+[data-ui='v2'] .btn:hover,
+[data-ui='v2'] .btn:focus-visible { background: var(--surface-3); border-color: var(--teal); box-shadow: 0 0 0 2px rgba(124, 213, 196, 0.35); }
+[data-ui='v2'] .btn.primary { background: var(--teal); color: #0d2420; border-color: var(--teal); box-shadow: none; }
+[data-ui='v2'] .btn.primary small { color: #1e4a43; }
+[data-ui='v2'] .btn.primary:hover,
+[data-ui='v2'] .btn.primary:focus-visible { background: #94e0d1; }
+[data-ui='v2'] .btn.ghost { background: transparent; }
+[data-ui='v2'] .link-btn { color: var(--teal); }
+[data-ui='v2'] :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* Écrans d'accueil */
+[data-ui='v2'] .loading { background: var(--bg); }
+[data-ui='v2'] .menu-vignette { background: linear-gradient(180deg, rgba(16, 27, 35, 0.35), transparent 35%, transparent 55%, rgba(16, 27, 35, 0.85)); }
+[data-ui='v2'] .logo-title { font-weight: 800; letter-spacing: 0.2em; background: none; color: var(--ink); filter: drop-shadow(0 3px 0 rgba(4, 10, 14, 0.6)); }
+[data-ui='v2'] .logo-sub { color: var(--teal); text-shadow: none; font-weight: 600; letter-spacing: 0.32em; }
+[data-ui='v2'] .atom-logo { filter: none; }
+[data-ui='v2'] .menu-form input,
+[data-ui='v2'] .menu-form select { background: var(--bg); border-color: var(--line); border-radius: 8px; }
+
+/* HUD */
+[data-ui='v2'] .hud-player { padding: 8px 14px 8px 8px; min-width: 250px; }
+[data-ui='v2'] .level-badge { background: var(--sand); color: #2a2110; font-weight: 700; border-radius: 4px; }
+[data-ui='v2'] .xp-bar { height: 6px; background: var(--bg); border: 0; }
+[data-ui='v2'] .xp-fill { background: var(--teal); box-shadow: none; }
+[data-ui='v2'] .badge-icon { background: var(--surface-2); border: 1px solid var(--blue); color: var(--blue); box-shadow: none; }
+[data-ui='v2'] .hud-quest { border-left: 3px solid var(--sand); }
+[data-ui='v2'] .quest-objective { color: var(--ink); }
+[data-ui='v2'] .quest-objective .dot { box-shadow: none; }
+[data-ui='v2'] .quest-steps li { height: 4px; }
+[data-ui='v2'] .quest-steps li.done { background: var(--teal); }
+[data-ui='v2'] .quest-steps li.current { background: var(--sand); }
+[data-ui='v2'] .hud-area { font-weight: 700; letter-spacing: 0.08em; text-shadow: 0 2px 0 rgba(4, 10, 14, 0.85), 0 0 12px rgba(4, 10, 14, 0.6); }
+[data-ui='v2'] .hud-area::after { background: var(--teal); height: 2px; width: 40%; }
+[data-ui='v2'] .hud-prompt { background: var(--surface); border-color: var(--line-strong); font-weight: 600; border-radius: 8px; }
+[data-ui='v2'] .hud-controls { color: var(--ink); text-shadow: 0 1px 2px rgba(4, 10, 14, 0.9); }
+
+/* Portraits : cadre sobre, fond de la couleur du personnage atténuée. */
+[data-ui='v2'] .portrait { border-radius: 8px; border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 16%, var(--bg)); box-shadow: none; }
+
+/* Toasts */
+[data-ui='v2'] .toast { background: var(--surface); border-color: var(--line); border-left-width: 3px; border-radius: 8px; box-shadow: 0 6px 18px rgba(4, 10, 14, 0.4); }
+[data-ui='v2'] .toast-level,
+[data-ui='v2'] .toast-quest { background: var(--surface); }
+
+/* Dialogue : boîte large, texte grand, interligne généreux. */
+[data-ui='v2'] .dialog { border-color: var(--line); border-top: 3px solid var(--accent); padding: 16px 20px; }
+[data-ui='v2'] .dialog::before { display: none; }
+[data-ui='v2'] .dialog-name { color: var(--ink); font-size: 1.15rem; }
+[data-ui='v2'] .dialog-role { color: color-mix(in srgb, var(--accent) 65%, var(--ink)); font-weight: 500; }
+[data-ui='v2'] .dialog-text { font-size: 1.12rem; line-height: 1.6; }
+[data-ui='v2'] .dialog-choices button { background: var(--surface-2); border-color: var(--line); border-radius: 8px; }
+[data-ui='v2'] .dialog-choices button.selected { background: var(--surface-3); border-color: var(--teal); transform: none; box-shadow: inset 3px 0 0 var(--teal); }
+[data-ui='v2'] .choice-key { background: var(--bg); font-weight: 700; }
+
+/* Ateliers (6 mini-jeux) : panneaux, chips, tableau périodique, étapes. */
+[data-ui='v2'] .atom-steps li { background: var(--bg); border-color: var(--line); }
+[data-ui='v2'] .stepper button:hover:not(:disabled) { background: var(--surface-3); border-color: var(--teal); }
+[data-ui='v2'] .atom-analysis > div,
+[data-ui='v2'] .lab-observations { background: var(--bg); border-color: var(--line); }
+[data-ui='v2'] .lab-chips .chip:hover:not(:disabled) { border-color: var(--teal); background: var(--surface-3); }
+[data-ui='v2'] .lab-chips .chip.on { background: var(--teal); border-color: var(--teal); color: #0d2420; }
+[data-ui='v2'] .periodic .cell:hover:not(:disabled) { border-color: var(--teal); background: var(--surface-3); }
+[data-ui='v2'] .emote-btn:hover,
+[data-ui='v2'] .emote-btn:focus-visible { background: var(--surface-3); border-color: var(--teal); }
+[data-ui='v2'] .el-symbol,
+[data-ui='v2'] .equation,
+[data-ui='v2'] .species-label .formula,
+[data-ui='v2'] .stepper output { font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* Couleur jamais seule : les états d'étape portent aussi une forme. */
+[data-ui='v2'] .quest-steps li.done { height: 6px; }
+[data-ui='v2'] .quest-steps li.current { outline: 1px solid var(--ink); outline-offset: 1px; }

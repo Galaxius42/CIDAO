@@ -48,6 +48,8 @@ export async function loadArt(id: string): Promise<ArtState> {
   const first = packs.has(id) ? id : DEFAULT_ART;
   current = { id: first, packs, chain: artPackChain(packs, first) };
   document.documentElement.dataset.art = first;
+  // Interface v2 (design system de la refonte) avec tout pack autre que l'art historique.
+  document.documentElement.dataset.ui = first === DEFAULT_ART ? 'classic' : 'v2';
   return current;
 }
 
