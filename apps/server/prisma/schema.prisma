@@ -1,0 +1,56 @@
+// Modèle de données ELEMENTA (vertical slice).
+// Le contenu pédagogique (quêtes, dialogues…) n'est PAS ici : il vit dans `content/`
+// sous forme de JSON versionné. La base stocke les personnes et la progression.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Teacher {
+  id         String      @id @default(cuid())
+  displayName String
+  email      String      @unique
+  classrooms Classroom[]
+  createdAt  DateTime    @default(now())
+}
+
+model Classroom {
+  id        String    @id
+  name      String
+  level     String // « 4e », « 2nde »…
+  school    String
+  teacher   Teacher   @relation(fields: [teacherId], references: [id])
+  teacherId String
+  students  Student[]
+  createdAt DateTime  @default(now())
+}
+
+model Student {
+  id           String    @id
+  firstName    String
+  lastInitial  String
+  classroom    Classroom @relation(fields: [classroomId], references: [id])
+  classroomId  String
+  xp           Int       @default(0)
+  questStatus  String    @default("inactive") // inactive | active | completed
+  objectivesDone Int     @default(0)
+  atomsBuilt   Int       @default(0)
+  attempts     Int       @default(0)
+  playTimeMin  Int       @default(0)
+  lastSeenAt   DateTime?
+  difficulties String[]  @default([])
+
+  @@index([classroomId])
+}
+
+/// Sauvegarde de partie (JSON validé par `saveSchema` de @elementa/core).
+model SaveSlot {
+  slot      String   @id
+  data      Json
+  updatedAt DateTime @updatedAt
+}
