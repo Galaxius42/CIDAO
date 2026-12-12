@@ -1,8 +1,24 @@
 {
   "id": "professeure-ionis",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": "Pr Ionis — Mission d'accueil",
   "entries": [
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "ateliers-becher",
+        "status": "completed"
+      },
+      "node": "ateliers-fin"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "ateliers-becher",
+        "status": "active"
+      },
+      "node": "ateliers-rappel"
+    },
     {
       "when": {
         "type": "questStatus",
@@ -207,8 +223,21 @@
     "apres-quete": {
       "speaker": "Pr Ionis",
       "mood": "happy",
-      "text": "Tu maîtrises désormais les atomes et les réactions chimiques : bravo ! D'autres missions arriveront bientôt. En attendant, n'hésite pas à t'entraîner auprès de Bécher.",
+      "text": "Tu maîtrises désormais les atomes et les réactions chimiques : bravo ! Mais un·e chimiste se forme aussi à la paillasse. Bécher a installé quatre nouveaux ateliers au laboratoire.",
       "next": null,
+      "choices": [
+        {
+          "text": "Je veux les essayer !",
+          "next": "ateliers-mission",
+          "effects": []
+        },
+        {
+          "text": "Quels ateliers ?",
+          "next": "ateliers-liste",
+          "effects": []
+        }
+      ],
+      "effects": [],
       "editor": {
         "x": 1408,
         "y": 1440
@@ -311,6 +340,57 @@
       "editor": {
         "x": 1408,
         "y": 960
+      }
+    },
+    "ateliers-liste": {
+      "speaker": "Pr Ionis",
+      "mood": "thinking",
+      "text": "Un thermostat pour faire changer la matière d'état, le grand tableau périodique, des flacons dont il faut identifier les ions, et le papier pH pour reconnaître acides et bases.",
+      "next": "ateliers-mission",
+      "effects": [],
+      "choices": [],
+      "editor": {
+        "x": 1760,
+        "y": 1440
+      }
+    },
+    "ateliers-mission": {
+      "speaker": "Pr Ionis",
+      "text": "Voici ta mission : « Les ateliers de Bécher ». Fais-les dans l'ordre, Bécher te guidera. Reviens me voir quand tu auras tout réussi !",
+      "effects": [
+        {
+          "type": "startQuest",
+          "quest": "ateliers-becher"
+        }
+      ],
+      "next": null,
+      "choices": [],
+      "editor": {
+        "x": 1408,
+        "y": 1680
+      }
+    },
+    "ateliers-rappel": {
+      "speaker": "Pr Ionis",
+      "text": "Les ateliers t'attendent au laboratoire, auprès de Bécher. Observe bien avant de conclure : c'est la démarche scientifique !",
+      "next": null,
+      "effects": [],
+      "choices": [],
+      "editor": {
+        "x": 1408,
+        "y": 1920
+      }
+    },
+    "ateliers-fin": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Quatre ateliers réussis : tu es devenu·e un·e vrai·e chimiste de paillasse ! D'autres missions arriveront bientôt à l'académie.",
+      "next": null,
+      "effects": [],
+      "choices": [],
+      "editor": {
+        "x": 1408,
+        "y": 2160
       }
     }
   }

@@ -1,0 +1,44 @@
+{
+  "id": "atelier-ph",
+  "kind": "minigame",
+  "title": "Nuancier du pH (papier pH)",
+  "description": "Mini-jeu où l'élève mesure le pH de solutions au papier pH, les classe (acide, neutre, basique) et prévoit l'effet d'une dilution. Modifiez les solutions dans l'éditeur.",
+  "fields": [
+    {
+      "key": "titre",
+      "label": "Titre",
+      "default": "Nuancier du pH — Nouvel exercice"
+    },
+    {
+      "key": "consigne",
+      "label": "Consigne",
+      "default": "Mesure le pH de chaque solution et indique si elle est acide, neutre ou basique."
+    }
+  ],
+  "data": {
+    "title": "{{titre}}",
+    "intro": "{{consigne}}",
+    "level": "college",
+    "type": "ph-scale",
+    "tolerance": 1,
+    "targets": [
+      {
+        "id": "soda",
+        "solution": "Soda",
+        "ph": 3,
+        "question": "nature",
+        "hint": "Le papier vire à l'orange.",
+        "xp": 15
+      },
+      {
+        "id": "eau-javel",
+        "solution": "Eau de Javel diluée",
+        "ph": 11,
+        "question": "dilution",
+        "hint": "Diluer rapproche le pH de 7.",
+        "xp": 20
+      }
+    ],
+    "completionXp": 30
+  }
+}

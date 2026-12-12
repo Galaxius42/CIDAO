@@ -10,5 +10,11 @@
     "name": "Lavoisier en herbe",
     "description": "A équilibré ses premières équations de réaction et compris que les atomes se conservent.",
     "icon": "scale"
+  },
+  {
+    "id": "chimiste-de-paillasse",
+    "name": "Chimiste de paillasse",
+    "description": "A réussi les quatre ateliers de Bécher : changements d'état, tableau périodique, tests d'ions et pH.",
+    "icon": "flask"
   }
 ]

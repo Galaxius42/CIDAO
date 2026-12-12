@@ -1,0 +1,41 @@
+{
+  "id": "ateliers-becher",
+  "version": "1.0.0",
+  "title": "Les ateliers de Bécher",
+  "summary": "Bécher a installé quatre nouveaux ateliers au laboratoire : changements d'état, tableau périodique, tests d'ions et pH. Termine-les tous pour devenir chimiste de paillasse.",
+  "giver": "professeure-ionis",
+  "curriculum": [
+    "Cycle 4 — Changements d'état : conservation de la masse, températures de changement d'état, palier",
+    "Cycle 4 — Organisation de la matière : le tableau périodique (couches électroniques, électrons de valence)",
+    "Cycle 4 — Identifier des ions par des tests caractéristiques (Cu²⁺, Fe²⁺, Fe³⁺, Zn²⁺, Cl⁻, SO₄²⁻)",
+    "Cycle 4 — Solutions acides, neutres, basiques : mesure du pH, effet d'une dilution"
+  ],
+  "objectives": [
+    {
+      "id": "atelier-etats",
+      "description": "Atelier 1 : changer l'état de la matière avec le thermostat de Bécher.",
+      "hint": "Bécher t'attend au laboratoire, dans l'aile est.",
+      "trigger": { "kind": "minigame", "minigame": "etats-matiere" },
+      "marker": { "npc": "becher" }
+    },
+    {
+      "id": "atelier-tableau",
+      "description": "Atelier 2 : ranger les éléments dans le grand tableau périodique.",
+      "trigger": { "kind": "minigame", "minigame": "tableau-periodique" },
+      "marker": { "npc": "becher" }
+    },
+    {
+      "id": "atelier-ions",
+      "description": "Atelier 3 : identifier les ions des flacons sans étiquette.",
+      "trigger": { "kind": "minigame", "minigame": "tests-ions" },
+      "marker": { "npc": "becher" }
+    },
+    {
+      "id": "atelier-ph",
+      "description": "Atelier 4 : mesurer le pH des solutions au papier pH.",
+      "trigger": { "kind": "minigame", "minigame": "echelle-ph" },
+      "marker": { "npc": "becher" }
+    }
+  ],
+  "rewards": { "xp": 150, "badge": "chimiste-de-paillasse" }
+}

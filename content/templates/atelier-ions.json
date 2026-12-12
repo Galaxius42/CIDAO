@@ -1,0 +1,56 @@
+{
+  "id": "atelier-ions",
+  "kind": "minigame",
+  "title": "Flacons sans étiquette (tests d'ions)",
+  "description": "Mini-jeu où l'élève verse des réactifs sur des échantillons et identifie l'ion présent grâce au précipité. Choisissez ensuite les ions et les réactifs dans l'éditeur.",
+  "fields": [
+    {
+      "key": "titre",
+      "label": "Titre",
+      "default": "Tests d'ions — Nouvel exercice"
+    },
+    {
+      "key": "consigne",
+      "label": "Consigne",
+      "default": "Identifie l'ion présent dans chaque flacon grâce aux tests caractéristiques."
+    }
+  ],
+  "data": {
+    "title": "{{titre}}",
+    "intro": "{{consigne}}",
+    "level": "college",
+    "type": "ion-tests",
+    "reagents": [
+      "soude",
+      "nitrate-argent",
+      "chlorure-baryum"
+    ],
+    "targets": [
+      {
+        "id": "flacon-a",
+        "label": "Flacon A",
+        "ion": "fer-ii",
+        "choices": [
+          "cuivre-ii",
+          "fer-ii",
+          "fer-iii"
+        ],
+        "hint": "Teste à la soude et regarde la couleur du précipité.",
+        "xp": 20
+      },
+      {
+        "id": "flacon-b",
+        "label": "Flacon B",
+        "ion": "zinc",
+        "choices": [
+          "zinc",
+          "chlorure",
+          "sulfate"
+        ],
+        "hint": "Un seul réactif donne un précipité.",
+        "xp": 20
+      }
+    ],
+    "completionXp": 30
+  }
+}

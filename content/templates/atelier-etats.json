@@ -1,0 +1,50 @@
+{
+  "id": "atelier-etats",
+  "kind": "minigame",
+  "title": "Thermostat des états (changements d'état)",
+  "description": "Mini-jeu où l'élève chauffe ou refroidit une substance jusqu'à l'état demandé, puis nomme les changements d'état. Réglez ensuite les substances et leurs températures dans l'éditeur.",
+  "fields": [
+    {
+      "key": "titre",
+      "label": "Titre",
+      "default": "Thermostat des états — Nouvel exercice"
+    },
+    {
+      "key": "consigne",
+      "label": "Consigne",
+      "default": "Amène chaque échantillon à l'état demandé, puis nomme le changement d'état."
+    }
+  ],
+  "data": {
+    "title": "{{titre}}",
+    "intro": "{{consigne}}",
+    "level": "college",
+    "type": "state-changes",
+    "minTemperature": -50,
+    "maxTemperature": 150,
+    "step": 10,
+    "targets": [
+      {
+        "id": "eau-gele",
+        "substance": "l'eau",
+        "melting": 0,
+        "boiling": 100,
+        "start": 20,
+        "goal": "solide",
+        "hint": "L'eau se solidifie à 0 °C.",
+        "xp": 20
+      },
+      {
+        "id": "eau-bout",
+        "substance": "l'eau",
+        "melting": 0,
+        "boiling": 100,
+        "start": 20,
+        "goal": "gaz",
+        "hint": "Il faut dépasser 100 °C.",
+        "xp": 20
+      }
+    ],
+    "completionXp": 30
+  }
+}

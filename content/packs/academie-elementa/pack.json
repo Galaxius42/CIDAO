@@ -1,8 +1,8 @@
 {
   "id": "academie-elementa",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "title": "L'Académie Elementa — L'Éveil de l'Atome",
-  "description": "Pack d'introduction : découverte de l'académie, de la structure de l'atome (protons, neutrons, électrons, couches électroniques) et de la conservation des atomes lors d'une transformation chimique.",
+  "description": "Pack d'introduction : découverte de l'académie, de la structure de l'atome (protons, neutrons, électrons, couches électroniques) et de la conservation des atomes lors d'une transformation chimique, puis ateliers sur les changements d'état, le tableau périodique, les tests d'ions et le pH.",
   "level": "college",
   "author": "Équipe ELEMENTA",
   "start": {
@@ -29,11 +29,16 @@
   ],
   "quests": [
     "quests/eveil-atome.json",
-    "quests/equilibre-reactions.json"
+    "quests/equilibre-reactions.json",
+    "quests/ateliers-becher.json"
   ],
   "minigames": [
     "minigames/atomes-fondamentaux.json",
-    "minigames/balance-reactions.json"
+    "minigames/balance-reactions.json",
+    "minigames/etats-matiere.json",
+    "minigames/tableau-periodique.json",
+    "minigames/tests-ions.json",
+    "minigames/echelle-ph.json"
   ],
   "mainQuest": "eveil-atome"
 }

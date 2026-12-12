@@ -1,0 +1,48 @@
+{
+  "id": "tests-ions",
+  "type": "ion-tests",
+  "version": "1.0.0",
+  "title": "Les flacons sans étiquette",
+  "intro": "Les étiquettes de quatre flacons se sont décollées ! Verse quelques gouttes de réactif sur un échantillon, observe s'il se forme un précipité et sa couleur, puis identifie l'ion présent.",
+  "level": "college",
+  "reagents": ["soude", "nitrate-argent", "chlorure-baryum"],
+  "targets": [
+    {
+      "id": "flacon-a",
+      "label": "Flacon A",
+      "ion": "cuivre-ii",
+      "choices": ["cuivre-ii", "fer-ii", "fer-iii"],
+      "hint": "Les ions métalliques se testent à la soude : regarde bien la couleur du précipité.",
+      "fact": "Les ions cuivre II donnent leur couleur bleue au sulfate de cuivre utilisé pour traiter la vigne (bouillie bordelaise).",
+      "xp": 20
+    },
+    {
+      "id": "flacon-b",
+      "label": "Flacon B",
+      "ion": "fer-iii",
+      "choices": ["cuivre-ii", "fer-ii", "fer-iii"],
+      "hint": "Vert ou rouille ? Les deux ions du fer ne donnent pas la même couleur avec la soude.",
+      "fact": "La rouille est faite d'oxydes et d'hydroxydes de fer III : d'où la couleur du précipité.",
+      "xp": 25
+    },
+    {
+      "id": "flacon-c",
+      "label": "Flacon C",
+      "ion": "chlorure",
+      "choices": ["chlorure", "sulfate", "zinc"],
+      "hint": "Teste chaque réactif : un seul donne un précipité avec cet échantillon.",
+      "fact": "L'eau du robinet contient un peu d'ions chlorure : elle se trouble légèrement avec le nitrate d'argent.",
+      "xp": 25
+    },
+    {
+      "id": "flacon-d",
+      "label": "Flacon D",
+      "ion": "sulfate",
+      "choices": ["chlorure", "sulfate", "zinc"],
+      "hint": "Trois ions, trois réactifs, trois précipités blancs… mais chacun avec un réactif différent.",
+      "fact": "Les eaux minérales affichent leur teneur en ions sulfate sur l'étiquette.",
+      "xp": 30
+    }
+  ],
+  "completionXp": 50
+}
