@@ -128,7 +128,7 @@ export function SettingsPanel({ onBack, inGame = false }: { onBack: () => void; 
       <h2>Paramètres</h2>
       <label className="toggle">
         <input type="checkbox" checked={settings.effects} onChange={(e) => store.updateSettings({ effects: e.target.checked })} />
-        <span>Effets visuels (lumières dynamiques, particules)</span>
+        <span>Effets visuels (lumières, relief, halos, particules)</span>
       </label>
       {inGame && <p className="note">Appliqué au prochain chargement de la carte.</p>}
       <label htmlFor="text-speed">Vitesse du texte</label>

@@ -17,11 +17,30 @@ interface NpcActor extends Actor {
   baseY: number;
 }
 
+/** Étalonnage de couleur d'une zone (propriétés Tiled `grade-*` du calque Zones). */
+interface Grade {
+  r: number;
+  g: number;
+  b: number;
+  saturation: number;
+  brightness: number;
+}
+
 interface ZoneRect {
   id: string;
   title: string;
   rect: Phaser.Geom.Rectangle;
+  grade: Grade;
 }
+
+/** Tuiles animées (format Tiled `animation`) : chaque groupe partage la même horloge. */
+interface TileAnimation {
+  frames: { index: number; duration: number }[];
+  total: number;
+  tiles: Phaser.Tilemaps.Tile[];
+}
+
+const NEUTRAL_GRADE: Grade = { r: 1, g: 1, b: 1, saturation: 0, brightness: 1 };
 
 const SPEED = 82;
 const TALK_DISTANCE = 30;
@@ -53,6 +72,10 @@ export class World extends Phaser.Scene {
   private playerLight: Phaser.GameObjects.Light | null = null;
   private lit = false;
   private saveTimer = 0;
+  private tileAnimations: TileAnimation[] = [];
+  private grade: Grade = { ...NEUTRAL_GRADE };
+  private gradeFilter: Phaser.Filters.ColorMatrix | null = null;
+  private gradeTween: Phaser.Tweens.Tween | null = null;
   private cleanups: (() => void)[] = [];
 
   constructor() {
@@ -70,6 +93,10 @@ export class World extends Phaser.Scene {
     this.playerLight = null;
     this.npcBlocks = [];
     this.cleanups = [];
+    this.tileAnimations = [];
+    this.grade = { ...NEUTRAL_GRADE };
+    this.gradeFilter = null;
+    this.gradeTween = null;
   }
 
   create() {
@@ -87,11 +114,12 @@ export class World extends Phaser.Scene {
       if (this.lit) l.setLighting(true);
       return l;
     };
-    layer('Ground', 0);
+    const ground = layer('Ground', 0);
     layer('Shade', 1);
     const walls = layer('Walls', 1);
     const decor = layer('Decor', DEPTH.decor);
-    layer('Above', DEPTH.above);
+    const above = layer('Above', DEPTH.above);
+    this.collectTileAnimations(tileset, [ground, walls, decor, above]);
     walls.setCollisionByProperty({ collides: true });
     decor.setCollisionByProperty({ collides: true });
 
@@ -104,6 +132,7 @@ export class World extends Phaser.Scene {
     this.cleanups.push(() => this.scale.off(Phaser.Scale.Events.RESIZE, onResize));
 
     this.createLights();
+    if (this.lit) this.createCameraEffects();
     if (effects) this.createAmbientParticles();
     this.createZones();
     this.createNpcs();
@@ -196,6 +225,71 @@ export class World extends Phaser.Scene {
     }
   }
 
+  /**
+   * Post-traitement caméra (WebGL uniquement, désactivable via « Effets visuels ») :
+   * étalonnage par zone (ColorMatrix), halo lumineux (bloom) sur les sources claires et vignettage.
+   */
+  private createCameraEffects() {
+    const cam = this.cameras.main;
+    this.gradeFilter = cam.filters.internal.addColorMatrix();
+    // Seuil haut : seules les sources vraiment claires (lampes, écrans, eau) débordent en halo.
+    Phaser.Actions.AddEffectBloom(cam, { threshold: 0.84, blurRadius: 2, blurSteps: 2, blendAmount: 0.5 });
+    // Le shader de vignette mélange linéairement vers la couleur depuis le centre : force très faible.
+    cam.filters.external.addVignette(0.5, 0.5, 0.9, 0.06, 0x120e1f);
+    this.applyGrade();
+  }
+
+  private applyGrade() {
+    if (!this.gradeFilter) return;
+    const { r, g, b, saturation, brightness } = this.grade;
+    const cm = this.gradeFilter.colorMatrix;
+    cm.saturate(saturation);
+    cm.multiply([r * brightness, 0, 0, 0, 0, 0, g * brightness, 0, 0, 0, 0, 0, b * brightness, 0, 0, 0, 0, 0, 1, 0], true);
+  }
+
+  /** Transition douce vers l'étalonnage de la zone où l'on entre. */
+  private blendToGrade(target: Grade) {
+    if (!this.gradeFilter) return;
+    this.gradeTween?.stop();
+    const from = { ...this.grade };
+    this.gradeTween = this.tweens.addCounter({
+      from: 0,
+      to: 1,
+      duration: 900,
+      ease: 'Sine.inOut',
+      onUpdate: (tw) => {
+        const t = tw.getValue() ?? 1;
+        for (const k of Object.keys(target) as (keyof Grade)[]) this.grade[k] = from[k] + (target[k] - from[k]) * t;
+        this.applyGrade();
+      },
+    });
+  }
+
+  private collectTileAnimations(tileset: Phaser.Tilemaps.Tileset, layers: Phaser.Tilemaps.TilemapLayer[]) {
+    const data = tileset.tileData as Record<string, { animation?: { tileid: number; duration: number }[] }>;
+    const byIndex = new Map<number, TileAnimation>();
+    for (const [id, d] of Object.entries(data)) {
+      if (!d.animation?.length) continue;
+      const frames = d.animation.map((f) => ({ index: tileset.firstgid + f.tileid, duration: f.duration }));
+      byIndex.set(tileset.firstgid + Number(id), { frames, total: frames.reduce((s, f) => s + f.duration, 0), tiles: [] });
+    }
+    if (!byIndex.size) return;
+    for (const l of layers) l.forEachTile((tile) => byIndex.get(tile.index)?.tiles.push(tile));
+    this.tileAnimations = [...byIndex.values()].filter((a) => a.tiles.length);
+  }
+
+  private animateTiles(time: number) {
+    for (const anim of this.tileAnimations) {
+      let t = time % anim.total;
+      let frame = anim.frames[0]!;
+      for (const f of anim.frames) {
+        frame = f;
+        if ((t -= f.duration) < 0) break;
+      }
+      if (anim.tiles[0]!.index !== frame.index) for (const tile of anim.tiles) tile.index = frame.index;
+    }
+  }
+
   private createAmbientParticles() {
     const T = 16;
     const rect = (x: number, y: number, w: number, h: number) => new Phaser.Geom.Rectangle(x * T, y * T, w * T, h * T);
@@ -277,8 +371,22 @@ export class World extends Phaser.Scene {
         id: o.name,
         title: prop(o, 'title', o.name),
         rect: new Phaser.Geom.Rectangle(o.x ?? 0, o.y ?? 0, o.width ?? 0, o.height ?? 0),
+        grade: this.readGrade(o),
       });
     }
+  }
+
+  private readGrade(o: Phaser.Types.Tilemaps.TiledObject): Grade {
+    // Tiled enregistre les couleurs en #AARRGGBB une fois éditées : on ignore l'alpha.
+    const raw = prop(o, 'grade-tint', '#ffffff');
+    const tint = Phaser.Display.Color.HexStringToColor(raw.length === 9 ? `#${raw.slice(3)}` : raw);
+    return {
+      r: tint.redGL,
+      g: tint.greenGL,
+      b: tint.blueGL,
+      saturation: prop(o, 'grade-saturation', 0),
+      brightness: prop(o, 'grade-brightness', 1),
+    };
   }
 
   private spawnPoint(name: string): { x: number; y: number; facing?: Direction } {
@@ -423,7 +531,8 @@ export class World extends Phaser.Scene {
   /* Boucle                                                              */
   /* ------------------------------------------------------------------ */
 
-  update(_time: number, delta: number) {
+  update(time: number, delta: number) {
+    this.animateTiles(time);
     if (this.mode !== 'play' || !this.player || !this.session) return;
     const s = store.get();
     const blocked = isModalOpen(s) || s.paused;
@@ -529,6 +638,7 @@ export class World extends Phaser.Scene {
     if (id !== this.currentZone) {
       this.currentZone = id;
       store.showArea(zone?.title ?? null);
+      this.blendToGrade(zone?.grade ?? NEUTRAL_GRADE);
       if (zone) this.session!.notify({ kind: 'zone', zone: zone.id });
     }
   }

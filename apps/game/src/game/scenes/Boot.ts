@@ -16,12 +16,14 @@ export class Boot extends Phaser.Scene {
   preload() {
     const pack = store.get().pack!;
     for (const key of CHARACTER_SHEETS) {
-      this.load.spritesheet(key, `assets/sprites/${key}.png`, { frameWidth: 16, frameHeight: 24 });
+      // [diffuse, normal map] : la carte de normales donne du relief sous les lumières (WebGL).
+      this.load.spritesheet(key, [`assets/sprites/${key}.png`, `assets/sprites/${key}_n.png`], { frameWidth: 16, frameHeight: 24 });
     }
     for (const key of FX) this.load.image(key, `assets/fx/${key}.png`);
     for (const map of pack.manifest.maps) {
       this.load.tilemapTiledJSON(`map-${map.id}`, packUrl(pack.manifest.id, map.file));
-      this.load.image(`tiles-${map.id}`, packUrl(pack.manifest.id, map.tileset));
+      const tiles = packUrl(pack.manifest.id, map.tileset);
+      this.load.image(`tiles-${map.id}`, map.tilesetNormal ? [tiles, packUrl(pack.manifest.id, map.tilesetNormal)] : tiles);
     }
   }
 

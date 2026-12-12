@@ -107,6 +107,8 @@ test('déplacement au clavier, animation et collisions', async ({ page }) => {
 });
 
 test('quête principale complète : dialogues, mini-jeu, XP, badge et sauvegarde', async ({ page }) => {
+  // Parcours long ; en WebGL logiciel (SwiftShader), les filtres caméra divisent le nombre d'images par seconde.
+  test.setTimeout(180_000);
   await newGame(page, 'Inès');
 
   // 1. Pr Ionis donne la quête
