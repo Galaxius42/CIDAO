@@ -11,8 +11,9 @@ machines. Le studio reste limité à `localhost` : il n'a pas d'authentification
   `cloudflared tunnel --url http://localhost:5173`, puis partager l'adresse `https://….trycloudflare.com`
   affichée. Le tunnel s'arrête avec Ctrl+C ; l'adresse change à chaque lancement.
 
-Le serveur de développement Vite n'accepte que `localhost`, les adresses IP et `*.trycloudflare.com`
-(`server.allowedHosts`).
+Le serveur de développement Vite n'accepte que `localhost`, les adresses IP, `*.trycloudflare.com`, `*.pinggy.link` et `*.loca.lt`
+(`server.allowedHosts`). Si le service gratuit de Cloudflare répond « 429 », réessayer plus tard ou
+utiliser Pinggy, déjà présent sous Windows via ssh : `ssh -p 443 -R0:localhost:5173 a.pinggy.io` (adresse `*.pinggy.link`).
 
 ## Docker Compose (PostgreSQL + API + Caddy)
 

@@ -45,7 +45,7 @@ export default defineConfig({
   plugins: [react(), contentPlugin()],
   server: {
     // Autorise le partage temporaire par tunnel (pnpm dev:share + cloudflared).
-    allowedHosts: ['.trycloudflare.com'],
+    allowedHosts: ['.trycloudflare.com', '.pinggy.link', '.loca.lt'],
     proxy: { '/api': process.env.API_PROXY ?? 'http://localhost:3001' },
   },
   build: {
