@@ -11,6 +11,7 @@
   },
   "scripts": {
     "dev": "concurrently -n server,game,studio -c blue,green,magenta \"pnpm --filter @elementa/server dev\" \"pnpm --filter @elementa/game dev\" \"pnpm --filter @elementa/studio dev\"",
+    "dev:share": "concurrently -n server,game,studio -c blue,green,magenta \"pnpm --filter @elementa/server dev\" \"pnpm --filter @elementa/game dev --host\" \"pnpm --filter @elementa/studio dev\"",
     "dev:game": "pnpm --filter @elementa/game dev",
     "dev:studio": "pnpm --filter @elementa/studio dev",
     "dev:server": "pnpm --filter @elementa/server dev",

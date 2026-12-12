@@ -1,5 +1,19 @@
 # Déploiement
 
+## Faire tester rapidement depuis son poste (sans serveur)
+
+`pnpm dev:share` lance tout comme `pnpm dev`, mais rend **le jeu** (port 5173) joignable par d'autres
+machines. Le studio reste limité à `localhost` : il n'a pas d'authentification.
+
+- **Même réseau (Wi-Fi)** : la personne ouvre `http://<IP-du-poste>:5173` (IP donnée par `ipconfig`).
+  Sous Windows, autoriser Node.js dans le pare-feu pour les réseaux privés.
+- **À distance** : tunnel Cloudflare temporaire, sans compte :
+  `cloudflared tunnel --url http://localhost:5173`, puis partager l'adresse `https://….trycloudflare.com`
+  affichée. Le tunnel s'arrête avec Ctrl+C ; l'adresse change à chaque lancement.
+
+Le serveur de développement Vite n'accepte que `localhost`, les adresses IP et `*.trycloudflare.com`
+(`server.allowedHosts`).
+
 ## Docker Compose (PostgreSQL + API + Caddy)
 
 ```bash
