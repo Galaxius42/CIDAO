@@ -5,6 +5,7 @@
 import type { Condition, ContentPack, Effect, Objective, Quest, QuestStatus } from './schemas';
 import type { SaveData } from './save';
 import { levelFromXp } from './xp';
+import { applyExpertRun, type ExpertProgress, type ExpertSummary } from './expert';
 
 export interface SessionEvents {
   changed: void;
@@ -15,7 +16,8 @@ export interface SessionEvents {
   questCompleted: { quest: Quest };
   badge: { badge: string };
   flag: { flag: string };
-  openMinigame: { minigame: string };
+  openMinigame: { minigame: string; expert?: boolean };
+  expertRun: { minigame: string; summary: ExpertSummary; firstPass: boolean; newBest: boolean };
 }
 
 type Handler<T> = (payload: T) => void;
@@ -79,6 +81,10 @@ export class GameSession extends Emitter<SessionEvents> {
         return this.currentObjective(condition.quest)?.id === condition.objective;
       case 'flag':
         return this.save.flags.includes(condition.flag);
+      case 'minigameCompleted':
+        return this.save.minigames[condition.minigame]?.completed ?? false;
+      case 'expertPassed':
+        return this.save.expert[condition.minigame]?.passed ?? false;
       case 'not':
         return !this.evaluate(condition.condition);
       case 'all':
@@ -210,7 +216,7 @@ export class GameSession extends Emitter<SessionEvents> {
           this.giveBadge(effect.badge);
           break;
         case 'openMinigame':
-          this.emit('openMinigame', { minigame: effect.minigame });
+          this.emit('openMinigame', { minigame: effect.minigame, ...(effect.expert ? { expert: true } : {}) });
           break;
       }
     }
@@ -233,6 +239,28 @@ export class GameSession extends Emitter<SessionEvents> {
     progress.completedTargets.push(target);
     this.giveXp(xp, reason);
     return xp;
+  }
+
+  /** Records de l'épreuve Expert d'un mini-jeu (undefined si jamais jouée). */
+  expertProgress(minigameId: string): ExpertProgress | undefined {
+    return this.save.expert[minigameId];
+  }
+
+  /**
+   * Enregistre une épreuve Expert terminée : record, et à la première validation l'XP et le badge
+   * prévus par le professeur. Les cibles ne redonnent pas d'XP (déjà acquise en mode normal).
+   */
+  recordExpertRun(minigameId: string, summary: ExpertSummary): { firstPass: boolean; newBest: boolean } {
+    const { progress, firstPass, newBest } = applyExpertRun(this.save.expert[minigameId], summary);
+    this.save.expert[minigameId] = progress;
+    const expert = this.pack.minigames[minigameId]?.expert;
+    if (firstPass && expert) {
+      if (expert.xp > 0) this.giveXp(expert.xp, `Épreuve expert validée : ${this.pack.minigames[minigameId]!.title}`);
+      if (expert.badge) this.giveBadge(expert.badge);
+    }
+    this.emit('expertRun', { minigame: minigameId, summary, firstPass, newBest });
+    this.emit('changed', undefined);
+    return { firstPass, newBest };
   }
 
   completeMinigame(minigameId: string, bonusXp: number): void {

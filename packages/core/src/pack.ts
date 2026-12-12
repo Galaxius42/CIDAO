@@ -11,6 +11,7 @@ import {
   npcSchema,
   packManifestSchema,
   questSchema,
+  type Condition,
   type ContentPack,
 } from './schemas';
 
@@ -104,9 +105,29 @@ export function crossReferenceIssues(pack: ContentPack): string[] {
           issues.push(`${where} › objectif « ${e.objective} » introuvable`);
         if (e.type === 'openMinigame' && !(e.minigame in pack.minigames))
           issues.push(`${where} › mini-jeu « ${e.minigame} » introuvable`);
+        if (e.type === 'openMinigame' && e.expert && pack.minigames[e.minigame] && !pack.minigames[e.minigame]!.expert)
+          issues.push(`${where} › le mini-jeu « ${e.minigame} » n'a pas de version expert`);
         if (e.type === 'giveBadge' && !(e.badge in pack.badges)) issues.push(`${where} › badge « ${e.badge} » introuvable`);
       }
     }
+  }
+  // Conditions des dialogues qui visent un mini-jeu.
+  const walk = (c: Condition | undefined, where: string) => {
+    if (!c) return;
+    if ((c.type === 'minigameCompleted' || c.type === 'expertPassed') && !(c.minigame in pack.minigames)) issues.push(`${where} › mini-jeu « ${c.minigame} » introuvable`);
+    if (c.type === 'not') walk(c.condition, where);
+    if (c.type === 'all' || c.type === 'any') c.conditions.forEach((x) => walk(x, where));
+  };
+  for (const d of Object.values(pack.dialogues)) {
+    d.entries.forEach((e, i) => walk(e.when, `Dialogue ${d.id} › entrée ${i + 1}`));
+    for (const [nodeId, node] of Object.entries(d.nodes)) for (const c of node.choices) walk(c.when, `Dialogue ${d.id} › nœud ${nodeId}`);
+  }
+  // Versions expert : nombre de questions possible, badge existant.
+  for (const m of Object.values(pack.minigames)) {
+    if (!m.expert) continue;
+    if (m.expert.questions > m.targets.length)
+      issues.push(`Mini-jeu ${m.id} › expert : ${m.expert.questions} questions demandées pour ${m.targets.length} cible(s)`);
+    if (m.expert.badge && !(m.expert.badge in pack.badges)) issues.push(`Mini-jeu ${m.id} › expert : badge « ${m.expert.badge} » introuvable`);
   }
   return issues;
 }

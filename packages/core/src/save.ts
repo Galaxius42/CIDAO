@@ -3,6 +3,7 @@
  */
 import { z } from 'zod';
 import { directionSchema, questStatusSchema } from './schemas';
+import { expertProgressSchema } from './expert';
 
 export const SAVE_SCHEMA_VERSION = 1;
 
@@ -33,6 +34,8 @@ export const saveSchema = z.object({
     z.string(),
     z.object({ completedTargets: z.array(z.string()), attempts: z.number().int().nonnegative(), completed: z.boolean() }),
   ),
+  /** Épreuves Expert : records par mini-jeu (absent des anciennes sauvegardes). */
+  expert: z.record(z.string(), expertProgressSchema).default({}),
 });
 export type SaveData = z.infer<typeof saveSchema>;
 
@@ -49,6 +52,7 @@ export function newSave(packId: string, packVersion: string, map: string, x: num
     badges: [],
     quests: {},
     minigames: {},
+    expert: {},
   };
 }
 

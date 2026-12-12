@@ -11,6 +11,7 @@ import { matterIssues, MATTER_STATES } from './matter';
 import { periodicCell } from './periodic';
 import { ionTargetIssues } from './ions';
 import { phIssues } from './ph';
+import { expertSettingsSchema } from './expert';
 
 export const idSchema = z
   .string()
@@ -35,6 +36,8 @@ export type Condition =
   | { type: 'objectiveDone'; quest: string; objective: string }
   | { type: 'objectiveCurrent'; quest: string; objective: string }
   | { type: 'flag'; flag: string }
+  | { type: 'minigameCompleted'; minigame: string }
+  | { type: 'expertPassed'; minigame: string }
   | { type: 'not'; condition: Condition }
   | { type: 'all'; conditions: Condition[] }
   | { type: 'any'; conditions: Condition[] };
@@ -45,6 +48,8 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.object({ type: z.literal('objectiveDone'), quest: idSchema, objective: idSchema }),
     z.object({ type: z.literal('objectiveCurrent'), quest: idSchema, objective: idSchema }),
     z.object({ type: z.literal('flag'), flag: idSchema }),
+    z.object({ type: z.literal('minigameCompleted'), minigame: idSchema }),
+    z.object({ type: z.literal('expertPassed'), minigame: idSchema }),
     z.object({ type: z.literal('not'), condition: conditionSchema }),
     z.object({ type: z.literal('all'), conditions: z.array(conditionSchema) }),
     z.object({ type: z.literal('any'), conditions: z.array(conditionSchema) }),
@@ -56,7 +61,7 @@ export const effectSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('completeObjective'), quest: idSchema, objective: idSchema }),
   z.object({ type: z.literal('giveXp'), amount: z.number().int().positive(), reason: z.string().optional() }),
   z.object({ type: z.literal('setFlag'), flag: idSchema }),
-  z.object({ type: z.literal('openMinigame'), minigame: idSchema }),
+  z.object({ type: z.literal('openMinigame'), minigame: idSchema, expert: z.boolean().optional() }),
   z.object({ type: z.literal('giveBadge'), badge: idSchema }),
 ]);
 export type Effect = z.infer<typeof effectSchema>;
@@ -198,6 +203,8 @@ export const atomBuilderSchema = z.object({
   }),
   targets: z.array(atomTargetSchema).min(1),
   completionXp: z.number().int().nonnegative(),
+  /** Version Expert (rejouable après réussite) : réglages du professeur. */
+  expert: expertSettingsSchema.optional(),
 });
 export type AtomBuilderConfig = z.infer<typeof atomBuilderSchema>;
 
@@ -232,6 +239,8 @@ export const equationBalancerSchema = z
     maxCoefficient: z.number().int().min(2).max(12).default(9),
     targets: z.array(equationTargetSchema).min(1),
     completionXp: z.number().int().nonnegative(),
+    /** Version Expert (rejouable après réussite) : réglages du professeur. */
+    expert: expertSettingsSchema.optional(),
   })
   .superRefine((cfg, ctx) => {
     const ids = new Set<string>();
@@ -259,6 +268,8 @@ const minigameBase = {
   intro: z.string(),
   level: z.enum(['college', 'lycee']),
   completionXp: z.number().int().nonnegative(),
+  /** Version Expert (rejouable après réussite) : réglages du professeur. */
+  expert: expertSettingsSchema.optional(),
 };
 
 /* --- États de la matière ------------------------------------------- */
