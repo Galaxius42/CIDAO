@@ -8165,7 +8165,7 @@
         },
         {
          "name": "intensity",
-         "value": 0.45,
+         "value": 0.3,
          "type": "float"
         }
        ]
@@ -8194,7 +8194,7 @@
         },
         {
          "name": "intensity",
-         "value": 0.45,
+         "value": 0.3,
          "type": "float"
         }
        ]

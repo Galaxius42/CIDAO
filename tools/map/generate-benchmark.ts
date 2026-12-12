@@ -276,8 +276,8 @@ const lightsObjs = [
   ...WINDOWS['grand-hall']!.map((x) => point(`fenetre-hall-${x}`, x + 0.5, 5.6, [pr('color', '#f4f8ff'), pr('radius', 150), pr('intensity', 0.4), pr('shaft', true)])),
   ...WINDOWS.laboratoire!.map((x) => point(`fenetre-labo-${x}`, x + 0.5, 5.6, [pr('color', '#e4f3ff'), pr('radius', 150), pr('intensity', 0.4), pr('shaft', true)])),
   // Plafonniers du laboratoire (blanc froid) et du couloir
-  point('plafonnier-labo-1', 30.6, 10, [pr('color', '#eef8ff'), pr('radius', 170), pr('intensity', 0.45)]),
-  point('plafonnier-labo-2', 35.4, 10, [pr('color', '#eef8ff'), pr('radius', 170), pr('intensity', 0.45)]),
+  point('plafonnier-labo-1', 30.6, 10, [pr('color', '#eef8ff'), pr('radius', 170), pr('intensity', 0.3)]),
+  point('plafonnier-labo-2', 35.4, 10, [pr('color', '#eef8ff'), pr('radius', 170), pr('intensity', 0.3)]),
 ];
 const zones = [
   ...ROOMS.map((r) => area(r.id, r.x0, 2, r.x1 - r.x0 + 1, 11, [pr('title', r.title), pr('ambient', r.ambient), pr('grade-tint', r.grade), pr('grade-saturation', 0.06), pr('grade-brightness', 1.02)])),

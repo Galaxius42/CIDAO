@@ -959,6 +959,9 @@ export class World extends Phaser.Scene {
     (window as unknown as Record<string, unknown>).__ELEMENTA__ = {
       mode: this.mode,
       renderer: this.renderer.type === Phaser.WEBGL ? 'webgl' : 'canvas',
+      /** Pack d'art actif, taille de tuile et échelle des distances (1 en 16 px, 2 en 32 px). */
+      art: { id: art().id, tileSize: artTileSize(), scale: this.S, layered: !!this.layered },
+      zoom: () => this.cameras.main.zoom,
       player: () => (this.player ? { x: this.player.sprite.x, y: this.player.sprite.y, facing: this.facing } : null),
       npc: (id: string) => {
         const a = this.npcs.get(id);
