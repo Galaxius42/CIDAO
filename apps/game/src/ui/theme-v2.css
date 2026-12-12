@@ -76,7 +76,9 @@
 [data-ui='v2'] .menu-form select { background: var(--bg); border-color: var(--line); border-radius: 8px; }
 
 /* HUD */
-[data-ui='v2'] .hud-player { padding: 8px 14px 8px 8px; min-width: 250px; }
+@media (min-width: 641px) and (min-height: 521px) {
+  [data-ui='v2'] .hud-player { padding: 8px 14px 8px 8px; min-width: 250px; }
+}
 [data-ui='v2'] .level-badge { background: var(--sand); color: #2a2110; font-weight: 700; border-radius: 4px; }
 [data-ui='v2'] .xp-bar { height: 6px; background: var(--bg); border: 0; }
 [data-ui='v2'] .xp-fill { background: var(--teal); box-shadow: none; }
@@ -128,3 +130,9 @@
 /* Couleur jamais seule : les états d'étape portent aussi une forme. */
 [data-ui='v2'] .quest-steps li.done { height: 6px; }
 [data-ui='v2'] .quest-steps li.current { outline: 1px solid var(--ink); outline-offset: 1px; }
+
+/* Commandes tactiles : disques sombres à bord fin, bouton d'action sarcelle. */
+[data-ui='v2'] .touch-stick { background: rgba(16, 27, 35, 0.55); border-color: rgba(237, 245, 243, 0.25); box-shadow: none; }
+[data-ui='v2'] .touch-knob { background: var(--teal); border-color: #b8eee3; box-shadow: 0 2px 8px rgba(4, 10, 14, 0.5); }
+[data-ui='v2'] .touch-btn { background: rgba(28, 45, 53, 0.85); border-color: rgba(237, 245, 243, 0.3); box-shadow: none; font-weight: 700; font-family: var(--font-ui); }
+[data-ui='v2'] .touch-action.ready { background: var(--teal); color: #0d2420; border-color: #b8eee3; box-shadow: none; }
