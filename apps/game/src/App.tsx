@@ -3,6 +3,7 @@ import { PhaserGame } from './PhaserGame';
 import { store } from './state/store';
 import { useStore } from './state/useStore';
 import { fetchPack } from './state/content';
+import { loadArt, requestedArtPack } from './state/art';
 import { MainMenu } from './ui/MainMenu';
 import { Hud } from './ui/Hud';
 import { DialogBox } from './ui/DialogBox';
@@ -18,10 +19,15 @@ export function App() {
   const s = useStore();
 
   useEffect(() => {
-    fetchPack()
-      .then((pack) => store.packLoaded(pack))
+    Promise.all([fetchPack(), loadArt(requestedArtPack(store.get().settings.artPack))])
+      .then(([pack]) => store.packLoaded(pack))
       .catch((e: unknown) => store.packFailed(e instanceof Error ? e.message : String(e)));
   }, []);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty('--text-scale', String(s.settings.textScale));
+    document.documentElement.dataset.reducedMotion = String(s.settings.reducedMotion);
+  }, [s.settings.textScale, s.settings.reducedMotion]);
 
   return (
     <div className={`app ${s.minigame || s.reaction || s.lab ? 'minigame-open' : ''} ${s.live ? 'live-on' : ''}`}>

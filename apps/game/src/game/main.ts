@@ -12,7 +12,13 @@ import { PhLab } from './scenes/PhLab';
 export const VIEW_HEIGHT = 240;
 export const VIEW_WIDTH = 400;
 
-export function integerZoom(width: number, height: number): number {
+/**
+ * Zoom entier pour afficher au moins ~25×15 tuiles : la vue de référence (400×240 pour des tuiles
+ * de 16 px) est adaptée à la taille de tuile du pack d'art.
+ */
+export function integerZoom(width: number, height: number, tileSize = 16): number {
+  // Autres tailles : au moins 20×11 tuiles visibles, soit une pièce entière à l'écran.
+  if (tileSize !== 16) return Math.max(1, Math.floor(Math.min(width / (tileSize * 20), height / (tileSize * 11))));
   return Math.max(2, Math.floor(Math.min(width / VIEW_WIDTH, height / VIEW_HEIGHT)));
 }
 

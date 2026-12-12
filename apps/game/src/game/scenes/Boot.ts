@@ -2,15 +2,21 @@ import Phaser from 'phaser';
 import { LIVE } from '@elementa/core';
 import { store } from '../../state/store';
 import { packUrl } from '../../state/content';
+import { art, artMap, artPackUrl, characterAsset } from '../../state/art';
 import { EventBus, GameEvents } from '../EventBus';
 
-/** Camarades du mode classe : autant de tenues que LIVE.looks (feuilles générées par tools/art). */
+/** Camarades du mode classe : autant de tenues que LIVE.looks. */
 export const CLASSMATE_SHEETS = Array.from({ length: LIVE.looks }, (_, i) => `classmate-${i}`);
 export const CHARACTER_SHEETS = ['player', 'npc-ionis', 'npc-leo', 'npc-becher', ...CLASSMATE_SHEETS] as const;
 const FX = ['soft-dot', 'glow', 'sparkle', 'pixel', 'proton', 'neutron', 'electron', 'quest-marker', 'talk-bubble'];
-const DIRS = ['down', 'left', 'right', 'up'] as const;
 
-/** Charge les assets du moteur + ceux du pack de contenu, crée les animations. */
+/** Clé du cache où l'on garde le JSON brut d'une carte de pack d'art (re-parsé à chaque création). */
+export const rawMapKey = (mapId: string) => `art-map-${mapId}`;
+
+/**
+ * Charge les ressources du pack d'art actif (registre graphique, avec replis) + celles du pack
+ * de contenu, puis crée les animations déclarées par le registre.
+ */
 export class Boot extends Phaser.Scene {
   constructor() {
     super('Boot');
@@ -18,36 +24,57 @@ export class Boot extends Phaser.Scene {
 
   preload() {
     const pack = store.get().pack!;
+    const lit = store.get().settings.quality !== 'economy';
     for (const key of CHARACTER_SHEETS) {
-      // [diffuse, normal map] : la carte de normales donne du relief sous les lumières (WebGL).
+      const found = characterAsset(key);
+      if (!found) throw new Error(`Personnage « ${key} » absent du registre graphique`);
+      const { pack: owner, asset } = found;
       this.load.spritesheet({
         key,
-        url: `assets/sprites/${key}.png`,
-        normalMap: `assets/sprites/${key}_n.png`,
-        frameConfig: { frameWidth: 16, frameHeight: 24 },
+        url: artPackUrl(owner.id, asset.file),
+        // [diffuse, normal map] : relief sous les lumières dynamiques (WebGL), si fourni.
+        ...(asset.normalMap && lit ? { normalMap: artPackUrl(owner.id, asset.normalMap) } : {}),
+        frameConfig: { frameWidth: asset.frame.width, frameHeight: asset.frame.height },
       });
     }
     for (const key of FX) this.load.image(key, `assets/fx/${key}.png`);
     for (const map of pack.manifest.maps) {
+      const own = artMap(map.id);
+      if (own) {
+        // Carte propre au pack d'art : tilesets et objets viennent du registre.
+        this.load.json(rawMapKey(map.id), artPackUrl(own.pack.id, own.file));
+        continue;
+      }
       this.load.tilemapTiledJSON(`map-${map.id}`, packUrl(pack.manifest.id, map.file));
       const tiles = packUrl(pack.manifest.id, map.tileset);
-      this.load.image(`tiles-${map.id}`, map.tilesetNormal ? [tiles, packUrl(pack.manifest.id, map.tilesetNormal)] : tiles);
+      this.load.image(`tiles-${map.id}`, map.tilesetNormal && lit ? [tiles, packUrl(pack.manifest.id, map.tilesetNormal)] : tiles);
     }
+    // Tilesets et mobilier du pack d'art (le premier pack de la chaîne qui les définit l'emporte).
+    const seen = new Set<string>();
+    for (const p of art().chain)
+      for (const a of p.assets) {
+        if (seen.has(a.id)) continue;
+        seen.add(a.id);
+        if (a.category === 'tileset') this.load.image(`art-tiles-${a.id}`, artPackUrl(p.id, a.file));
+        if (a.category === 'prop') this.load.image(`prop-${a.id}`, artPackUrl(p.id, a.file));
+      }
   }
 
   async create() {
     for (const key of CHARACTER_SHEETS) {
-      DIRS.forEach((dir, row) => {
+      const { asset } = characterAsset(key)!;
+      for (const [name, anim] of Object.entries(asset.animations)) {
         this.anims.create({
-          key: `${key}-walk-${dir}`,
-          frames: this.anims.generateFrameNumbers(key, { start: row * 4, end: row * 4 + 3 }),
-          frameRate: key === 'npc-becher' ? 5 : 8,
-          repeat: -1,
+          key: `${key}-${name}`,
+          frames: this.anims.generateFrameNumbers(key, { frames: anim.frames }),
+          frameRate: anim.fps,
+          repeat: anim.repeat,
+          yoyo: anim.yoyo,
         });
-      });
+      }
     }
-    // Les textes Phaser utilisent la police pixel : on attend qu'elle soit prête.
-    await document.fonts.load('16px "Pixelify Sans"').catch(() => undefined);
+    // Les textes Phaser utilisent ces polices : on attend qu'elles soient prêtes.
+    await Promise.all([document.fonts.load('16px "Pixelify Sans"'), document.fonts.load('600 16px "Inter Variable"')]).catch(() => undefined);
     this.scene.start('World', { mode: 'attract' });
     EventBus.emit(GameEvents.SCENE_READY, this);
   }

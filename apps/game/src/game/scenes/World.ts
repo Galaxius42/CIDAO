@@ -4,6 +4,8 @@ import { isModalOpen, lastModalClose, store } from '../../state/store';
 import { touchInput } from '../../state/touch';
 import { classmates, live, myEmote } from '../../state/live';
 import { integerZoom } from '../main';
+import { buildLayeredMap, hasLayeredMap, DEPTH as LDEPTH, type LayeredMap } from '../LayeredMap';
+import { art, artTileSize, characterAsset } from '../../state/art';
 
 type Mode = 'attract' | 'play';
 
@@ -39,6 +41,8 @@ interface ZoneRect {
   title: string;
   rect: Phaser.Geom.Rectangle;
   grade: Grade;
+  /** Lumière ambiante de la pièce (cartes en couches). */
+  ambient: number | null;
 }
 
 /** Tuiles animées (format Tiled `animation`) : chaque groupe partage la même horloge. */
@@ -52,8 +56,7 @@ const NEUTRAL_GRADE: Grade = { r: 1, g: 1, b: 1, saturation: 0, brightness: 1 };
 
 const SPEED = 82;
 const TALK_DISTANCE = 30;
-const DEPTH = { decor: 2, actors: 100, above: 5000, glow: 6000, ui: 7000 } as const;
-const DIR_ROW: Record<Direction, number> = { down: 0, left: 1, right: 2, up: 3 };
+const DEPTH = { decor: LDEPTH.decor, actors: LDEPTH.actors, above: LDEPTH.above, glow: LDEPTH.glow, ui: LDEPTH.ui } as const;
 
 /** Récupère une propriété personnalisée Tiled. */
 function prop<T>(obj: Phaser.Types.Tilemaps.TiledObject, name: string, fallback: T): T {
@@ -89,6 +92,11 @@ export class World extends Phaser.Scene {
   private gradeFilter: Phaser.Filters.ColorMatrix | null = null;
   private gradeTween: Phaser.Tweens.Tween | null = null;
   private cleanups: (() => void)[] = [];
+  /** Carte d'un pack d'art (calques groupés, mobilier du registre), sinon carte classique. */
+  private layered: LayeredMap | null = null;
+  /** Échelle des distances : 1 pour les tuiles de 16 px, 2 pour 32 px. */
+  private S = 1;
+  private ambientTween: Phaser.Tweens.Tween | null = null;
 
   constructor() {
     super('World');
@@ -113,31 +121,43 @@ export class World extends Phaser.Scene {
     this.grade = { ...NEUTRAL_GRADE };
     this.gradeFilter = null;
     this.gradeTween = null;
+    this.layered = null;
+    this.ambientTween = null;
   }
 
   create() {
     const pack = store.get().pack!;
     const mapDef = pack.manifest.maps.find((m) => m.id === pack.manifest.start.map)!;
-    this.map = this.make.tilemap({ key: `map-${mapDef.id}` });
-    const tileset = this.map.addTilesetImage(mapDef.tilesetName, `tiles-${mapDef.id}`)!;
-
-    const effects = store.get().settings.effects;
+    const settings = store.get().settings;
+    const effects = settings.effects;
     this.lit = effects && this.renderer.type === Phaser.WEBGL;
+    this.S = artTileSize() / 16;
+    let colliders: Phaser.Types.Physics.Arcade.ArcadeColliderType[];
 
-    const layer = (name: string, depth: number) => {
-      const l = this.map.createLayer(name, tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer;
-      l.setDepth(depth);
-      if (this.lit) l.setLighting(true);
-      return l;
-    };
-    const ground = layer('Ground', 0);
-    layer('Shade', 1);
-    const walls = layer('Walls', 1);
-    const decor = layer('Decor', DEPTH.decor);
-    const above = layer('Above', DEPTH.above);
-    this.collectTileAnimations(tileset, [ground, walls, decor, above]);
-    walls.setCollisionByProperty({ collides: true });
-    decor.setCollisionByProperty({ collides: true });
+    if (hasLayeredMap(this, mapDef.id)) {
+      if (this.lit) this.lights.enable().setAmbientColor(0xa4a6ad);
+      this.layered = buildLayeredMap(this, mapDef.id, { lit: this.lit, effects, high: settings.quality === 'high', reducedMotion: settings.reducedMotion });
+      this.map = this.layered.map;
+      colliders = [this.layered.blockers];
+    } else {
+      this.map = this.make.tilemap({ key: `map-${mapDef.id}` });
+      const tileset = this.map.addTilesetImage(mapDef.tilesetName, `tiles-${mapDef.id}`)!;
+      const layer = (name: string, depth: number) => {
+        const l = this.map.createLayer(name, tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer;
+        l.setDepth(depth);
+        if (this.lit) l.setLighting(true);
+        return l;
+      };
+      const ground = layer('Ground', 0);
+      layer('Shade', 1);
+      const walls = layer('Walls', 1);
+      const decor = layer('Decor', DEPTH.decor);
+      const above = layer('Above', DEPTH.above);
+      this.collectTileAnimations(tileset, [ground, walls, decor, above]);
+      walls.setCollisionByProperty({ collides: true });
+      decor.setCollisionByProperty({ collides: true });
+      colliders = [walls, decor];
+    }
 
     const { widthInPixels: mw, heightInPixels: mh } = this.map;
     this.physics.world.setBounds(0, 0, mw, mh);
@@ -147,20 +167,24 @@ export class World extends Phaser.Scene {
     this.scale.on(Phaser.Scale.Events.RESIZE, onResize);
     this.cleanups.push(() => this.scale.off(Phaser.Scale.Events.RESIZE, onResize));
 
-    this.createLights();
+    if (!this.layered) this.createLights();
     if (this.lit) this.createCameraEffects();
-    if (effects) this.createAmbientParticles();
+    if (effects && !this.layered) this.createAmbientParticles();
     this.createZones();
     this.createNpcs();
 
-    this.talkBubble = this.add.image(0, 0, 'talk-bubble').setDepth(DEPTH.ui).setVisible(false);
+    this.talkBubble = this.add.image(0, 0, 'talk-bubble').setDepth(DEPTH.ui).setVisible(false).setScale(this.S);
     this.tweens.add({ targets: this.talkBubble, y: '-=2', duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    this.questMarker = this.add.image(0, 0, 'quest-marker').setDepth(DEPTH.ui).setVisible(false).setOrigin(0.5, 1);
+    this.questMarker = this.add.image(0, 0, 'quest-marker').setDepth(DEPTH.ui).setVisible(false).setOrigin(0.5, 1).setScale(this.S);
 
     if (this.mode === 'play' && this.session) {
-      this.createPlayer(walls, decor);
+      this.createPlayer(colliders);
       this.bindSession(this.session);
-      cam.startFollow(this.player!.sprite, true, 0.12, 0.12);
+      if (this.layered) {
+        // Suivi doux avec zone morte : la caméra ne bouge pas pour un pas de côté.
+        cam.startFollow(this.player!.sprite, true, 0.1, 0.1);
+        cam.setDeadzone(40, 24);
+      } else cam.startFollow(this.player!.sprite, true, 0.12, 0.12);
       cam.fadeIn(600, 18, 14, 31);
     } else {
       this.startAttractCamera();
@@ -199,7 +223,7 @@ export class World extends Phaser.Scene {
   /* ------------------------------------------------------------------ */
 
   private applyZoom() {
-    this.cameras.main.setZoom(integerZoom(this.scale.width, this.scale.height));
+    this.cameras.main.setZoom(integerZoom(this.scale.width, this.scale.height, artTileSize()));
   }
 
   private createLights() {
@@ -249,9 +273,11 @@ export class World extends Phaser.Scene {
     const cam = this.cameras.main;
     this.gradeFilter = cam.filters.internal.addColorMatrix();
     // Seuil haut : seules les sources vraiment claires (lampes, écrans, eau) débordent en halo.
-    Phaser.Actions.AddEffectBloom(cam, { threshold: 0.84, blurRadius: 2, blurSteps: 2, blendAmount: 0.5 });
+    const high = store.get().settings.quality === 'high';
+    // Cartes en couches : pas de halo par défaut (l'art doit tenir sans effets) ; bloom discret en « élevé ».
+    if (!this.layered || high) Phaser.Actions.AddEffectBloom(cam, { threshold: this.layered ? 0.92 : 0.84, blurRadius: 2, blurSteps: 2, blendAmount: this.layered ? 0.3 : 0.5 });
     // Le shader de vignette mélange linéairement vers la couleur depuis le centre : force très faible.
-    cam.filters.external.addVignette(0.5, 0.5, 0.9, 0.06, 0x120e1f);
+    if (!this.layered || high) cam.filters.external.addVignette(0.5, 0.5, 0.9, 0.06, 0x101b23);
     this.applyGrade();
   }
 
@@ -382,12 +408,14 @@ export class World extends Phaser.Scene {
   }
 
   private createZones() {
-    for (const o of this.map.getObjectLayer('Zones')?.objects ?? []) {
+    for (const o of this.objectsOf('Zones')) {
+      const ambient = prop<string | null>(o, 'ambient', null);
       this.zones.push({
         id: o.name,
         title: prop(o, 'title', o.name),
         rect: new Phaser.Geom.Rectangle(o.x ?? 0, o.y ?? 0, o.width ?? 0, o.height ?? 0),
         grade: this.readGrade(o),
+        ambient: ambient ? Phaser.Display.Color.HexStringToColor(ambient.length === 9 ? `#${ambient.slice(3)}` : ambient).color : null,
       });
     }
   }
@@ -406,14 +434,46 @@ export class World extends Phaser.Scene {
   }
 
   private spawnPoint(name: string): { x: number; y: number; facing?: Direction } {
-    const o = this.map.findObject('Spawns', (obj) => obj.name === name);
+    const o = this.objectsOf('Spawns').find((obj) => obj.name === name);
     if (!o) throw new Error(`Spawn « ${name} » absent de la carte`);
     return { x: o.x ?? 0, y: o.y ?? 0, facing: prop<Direction | undefined>(o, 'facing', undefined) };
   }
 
-  private makeActor(x: number, y: number, key: string, frame = 0): Actor {
-    const shadow = this.add.image(x, y, 'soft-dot').setTint(0x0a0614).setAlpha(0.55).setScale(0.5, 0.2);
-    const sprite = this.add.sprite(x, y, key, frame).setOrigin(0.5, 0.94);
+  /** Objets d'un calque d'objets, quel que soit le format de carte (classique ou en couches). */
+  private objectsOf(name: string): Phaser.Types.Tilemaps.TiledObject[] {
+    if (this.layered) return this.layered.objects(({ Spawns: 'Entities', Lights: 'Lighting' } as Record<string, string>)[name] ?? name);
+    return this.map.getObjectLayer(name)?.objects ?? [];
+  }
+
+  /** Frame de repos d'un personnage dans une direction (animation « stand-<dir> » du registre). */
+  private standFrame(key: string, dir: Direction): number {
+    const frame = this.anims.get(`${key}-stand-${dir}`)?.frames[0]?.frame.name;
+    return Number(frame ?? 0);
+  }
+
+  /** Pose de repos : animation « idle » si le pack en fournit une, sinon frame fixe. */
+  private rest(sprite: Phaser.GameObjects.Sprite, key: string, dir: Direction) {
+    const idle = `${key}-idle-${dir}`;
+    if (this.anims.exists(idle)) sprite.anims.play(idle, true);
+    else {
+      sprite.anims.stop();
+      sprite.setFrame(this.standFrame(key, dir));
+    }
+  }
+
+  /** Haut de la tête d'un personnage (px monde) : place bulles, marqueurs et pseudos. */
+  private headY(sprite: Phaser.GameObjects.Sprite, baseY = sprite.y): number {
+    const info = characterAsset(sprite.texture.key)?.asset;
+    return baseY - (info?.visibleHeight ?? 22) * (info?.scale ?? 1);
+  }
+
+  private makeActor(x: number, y: number, key: string, dir: Direction): Actor {
+    const info = characterAsset(key)!.asset;
+    const shadow = this.add.image(x, y, 'soft-dot').setTint(0x0a0614).setAlpha(this.layered ? 0.4 : 0.55).setScale(0.5 * this.S, 0.2 * this.S);
+    const sprite = this.add
+      .sprite(x, y, key, this.standFrame(key, dir))
+      .setOrigin(info.anchor.x / info.frame.width, info.anchor.y / info.frame.height)
+      .setScale(info.scale);
     if (this.lit) sprite.setLighting(true);
     return { sprite, shadow };
   }
@@ -422,20 +482,22 @@ export class World extends Phaser.Scene {
     const pack = store.get().pack!;
     for (const npc of pack.npcs) {
       const at = this.spawnPoint(npc.spawn);
-      const actor = this.makeActor(at.x, at.y, npc.sprite, DIR_ROW[npc.facing] * 4);
+      const actor = this.makeActor(at.x, at.y, npc.sprite, npc.facing);
       const a: NpcActor = { ...actor, npc, facing: npc.facing, baseY: at.y };
       actor.sprite.setDepth(DEPTH.actors + at.y);
       actor.shadow.setDepth(DEPTH.actors + at.y - 1);
       // Corps statique pour bloquer le joueur
-      const block = this.add.zone(at.x, at.y - 3, 12, 8);
+      const block = this.add.zone(at.x, at.y - 3 * this.S, 12 * this.S, 8 * this.S);
       this.physics.add.existing(block, true);
       block.setData('npc', npc.id);
       this.npcBlocks.push(block);
 
       if (npc.idle === 'hover') {
         actor.sprite.play(`${npc.sprite}-walk-${npc.facing}`);
-        this.tweens.add({ targets: actor.sprite, y: at.y - 3, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-        this.tweens.add({ targets: actor.shadow, scaleX: 0.4, alpha: 0.35, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+        this.tweens.add({ targets: actor.sprite, y: at.y - 3 * this.S, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+        this.tweens.add({ targets: actor.shadow, scaleX: 0.4 * this.S, alpha: 0.35, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      } else if (this.anims.exists(`${npc.sprite}-idle-${npc.facing}`)) {
+        this.rest(actor.sprite, npc.sprite, npc.facing);
       } else {
         this.tweens.add({ targets: actor.sprite, scaleY: 1.035, duration: 900 + Math.random() * 300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       }
@@ -448,7 +510,7 @@ export class World extends Phaser.Scene {
           callback: () => {
             if (store.get().dialogue?.npcId === npc.id) return;
             a.facing = dirs[i++ % dirs.length]!;
-            actor.sprite.setFrame(DIR_ROW[a.facing] * 4);
+            this.rest(actor.sprite, npc.sprite, a.facing);
           },
         });
       }
@@ -458,24 +520,32 @@ export class World extends Phaser.Scene {
 
   private npcBlocks: Phaser.GameObjects.Zone[] = [];
 
-  private createPlayer(walls: Phaser.Tilemaps.TilemapLayer, decor: Phaser.Tilemaps.TilemapLayer) {
+  /** Clé de disposition enregistrée avec la position : une position n'est valable que sur sa carte. */
+  private layoutKey(): string {
+    const map = store.get().pack!.manifest.start.map;
+    return this.layered ? `${map}@${art().id}` : map;
+  }
+
+  private createPlayer(colliders: Phaser.Types.Physics.Arcade.ArcadeColliderType[]) {
     const save = this.session!.state.player;
     const start = this.spawnPoint(store.get().pack!.manifest.start.spawn);
-    const x = save.x >= 0 ? save.x : start.x;
-    const y = save.y >= 0 ? save.y : start.y;
-    this.facing = save.x >= 0 ? save.facing : (start.facing ?? 'up');
+    const known = save.x >= 0 && save.map === this.layoutKey();
+    const x = known ? save.x : start.x;
+    const y = known ? save.y : start.y;
+    this.facing = known ? save.facing : (start.facing ?? 'up');
 
-    const actor = this.makeActor(x, y, 'player', DIR_ROW[this.facing] * 4);
+    const actor = this.makeActor(x, y, 'player', this.facing);
     this.physics.add.existing(actor.sprite);
     const body = actor.sprite.body as Phaser.Physics.Arcade.Body;
-    body.setSize(10, 6).setOffset(3, 16).setCollideWorldBounds(true);
+    const info = characterAsset('player')!.asset;
+    body.setSize(info.body.w, info.body.h).setOffset(info.anchor.x + info.body.x, info.anchor.y + info.body.y).setCollideWorldBounds(true);
     this.player = { ...actor, body };
-    this.physics.add.collider(actor.sprite, walls);
-    this.physics.add.collider(actor.sprite, decor);
+    for (const c of colliders) this.physics.add.collider(actor.sprite, c);
     this.physics.add.collider(actor.sprite, this.npcBlocks);
     this.npcBlocks = [];
 
-    if (this.lit) this.playerLight = this.lights.addLight(x, y - 8, 75, 0xffe6c4, 0.55);
+    // Cartes en couches : pas de « lampe torche » sur le joueur, la lumière vient des sources réelles.
+    if (this.lit && !this.layered) this.playerLight = this.lights.addLight(x, y - 8, 75, 0xffe6c4, 0.55);
 
     const kb = this.input.keyboard!;
     const K = Phaser.Input.Keyboard.KeyCodes;
@@ -528,14 +598,17 @@ export class World extends Phaser.Scene {
   private startAttractCamera() {
     const cam = this.cameras.main;
     const T = 16;
-    const points = [
-      [22, 34],
-      [22, 18],
-      [8, 14],
-      [22, 6],
-      [36, 10],
-      [36, 30],
-    ];
+    // Carte en couches : visite des pièces (centres des zones) ; sinon parcours fixe de la carte classique.
+    const points = this.layered
+      ? this.zones.map((z) => [z.rect.centerX / T, z.rect.centerY / T] as const)
+      : [
+          [22, 34],
+          [22, 18],
+          [8, 14],
+          [22, 6],
+          [36, 10],
+          [36, 30],
+        ];
     cam.centerOn(points[0]![0]! * T, points[0]![1]! * T);
     const target = { x: cam.midPoint.x, y: cam.midPoint.y };
     let i = 0;
@@ -568,7 +641,7 @@ export class World extends Phaser.Scene {
 
     let vx = 0;
     let vy = 0;
-    let speed = SPEED;
+    let speed = SPEED * this.S;
     if (!blocked) {
       const k = this.keys;
       if (k.left.isDown || k.left2.isDown || k.leftArrow.isDown) vx -= 1;
@@ -578,7 +651,7 @@ export class World extends Phaser.Scene {
       if (vx === 0 && vy === 0 && (touchInput.x !== 0 || touchInput.y !== 0)) {
         // Joystick analogique : la vitesse suit l'inclinaison, la direction est arrondie
         const mag = Math.min(1, Math.hypot(touchInput.x, touchInput.y));
-        speed = SPEED * Math.max(0.45, mag);
+        speed = SPEED * this.S * Math.max(0.45, mag);
         body.setVelocity((touchInput.x / mag) * speed, (touchInput.y / mag) * speed);
         vx = Math.abs(touchInput.x) > 0.38 * mag ? Math.sign(touchInput.x) : 0;
         vy = Math.abs(touchInput.y) > 0.38 * mag ? Math.sign(touchInput.y) : 0;
@@ -595,15 +668,13 @@ export class World extends Phaser.Scene {
           this.facing = vy < 0 ? 'up' : 'down';
       } else this.facing = vx < 0 ? 'left' : vx > 0 ? 'right' : vy < 0 ? 'up' : 'down';
       sprite.anims.play(`player-walk-${this.facing}`, true);
-    } else {
-      sprite.anims.stop();
-      sprite.setFrame(DIR_ROW[this.facing] * 4);
-    }
+    } else this.rest(sprite, 'player', this.facing);
     shadow.setPosition(sprite.x, sprite.y);
     sprite.setDepth(DEPTH.actors + sprite.y);
     shadow.setDepth(DEPTH.actors + sprite.y - 1);
     this.playerLight?.setPosition(sprite.x, sprite.y - 10);
 
+    this.layered?.updateOcclusion([sprite], delta);
     this.updateInteraction(blocked);
     this.updateZone();
     this.updateLive(delta, blocked, vx !== 0 || vy !== 0);
@@ -619,13 +690,14 @@ export class World extends Phaser.Scene {
 
   private updateInteraction(blocked: boolean) {
     const p = this.player!.sprite;
+    const S = this.S;
     const off = { down: [0, 8], up: [0, -10], left: [-9, -2], right: [9, -2] }[this.facing];
-    const fx = p.x + off[0]!;
-    const fy = p.y + off[1]!;
+    const fx = p.x + off[0]! * S;
+    const fy = p.y + off[1]! * S;
     let best: NpcActor | null = null;
-    let bestD = TALK_DISTANCE;
+    let bestD = TALK_DISTANCE * S;
     for (const a of this.npcs.values()) {
-      const d = Phaser.Math.Distance.Between(fx, fy, a.sprite.x, a.baseY - 4);
+      const d = Phaser.Math.Distance.Between(fx, fy, a.sprite.x, a.baseY - 4 * S);
       if (d < bestD) {
         bestD = d;
         best = a;
@@ -633,8 +705,8 @@ export class World extends Phaser.Scene {
     }
     this.nearNpc = best;
     if (best && !blocked) {
-      this.talkBubble.setVisible(true).setX(best.sprite.x + 9);
-      if (!this.tweens.isTweening(this.talkBubble)) this.talkBubble.setY(best.baseY - 30);
+      this.talkBubble.setVisible(true).setX(best.sprite.x + 9 * S);
+      if (!this.tweens.isTweening(this.talkBubble)) this.talkBubble.setY(this.headY(best.sprite, best.baseY) - 8 * S);
       store.setPrompt(`Parler à ${best.npc.name}`);
       const pressed = this.interactKeys.some((k) => Phaser.Input.Keyboard.JustDown(k)) || touchInput.interact;
       touchInput.interact = false;
@@ -645,7 +717,8 @@ export class World extends Phaser.Scene {
       this.interactKeys.forEach((k) => Phaser.Input.Keyboard.JustDown(k));
       touchInput.interact = false;
     }
-    if (best && this.talkBubble.visible && Math.abs(this.talkBubble.y - (best.baseY - 30)) > 4) this.talkBubble.setY(best.baseY - 30);
+    const by = best ? this.headY(best.sprite, best.baseY) - 8 * S : 0;
+    if (best && this.talkBubble.visible && Math.abs(this.talkBubble.y - by) > 4 * S) this.talkBubble.setY(by);
   }
 
   private talk(a: NpcActor) {
@@ -654,7 +727,7 @@ export class World extends Phaser.Scene {
     const dy = p.y - a.baseY;
     a.facing = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down';
     if (a.npc.idle === 'hover') a.sprite.play(`${a.npc.sprite}-walk-${a.facing}`);
-    else a.sprite.setFrame(DIR_ROW[a.facing] * 4);
+    else this.rest(a.sprite, a.npc.sprite, a.facing);
     this.player!.body.setVelocity(0, 0);
     this.syncPlayer();
     store.startDialogue(a.npc.id);
@@ -668,8 +741,28 @@ export class World extends Phaser.Scene {
       this.currentZone = id;
       store.showArea(zone?.title ?? null);
       this.blendToGrade(zone?.grade ?? NEUTRAL_GRADE);
+      if (zone?.ambient != null) this.blendAmbient(zone.ambient);
       if (zone) this.session!.notify({ kind: 'zone', zone: zone.id });
     }
+  }
+
+  /** Fondu de la lumière ambiante vers celle de la pièce (cartes en couches). */
+  private blendAmbient(target: number) {
+    if (!this.lit) return;
+    this.ambientTween?.stop();
+    const a = this.lights.ambientColor;
+    const from = new Phaser.Display.Color(Math.round(a.r * 255), Math.round(a.g * 255), Math.round(a.b * 255));
+    const to = Phaser.Display.Color.IntegerToColor(target);
+    const reduced = store.get().settings.reducedMotion;
+    this.ambientTween = this.tweens.addCounter({
+      from: 0,
+      to: 100,
+      duration: reduced ? 1 : 700,
+      onUpdate: (tw) => {
+        const c = Phaser.Display.Color.Interpolate.ColorWithColor(from, to, 100, tw.getValue() ?? 100);
+        this.lights.setAmbientColor(Phaser.Display.Color.GetColor(c.r, c.g, c.b));
+      },
+    });
   }
 
   private refreshQuestMarker() {
@@ -689,8 +782,9 @@ export class World extends Phaser.Scene {
       this.questMarker.setVisible(false);
       return;
     }
-    this.questMarker.setVisible(true).setPosition(target.sprite.x, target.baseY - 27);
-    this.tweens.add({ targets: this.questMarker, y: target.baseY - 31, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    const top = this.headY(target.sprite, target.baseY);
+    this.questMarker.setVisible(true).setPosition(target.sprite.x, top - 5 * this.S);
+    this.tweens.add({ targets: this.questMarker, y: top - 9 * this.S, duration: 650, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
 
   private syncMinigameScene() {
@@ -716,7 +810,7 @@ export class World extends Phaser.Scene {
       x: Math.round(this.player.sprite.x),
       y: Math.round(this.player.sprite.y),
       facing: this.facing,
-      map: store.get().pack!.manifest.start.map,
+      map: this.layoutKey(),
     });
   }
 
@@ -728,17 +822,17 @@ export class World extends Phaser.Scene {
     if (!this.player) return;
     const p = this.player.sprite;
     const t = this.add
-      .text(p.x, p.y - 30, text, {
-        fontFamily: '"Pixelify Sans", monospace',
+      .text(p.x, this.headY(p) - 8 * this.S, text, {
+        fontFamily: this.layered ? '"Inter Variable", sans-serif' : '"Pixelify Sans", monospace',
         fontSize: `${size * 4}px`,
         color,
         stroke: '#1b1430',
         strokeThickness: 12,
       })
       .setOrigin(0.5)
-      .setScale(0.25)
+      .setScale(0.25 * this.S)
       .setDepth(DEPTH.ui + 1);
-    this.tweens.add({ targets: t, y: p.y - 52, alpha: 0, duration: 1600, ease: 'Cubic.out', onComplete: () => t.destroy() });
+    this.tweens.add({ targets: t, y: this.headY(p) - 30 * this.S, alpha: 0, duration: 1600, ease: 'Cubic.out', onComplete: () => t.destroy() });
   }
 
   private burst(tint: number, count: number) {
@@ -777,7 +871,7 @@ export class World extends Phaser.Scene {
       this.myBubble?.destroy();
       this.myBubble = this.emoteBubble(mine.id);
     }
-    if (this.myBubble) this.myBubble.setPosition(this.player.sprite.x, this.player.sprite.y - 30);
+    if (this.myBubble) this.myBubble.setPosition(this.player.sprite.x, this.headY(this.player.sprite) - 8 * this.S);
   }
 
   private emoteBubble(emoteId: string): Phaser.GameObjects.Text | null {
@@ -786,9 +880,9 @@ export class World extends Phaser.Scene {
     const t = this.add
       .text(0, 0, emote.icon, { fontFamily: '"Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif', fontSize: '48px', padding: { x: 6, y: 6 } })
       .setOrigin(0.5, 1)
-      .setScale(0.25)
+      .setScale(0.25 * this.S)
       .setDepth(DEPTH.ui + 2);
-    this.tweens.add({ targets: t, scale: 0.3, duration: 160, yoyo: true, ease: 'Back.out' });
+    this.tweens.add({ targets: t, scale: 0.3 * this.S, duration: 160, yoyo: true, ease: 'Back.out' });
     this.tweens.add({
       targets: t,
       alpha: 0,
@@ -821,7 +915,7 @@ export class World extends Phaser.Scene {
       let a = this.mates.get(id);
       const key = `classmate-${mate.player.look}`;
       if (!a) {
-        const base = this.makeActor(mate.tx, mate.ty, key, DIR_ROW[mate.facing] * 4);
+        const base = this.makeActor(mate.tx, mate.ty, key, mate.facing);
         const tag = this.add
           .text(mate.tx, mate.ty - 26, mate.player.pseudo, {
             fontFamily: '"Pixelify Sans", monospace',
@@ -831,7 +925,7 @@ export class World extends Phaser.Scene {
             strokeThickness: 8,
           })
           .setOrigin(0.5, 1)
-          .setScale(0.25)
+          .setScale(0.25 * this.S)
           .setDepth(DEPTH.ui);
         a = { ...base, tag, bubble: null, emoteAt: 0 };
         this.mates.set(id, a);
@@ -840,20 +934,17 @@ export class World extends Phaser.Scene {
       if (Math.hypot(mate.tx - sprite.x, mate.ty - sprite.y) > 48) sprite.setPosition(mate.tx, mate.ty);
       else sprite.setPosition(sprite.x + (mate.tx - sprite.x) * k, sprite.y + (mate.ty - sprite.y) * k);
       if (mate.moving) sprite.anims.play(`${key}-walk-${mate.facing}`, true);
-      else {
-        sprite.anims.stop();
-        sprite.setFrame(DIR_ROW[mate.facing] * 4);
-      }
+      else this.rest(sprite, key, mate.facing);
       shadow.setPosition(sprite.x, sprite.y);
       sprite.setDepth(DEPTH.actors + sprite.y);
       shadow.setDepth(DEPTH.actors + sprite.y - 1);
-      tag.setPosition(sprite.x, sprite.y - 24);
+      tag.setPosition(sprite.x, this.headY(sprite) - 2 * this.S);
       if (mate.emote && mate.emote.at !== a.emoteAt) {
         a.emoteAt = mate.emote.at;
         a.bubble?.destroy();
         a.bubble = this.emoteBubble(mate.emote.id);
       }
-      a.bubble?.setPosition(sprite.x, sprite.y - 32);
+      a.bubble?.setPosition(sprite.x, this.headY(sprite) - 10 * this.S);
     }
   }
 

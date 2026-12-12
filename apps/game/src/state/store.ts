@@ -71,10 +71,32 @@ export interface LabState<C extends LabConfig = LabConfig> {
   status: 'building' | 'success' | 'error' | 'complete';
 }
 
+export type Quality = 'economy' | 'standard' | 'high';
+
 export interface Settings {
+  /** Effets visuels actifs (dérivé de `quality` : faux en « économie »). */
   effects: boolean;
   textSpeed: 'slow' | 'normal' | 'fast';
+  /** Pack d'art (registre graphique) : « classic » ou « lpc » (Art Benchmark). */
+  artPack: string;
+  /** Profil de rendu : économie (aucun effet), standard (lumières), élevé (lumières + post-traitement). */
+  quality: Quality;
+  /** Animations et effets lumineux réduits (scintillements, flashs, secousses). */
+  reducedMotion: boolean;
+  /** Taille du texte de l'interface (1 = normale). */
+  textScale: number;
+  volumes: { music: number; ambience: number; sfx: number; ui: number };
 }
+
+const DEFAULT_SETTINGS: Settings = {
+  effects: true,
+  textSpeed: 'normal',
+  artPack: 'classic',
+  quality: 'standard',
+  reducedMotion: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches,
+  textScale: 1,
+  volumes: { music: 0.6, ambience: 0.5, sfx: 0.8, ui: 0.6 },
+};
 
 export interface AppState {
   screen: Screen;
@@ -123,9 +145,12 @@ let unbindSession: (() => void) | null = null;
 
 function loadSettings(): Settings {
   try {
-    return { effects: true, textSpeed: 'normal', ...JSON.parse(localStorage.getItem('elementa:settings') ?? '{}') };
+    const saved = JSON.parse(localStorage.getItem('elementa:settings') ?? '{}') as Partial<Settings>;
+    // Anciennes sauvegardes de réglages : « effets » désactivés = profil économie.
+    const quality = saved.quality ?? (saved.effects === false ? 'economy' : DEFAULT_SETTINGS.quality);
+    return { ...DEFAULT_SETTINGS, ...saved, quality, effects: quality !== 'economy', volumes: { ...DEFAULT_SETTINGS.volumes, ...saved.volumes } };
   } catch {
-    return { effects: true, textSpeed: 'normal' };
+    return { ...DEFAULT_SETTINGS };
   }
 }
 
@@ -189,6 +214,8 @@ export const store = {
 
   updateSettings(patch: Partial<Settings>) {
     const settings = { ...state.settings, ...patch };
+    if (patch.quality) settings.effects = patch.quality !== 'economy';
+    else if (patch.effects !== undefined) settings.quality = patch.effects ? (state.settings.quality === 'economy' ? 'standard' : state.settings.quality) : 'economy';
     localStorage.setItem('elementa:settings', JSON.stringify(settings));
     set({ settings });
   },
