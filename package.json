@@ -1,0 +1,36 @@
+{
+  "name": "elementa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ELEMENTA — plateforme RPG 2D éducative pour l'enseignement de la chimie (collège / lycée)",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,game,studio -c blue,green,magenta \"pnpm --filter @elementa/server dev\" \"pnpm --filter @elementa/game dev\" \"pnpm --filter @elementa/studio dev\"",
+    "dev:game": "pnpm --filter @elementa/game dev",
+    "dev:studio": "pnpm --filter @elementa/studio dev",
+    "dev:server": "pnpm --filter @elementa/server dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "playwright test --trace off",
+    "content:validate": "tsx tools/validate-content.ts",
+    "art:generate": "tsx tools/art/generate-all.ts",
+    "map:generate": "tsx tools/map/generate-academy.ts"
+  },
+  "devDependencies": {
+    "@elementa/core": "workspace:*",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "@types/pngjs": "6.0.5",
+    "concurrently": "10.1.0",
+    "pngjs": "7.0.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  }
+}
