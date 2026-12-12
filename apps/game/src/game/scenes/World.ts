@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import type { Direction, GameSession, Npc } from '@elementa/core';
 import { lastModalClose, store } from '../../state/store';
+import { touchInput } from '../../state/touch';
 import { integerZoom } from '../main';
 
 type Mode = 'attract' | 'play';
@@ -430,15 +431,25 @@ export class World extends Phaser.Scene {
 
     let vx = 0;
     let vy = 0;
+    let speed = SPEED;
     if (!blocked) {
       const k = this.keys;
       if (k.left.isDown || k.left2.isDown || k.leftArrow.isDown) vx -= 1;
       if (k.right.isDown || k.rightArrow.isDown) vx += 1;
       if (k.up.isDown || k.up2.isDown || k.upArrow.isDown) vy -= 1;
       if (k.down.isDown || k.downArrow.isDown) vy += 1;
-    }
-    const vec = new Phaser.Math.Vector2(vx, vy).normalize().scale(SPEED);
-    body.setVelocity(vec.x, vec.y);
+      if (vx === 0 && vy === 0 && (touchInput.x !== 0 || touchInput.y !== 0)) {
+        // Joystick analogique : la vitesse suit l'inclinaison, la direction est arrondie
+        const mag = Math.min(1, Math.hypot(touchInput.x, touchInput.y));
+        speed = SPEED * Math.max(0.45, mag);
+        body.setVelocity((touchInput.x / mag) * speed, (touchInput.y / mag) * speed);
+        vx = Math.abs(touchInput.x) > 0.38 * mag ? Math.sign(touchInput.x) : 0;
+        vy = Math.abs(touchInput.y) > 0.38 * mag ? Math.sign(touchInput.y) : 0;
+      } else {
+        const vec = new Phaser.Math.Vector2(vx, vy).normalize().scale(speed);
+        body.setVelocity(vec.x, vec.y);
+      }
+    } else body.setVelocity(0, 0);
 
     if (vx !== 0 || vy !== 0) {
       // Priorité à l'axe dominant, en gardant la direction courante si possible
@@ -487,12 +498,14 @@ export class World extends Phaser.Scene {
       this.talkBubble.setVisible(true).setX(best.sprite.x + 9);
       if (!this.tweens.isTweening(this.talkBubble)) this.talkBubble.setY(best.baseY - 30);
       store.setPrompt(`Parler à ${best.npc.name}`);
-      const pressed = this.interactKeys.some((k) => Phaser.Input.Keyboard.JustDown(k));
+      const pressed = this.interactKeys.some((k) => Phaser.Input.Keyboard.JustDown(k)) || touchInput.interact;
+      touchInput.interact = false;
       if (pressed && performance.now() - lastModalClose > 300) this.talk(best);
     } else {
       this.talkBubble.setVisible(false);
       store.setPrompt(null);
       this.interactKeys.forEach((k) => Phaser.Input.Keyboard.JustDown(k));
+      touchInput.interact = false;
     }
     if (best && this.talkBubble.visible && Math.abs(this.talkBubble.y - (best.baseY - 30)) > 4) this.talkBubble.setY(best.baseY - 30);
   }

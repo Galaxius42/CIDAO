@@ -2,9 +2,12 @@ import { useEffect, useState } from 'react';
 import { useStore } from '../state/useStore';
 import { store } from '../state/store';
 import { Portrait } from './Portrait';
+import { TouchControls } from './TouchControls';
+import { isTouchDevice } from '../state/touch';
 
 export function Hud() {
   const { session, area, prompt, dialogue } = useStore();
+  const [touch] = useState(isTouchDevice);
   const [areaVisible, setAreaVisible] = useState(false);
 
   useEffect(() => {
@@ -23,7 +26,7 @@ export function Hud() {
   const giver = session.pack.npcs.find((n) => n.id === quest?.giver);
 
   return (
-    <div className="hud" aria-live="polite">
+    <div className={`hud ${touch ? 'touch' : ''}`} aria-live="polite">
       <section className="hud-player glass" data-testid="hud-player">
         <Portrait sprite="player" scale={3} accent="#f08a3c" />
         <div className="hud-player-info">
@@ -73,9 +76,11 @@ export function Hud() {
 
       {prompt && !dialogue && (
         <div className="hud-prompt" data-testid="hud-prompt">
-          <kbd>E</kbd> {prompt}
+          {!touch && <kbd>E</kbd>} {prompt}
         </div>
       )}
+
+      {touch && !dialogue && <TouchControls prompt={prompt} />}
 
       <div className="hud-controls">
         <span><kbd>ZQSD</kbd>/<kbd>WASD</kbd>/<kbd>↑↓←→</kbd> se déplacer</span>

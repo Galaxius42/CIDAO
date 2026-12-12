@@ -78,11 +78,27 @@ export class AtomLab extends Phaser.Scene {
     this.sync();
   }
 
+  /**
+   * Emplacement du panneau React du banc (doit rester cohérent avec `.atom-panel` dans styles.css) :
+   * à droite sur grand écran et sur téléphone en paysage, en bas sur téléphone en portrait.
+   */
+  private panelRect() {
+    const { width, height } = this.scale;
+    if (width > 900) return { x: width - PANEL_WIDTH, y: 0, w: PANEL_WIDTH, h: height };
+    if (width > height) {
+      const w = width * 0.52;
+      return { x: width - w, y: 0, w, h: height };
+    }
+    const h = height * 0.58;
+    return { x: 0, y: height - h, w: width, h };
+  }
+
   private layout() {
     const { width, height } = this.scale;
-    const panel = width > 900 ? PANEL_WIDTH : 0;
-    this.center = { x: (width - panel) / 2, y: height / 2 + 10 };
-    this.unit = Math.max(0.6, Math.min(1.4, Math.min(width - panel, height) / 620));
+    const panel = this.panelRect();
+    const area = panel.y > 0 ? { w: width, h: panel.y } : { w: panel.x, h: height };
+    this.unit = Math.max(0.35, Math.min(1.4, Math.min(area.w / 480, area.h / 620)));
+    this.center = { x: area.w / 2, y: area.h / 2 + 10 * this.unit };
 
     const g = this.bg.clear();
     g.fillGradientStyle(0x0d0a1c, 0x0d0a1c, 0x161233, 0x101a2e, 1);
@@ -126,9 +142,9 @@ export class AtomLab extends Phaser.Scene {
   }
 
   private spawnFrom(kind: Kind) {
-    const { width, height } = this.scale;
-    // Les particules arrivent depuis le panneau de commandes (à droite).
-    return { x: width - PANEL_WIDTH / 2, y: kind === 'electron' ? height * 0.7 : height * 0.45 };
+    // Les particules arrivent depuis le panneau de commandes.
+    const p = this.panelRect();
+    return { x: p.x + p.w / 2, y: p.y + p.h * (kind === 'electron' ? 0.7 : 0.45) };
   }
 
   private adjust(kind: 'proton' | 'neutron', diff: number) {
@@ -191,7 +207,7 @@ export class AtomLab extends Phaser.Scene {
           this.add
             .text(cx + r * 0.72 + 6, cy - r * 0.72 - 6, `${SHELL_NAMES[i]} · ${shells[i] ?? 0}/${SHELL_CAPACITY[i]}`, {
               fontFamily: '"Pixelify Sans", monospace',
-              fontSize: `${Math.round(15 * this.unit)}px`,
+              fontSize: `${Math.max(10, Math.round(15 * this.unit))}px`,
               color: '#cfe8ff',
             })
             .setAlpha(0.85),

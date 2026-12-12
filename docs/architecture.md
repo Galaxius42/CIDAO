@@ -62,6 +62,9 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
   collisions par propriété `collides`, lumières Phaser 4 (`lights.enable()` + `setLighting(true)`) lues
   depuis le calque d'objets `Lights` avec halos additifs et scintillement, particules (poussière, lucioles,
   fontaine, étincelles du banc, bulles). Repli Canvas : pas de lumières, l'ambiance reste lisible.
+- **Tactile** : sur écran tactile (`pointer: coarse`, ou `?touch`), `ui/TouchControls.tsx` affiche un
+  joystick et des boutons ; ils écrivent dans `state/touch.ts`, lu à chaque frame par `World`. Le banc
+  atomique se place à droite (paysage) ou en bas (portrait) ; `AtomLab.panelRect()` suit le même découpage.
 - **Sauvegarde** : `localStorage` + copie best-effort sur `/api/saves/demo` (autosave toutes les 15 s).
 
 ## `apps/studio`
@@ -93,4 +96,4 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
 | Règles de jeu | Vitest (`packages/core`) | atome, XP, chargement de pack, quête complète |
 | API | Vitest + `fastify.inject` | lecture/écriture validée, semver, modèles, sauvegardes |
 | Contenu | `pnpm content:validate` | schémas + références + calques/spawns des cartes |
-| Navigateur | Playwright (WebGL SwiftShader) | menu, déplacements/collisions, quête complète au clavier, sauvegarde/reprise, studio |
+| Navigateur | Playwright (WebGL SwiftShader) | menu, déplacements/collisions, quête complète au clavier, sauvegarde/reprise, téléphone (paysage et portrait) au toucher, studio |

@@ -36,8 +36,11 @@ async function talkTo(page: Page, npcId: string) {
   expect(npc).not.toBeNull();
   await page.evaluate(([x, y]) => (window as unknown as { __ELEMENTA__: Api }).__ELEMENTA__.teleport(x, y, 'up'), [npc!.x, npc!.y + 18]);
   await expect.poll(() => api(page, (a) => a.nearNpc())).toBe(npcId);
-  await page.keyboard.press('e');
-  await expect(page.getByTestId('dialog')).toBeVisible();
+  // Le jeu ignore les touches pendant 300 ms après la fermeture d'une fenêtre : on réessaie si besoin.
+  await expect(async () => {
+    await page.keyboard.press('e');
+    await expect(page.getByTestId('dialog')).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10000 });
 }
 
 /** Lit le dialogue jusqu'au bout ; à chaque choix, prend celui dont le texte contient `picks[i]`. */

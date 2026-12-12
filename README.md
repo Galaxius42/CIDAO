@@ -53,6 +53,9 @@ pnpm test:e2e
 | Banc atomique | P / N / E ajoutent un proton / neutron / électron (Maj + touche pour retirer) |
 | Menu pause, journal, sauvegarde | Échap |
 
+Sur téléphone ou tablette, un joystick tactile, un bouton d'action (« Parler ») et un bouton menu
+apparaissent automatiquement ; dialogues, menus et banc atomique se jouent au toucher.
+
 ## Organisation
 
 ```
