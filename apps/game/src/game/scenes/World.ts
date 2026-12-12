@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import type { Direction, GameSession, Npc } from '@elementa/core';
-import { lastModalClose, store } from '../../state/store';
+import { isModalOpen, lastModalClose, store } from '../../state/store';
 import { touchInput } from '../../state/touch';
 import { integerZoom } from '../main';
 
@@ -371,7 +371,7 @@ export class World extends Phaser.Scene {
     const onEsc = (event: KeyboardEvent) => {
       const s = store.get();
       if (event?.defaultPrevented || performance.now() - lastModalClose < 300) return;
-      if (!s.dialogue && !s.minigame) store.setPaused(!s.paused);
+      if (!isModalOpen(s)) store.setPaused(!s.paused);
     };
     kb.on(Phaser.Input.Keyboard.Events.KEY_DOWN + 'ESC', onEsc);
     this.cleanups.push(() => kb.off(Phaser.Input.Keyboard.Events.KEY_DOWN + 'ESC', onEsc));
@@ -426,7 +426,7 @@ export class World extends Phaser.Scene {
   update(_time: number, delta: number) {
     if (this.mode !== 'play' || !this.player || !this.session) return;
     const s = store.get();
-    const blocked = !!(s.dialogue || s.minigame || s.paused);
+    const blocked = isModalOpen(s) || s.paused;
     const { sprite, shadow, body } = this.player;
 
     let vx = 0;
@@ -539,11 +539,11 @@ export class World extends Phaser.Scene {
       this.questMarker?.setVisible(false);
       return;
     }
-    const main = session.pack.manifest.mainQuest;
-    const quest = session.pack.quests[main];
+    const tracked = session.trackedQuest();
+    const quest = tracked ? session.pack.quests[tracked] : undefined;
     let npcId: string | undefined;
-    if (session.questStatus(main) === 'inactive') npcId = quest?.giver;
-    else npcId = session.currentObjective(main)?.marker?.npc;
+    if (tracked && session.questStatus(tracked) === 'inactive') npcId = quest?.giver;
+    else if (tracked) npcId = session.currentObjective(tracked)?.marker?.npc;
     const target = npcId ? this.npcs.get(npcId) : undefined;
     this.tweens.killTweensOf(this.questMarker);
     if (!target) {
@@ -555,10 +555,12 @@ export class World extends Phaser.Scene {
   }
 
   private syncMinigameScene() {
-    const open = !!store.get().minigame;
-    const running = this.scene.isActive('AtomLab');
-    if (open && !running) this.scene.launch('AtomLab');
-    if (!open && running) this.scene.stop('AtomLab');
+    const s = store.get();
+    for (const [key, open] of [['AtomLab', !!s.minigame], ['ReactionLab', !!s.reaction]] as const) {
+      const running = this.scene.isActive(key);
+      if (open && !running) this.scene.launch(key);
+      if (!open && running) this.scene.stop(key);
+    }
   }
 
   private syncPlayer() {

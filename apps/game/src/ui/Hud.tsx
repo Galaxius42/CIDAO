@@ -5,6 +5,8 @@ import { Portrait } from './Portrait';
 import { TouchControls } from './TouchControls';
 import { isTouchDevice } from '../state/touch';
 
+const BADGE_ICONS: Record<string, string> = { atom: '⚛', scale: '⚖' };
+
 export function Hud() {
   const { session, area, prompt, dialogue } = useStore();
   const [touch] = useState(isTouchDevice);
@@ -19,10 +21,11 @@ export function Hud() {
 
   if (!session) return null;
   const lvl = session.level;
-  const mainId = session.pack.manifest.mainQuest;
-  const quest = session.pack.quests[mainId];
-  const status = session.questStatus(mainId);
-  const objective = session.currentObjective(mainId);
+  const questId = session.trackedQuest() ?? session.pack.manifest.mainQuest;
+  const isMain = questId === session.pack.manifest.mainQuest;
+  const quest = session.pack.quests[questId];
+  const status = session.questStatus(questId);
+  const objective = session.currentObjective(questId);
   const giver = session.pack.npcs.find((n) => n.id === quest?.giver);
 
   return (
@@ -45,7 +48,7 @@ export function Hud() {
         {session.state.badges.length > 0 && (
           <div className="hud-badges" title="Badges">
             {session.state.badges.map((b) => (
-              <span key={b} className="badge-icon" title={session.pack.badges[b]?.name}>⚛</span>
+              <span key={b} className="badge-icon" title={session.pack.badges[b]?.name}>{BADGE_ICONS[session.pack.badges[b]?.icon ?? ''] ?? '★'}</span>
             ))}
           </div>
         )}
@@ -53,9 +56,9 @@ export function Hud() {
 
       {quest && (
         <section className="hud-quest glass" data-testid="hud-quest">
-          <div className="quest-kicker">{status === 'completed' ? 'Quête terminée' : 'Quête principale'}</div>
+          <div className="quest-kicker">{status === 'completed' ? 'Quête terminée' : isMain ? 'Quête principale' : 'Nouvelle quête'}</div>
           <div className="quest-title">{quest.title}</div>
-          {status === 'inactive' && <div className="quest-objective">Parle à {giver?.name ?? 'la directrice'} dans son bureau, au nord du grand hall.</div>}
+          {status === 'inactive' && <div className="quest-objective">Parle à {giver?.name ?? 'la directrice'} pour commencer.</div>}
           {status === 'active' && objective && (
             <>
               <div className="quest-objective" data-testid="quest-objective">
@@ -63,7 +66,7 @@ export function Hud() {
               </div>
               <ol className="quest-steps">
                 {quest.objectives.map((o) => (
-                  <li key={o.id} className={session.state.quests[mainId]?.completedObjectives.includes(o.id) ? 'done' : o.id === objective.id ? 'current' : ''} />
+                  <li key={o.id} className={session.state.quests[questId]?.completedObjectives.includes(o.id) ? 'done' : o.id === objective.id ? 'current' : ''} />
                 ))}
               </ol>
             </>

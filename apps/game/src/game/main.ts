@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { Boot } from './scenes/Boot';
 import { World } from './scenes/World';
 import { AtomLab } from './scenes/AtomLab';
+import { ReactionLab } from './scenes/ReactionLab';
 
 /** Taille de la vue « logique » visée : le zoom entier est calculé pour s'en approcher. */
 export const VIEW_HEIGHT = 240;
@@ -30,6 +31,6 @@ export function startGame(parent: string): Phaser.Game {
       arcade: { debug: false },
     },
     input: { keyboard: true },
-    scene: [Boot, World, AtomLab],
+    scene: [Boot, World, AtomLab, ReactionLab],
   });
 }

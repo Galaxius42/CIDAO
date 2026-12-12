@@ -2,8 +2,7 @@ import Phaser from 'phaser';
 import { SHELL_CAPACITY, SHELL_NAMES, elementByZ, shellDistribution, type AtomState } from '@elementa/core';
 import { store, type MinigameState } from '../../state/store';
 
-/** Largeur réservée au panneau React à droite (cf. AtomBuilderPanel). */
-export const PANEL_WIDTH = 420;
+import { panelRect, stageRect } from './panelLayout';
 
 type Kind = 'proton' | 'neutron' | 'electron';
 
@@ -78,25 +77,13 @@ export class AtomLab extends Phaser.Scene {
     this.sync();
   }
 
-  /**
-   * Emplacement du panneau React du banc (doit rester cohérent avec `.atom-panel` dans styles.css) :
-   * à droite sur grand écran et sur téléphone en paysage, en bas sur téléphone en portrait.
-   */
   private panelRect() {
-    const { width, height } = this.scale;
-    if (width > 900) return { x: width - PANEL_WIDTH, y: 0, w: PANEL_WIDTH, h: height };
-    if (width > height) {
-      const w = width * 0.52;
-      return { x: width - w, y: 0, w, h: height };
-    }
-    const h = height * 0.58;
-    return { x: 0, y: height - h, w: width, h };
+    return panelRect(this.scale.width, this.scale.height);
   }
 
   private layout() {
     const { width, height } = this.scale;
-    const panel = this.panelRect();
-    const area = panel.y > 0 ? { w: width, h: panel.y } : { w: panel.x, h: height };
+    const area = stageRect(width, height);
     this.unit = Math.max(0.35, Math.min(1.4, Math.min(area.w / 480, area.h / 620)));
     this.center = { x: area.w / 2, y: area.h / 2 + 10 * this.unit };
 

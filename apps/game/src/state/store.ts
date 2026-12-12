@@ -9,6 +9,7 @@ import {
   GameSession,
   newSave,
   type AtomBuilderConfig,
+  type EquationBalancerConfig,
   type AtomState,
   type ContentPack,
   type DialogueView,
@@ -33,6 +34,15 @@ export interface MinigameState {
   status: 'building' | 'success' | 'error' | 'complete';
 }
 
+/** Mini-jeu « balance des réactions » : coefficients = réactifs puis produits. */
+export interface ReactionState {
+  config: EquationBalancerConfig;
+  targetIndex: number;
+  coefficients: number[];
+  feedback: string[];
+  status: 'building' | 'success' | 'error' | 'complete';
+}
+
 export interface Settings {
   effects: boolean;
   textSpeed: 'slow' | 'normal' | 'fast';
@@ -47,6 +57,7 @@ export interface AppState {
   revision: number;
   dialogue: (DialogueView & { npcId: string }) | null;
   minigame: MinigameState | null;
+  reaction: ReactionState | null;
   paused: boolean;
   toasts: Toast[];
   area: string | null;
@@ -64,6 +75,7 @@ let state: AppState = {
   revision: 0,
   dialogue: null,
   minigame: null,
+  reaction: null,
   paused: false,
   toasts: [],
   area: null,
@@ -117,7 +129,7 @@ export const store = {
     const data = save ?? newSave(pack.manifest.id, pack.manifest.version, pack.manifest.start.map, -1, -1, playerName);
     const session = new GameSession(pack, data);
     unbindSession = bindSessionToasts(session);
-    set({ session, screen: 'playing', dialogue: null, minigame: null, paused: false, toasts: [], revision: state.revision + 1 });
+    set({ session, screen: 'playing', dialogue: null, minigame: null, reaction: null, paused: false, toasts: [], revision: state.revision + 1 });
     if (fresh) {
       store.toast('info', `Bienvenue, ${data.player.name} !`, 'Explore l\'académie et parle à la Pr Ionis, au nord du grand hall.');
     }
@@ -128,7 +140,7 @@ export const store = {
     unbindSession?.();
     unbindSession = null;
     runner = null;
-    set({ session: null, screen: 'menu', dialogue: null, minigame: null, paused: false, toasts: [], area: null, prompt: null });
+    set({ session: null, screen: 'menu', dialogue: null, minigame: null, reaction: null, paused: false, toasts: [], area: null, prompt: null });
   },
 
   save(silent = true) {
@@ -206,8 +218,14 @@ export const store = {
 
   openMinigame(minigameId: string) {
     const config = state.session?.pack.minigames[minigameId];
-    if (!config || config.type !== 'atom-builder') return;
+    if (!config) return;
     const progress = state.session!.minigameProgress(minigameId);
+    if (config.type === 'equation-balancer') {
+      const todo = config.targets.findIndex((t) => !progress.completedTargets.includes(t.id));
+      const targetIndex = todo === -1 ? 0 : todo;
+      set({ reaction: { config, targetIndex, coefficients: freshCoefficients(config, targetIndex), feedback: [], status: 'building' } });
+      return;
+    }
     const firstTodo = config.targets.findIndex((t) => !progress.completedTargets.includes(t.symbol));
     set({
       minigame: {
@@ -241,12 +259,43 @@ export const store = {
     set({ minigame: { ...mg, targetIndex: next, atom: { ...EMPTY_ATOM }, feedback: [], status: 'building' } });
   },
 
+  setCoefficients(coefficients: number[]) {
+    if (!state.reaction) return;
+    set({ reaction: { ...state.reaction, coefficients, status: 'building', feedback: [] } });
+  },
+
+  reactionResult(success: boolean, feedback: string[]) {
+    if (!state.reaction) return;
+    set({ reaction: { ...state.reaction, status: success ? 'success' : 'error', feedback } });
+  },
+
+  nextReaction() {
+    const r = state.reaction;
+    if (!r) return;
+    const next = r.targetIndex + 1;
+    if (next >= r.config.targets.length) {
+      set({ reaction: { ...r, status: 'complete' } });
+      return;
+    }
+    set({ reaction: { ...r, targetIndex: next, coefficients: freshCoefficients(r.config, next), feedback: [], status: 'building' } });
+  },
+
   closeMinigame() {
     lastModalClose = performance.now();
-    set({ minigame: null });
+    set({ minigame: null, reaction: null });
     store.save();
   },
 };
+
+function freshCoefficients(config: EquationBalancerConfig, index: number): number[] {
+  const t = config.targets[index]!;
+  return new Array<number>(t.reactants.length + t.products.length).fill(1);
+}
+
+/** Une fenêtre (dialogue ou mini-jeu) bloque-t-elle l'exploration ? */
+export function isModalOpen(s: AppState): boolean {
+  return !!(s.dialogue || s.minigame || s.reaction);
+}
 
 /** Un mini-jeu demandé pendant un dialogue s'ouvre à la fin de celui-ci. */
 let pendingMinigame: string | null = null;

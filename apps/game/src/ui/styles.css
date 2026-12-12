@@ -331,3 +331,37 @@ canvas { touch-action: none; }
 @media (max-width: 900px) and (orientation: portrait) {
   .atom-panel { top: auto; left: 6px; right: 6px; bottom: 6px; width: auto; height: calc(58vh - 12px); max-height: none; padding: 12px; gap: 8px; }
 }
+
+/* ── Balance des réactions ──────────────────────────────────────── */
+.reaction-target { padding: 12px; border-radius: 12px; background: linear-gradient(120deg, rgba(255, 211, 107, 0.16), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 211, 107, 0.4); }
+.equation { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; margin: 8px 0 6px; font-family: var(--font-pixel); font-size: 1.35rem; }
+.eq-term { white-space: nowrap; }
+.eq-coef { color: var(--gold); margin-right: 2px; }
+.eq-coef.one { color: rgba(255, 211, 107, 0.35); }
+.eq-op { color: var(--muted); }
+.eq-arrow { color: var(--cyan); }
+.species { display: flex; flex-direction: column; gap: 6px; }
+.species h3 { margin: 4px 0 0; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.species-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); }
+.species-label { flex: 1; display: flex; flex-direction: column; }
+.species-label .formula { font-family: var(--font-pixel); font-size: 1.15rem; }
+.species-label small { color: var(--muted); font-size: 0.75rem; }
+.atom-count { width: 100%; border-collapse: separate; border-spacing: 0 3px; font-size: 0.9rem; }
+.atom-count th, .atom-count td { text-align: center; padding: 4px 6px; }
+.atom-count thead th { color: var(--muted); font-weight: 500; font-size: 0.75rem; }
+.atom-count tbody th { font-family: var(--font-pixel); }
+.atom-count tbody tr { background: rgba(255, 255, 255, 0.04); }
+.atom-count tbody tr.equal td:last-child { color: var(--success); }
+.atom-count tbody tr.diff td:last-child { color: var(--danger, #fb7185); font-weight: 700; }
+.atom-count tbody tr.diff td:not(:last-child) { color: #fecdd3; }
+@media (max-width: 640px), (max-height: 520px) {
+  .equation { font-size: 1.1rem; }
+  .species-row { padding: 4px 8px; }
+}
+/* Mini-jeu ouvert sur téléphone : notifications en haut, au-dessus de la scène */
+@media (max-width: 900px) {
+  .app.minigame-open .toasts { top: 6px; bottom: auto; left: 6px; right: auto; transform: none; width: min(300px, 46vw); }
+}
+@media (max-width: 640px) {
+  .app.minigame-open .toasts { right: 6px; width: auto; }
+}
