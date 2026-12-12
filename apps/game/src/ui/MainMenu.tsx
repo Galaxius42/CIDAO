@@ -173,7 +173,26 @@ export function MainMenu() {
         {panel === 'credits' && (
           <div className="menu-form credits">
             <h2>Crédits</h2>
-            <p>ELEMENTA — vertical slice v0.1. Art pixel original généré par les outils du projet.</p>
+            <p>ELEMENTA — vertical slice v0.1.</p>
+            <h3 className="credits-h3">Graphismes — {art().chain[0]?.title}</h3>
+            <ul data-testid="art-credits">
+              {art()
+                .chain.flatMap((p) => p.sources)
+                .filter((src, i, all) => all.findIndex((x) => x.id === src.id) === i)
+                .map((src) => (
+                  <li key={src.id}>
+                    <strong>{src.title}</strong> — {src.authors.slice(0, 4).join(', ')}
+                    {src.authors.length > 4 ? ' et al.' : ''} ({src.licenses.join(' / ')})
+                    {src.urls[0] && (
+                      <>
+                        {' '}
+                        <a href={src.urls[0]} target="_blank" rel="noreferrer">source</a>
+                      </>
+                    )}
+                  </li>
+                ))}
+            </ul>
+            <h3 className="credits-h3">Logiciels</h3>
             <ul>
               <li><strong>Phaser 4</strong> — moteur de jeu (MIT)</li>
               <li><strong>React</strong> & <strong>Vite</strong> — interfaces et outillage (MIT)</li>

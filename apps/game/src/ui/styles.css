@@ -460,3 +460,6 @@ canvas { touch-action: none; }
 .volumes label { display: grid; grid-template-columns: 8.5rem 1fr 2.4rem; align-items: center; gap: 0.6rem; color: var(--ink); }
 .volumes input { accent-color: var(--violet); }
 .volumes output { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.credits-h3 { font-size: 0.95rem; margin: 0.6rem 0 0.2rem; color: var(--muted); }
+.credits ul { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.45; }
+.credits a { color: var(--cyan); }
