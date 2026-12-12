@@ -4,6 +4,7 @@ import { ContentValidationError, parseSave, idSchema } from '@elementa/core';
 import { z } from 'zod';
 import { ContentStore, NotFoundError } from './content-store';
 import type { DataRepository } from './repositories/types';
+import { registerLive } from './live-hub';
 
 export interface AppOptions {
   contentDir: string;
@@ -72,6 +73,9 @@ export async function buildApp({ contentDir, repo, logger = false, corsOrigins }
     const c = await repo.getClass(idSchema.parse(req.params.id));
     return c ?? reply.status(404).send({ error: 'not-found' });
   });
+
+  /* ----------------------- classe en direct (multi) ----------------------- */
+  await registerLive(app, content);
 
   app.addHook('onClose', async () => repo.close());
   return app;

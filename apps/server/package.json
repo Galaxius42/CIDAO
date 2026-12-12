@@ -18,6 +18,7 @@
   "dependencies": {
     "@elementa/core": "workspace:*",
     "@fastify/cors": "11.4.3",
+    "@fastify/websocket": "11.3.8",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "fastify": "5.12.9",
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@types/node": "22.20.8",
     "@types/pg": "8.23.1",
+    "@types/ws": "8.18.2",
     "prisma": "7.10.1",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
