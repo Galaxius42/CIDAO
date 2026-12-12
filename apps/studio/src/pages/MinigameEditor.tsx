@@ -7,12 +7,13 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBackRounded';
 import SaveIcon from '@mui/icons-material/SaveRounded';
 import AddIcon from '@mui/icons-material/AddRounded';
 import DeleteIcon from '@mui/icons-material/DeleteOutlineRounded';
-import { ELEMENTS, atomBuilderSchema, elementBySymbol, type AtomBuilderConfig } from '@elementa/core';
+import { ELEMENTS, elementBySymbol, minigameSchema, type AtomBuilderConfig, type MinigameConfig } from '@elementa/core';
+import { EquationForm } from './EquationForm';
 import { api, ApiError, PACK_ID } from '../api';
 
-/** Formulaire de configuration du banc atomique : aucun code, des listes et des champs. */
+/** Éditeur de mini-jeu : charge la configuration, choisit le formulaire selon le type, valide et enregistre. */
 export function MinigameEditor({ minigameId, onBack }: { minigameId: string; onBack: () => void }) {
-  const [cfg, setCfg] = useState<AtomBuilderConfig | null>(null);
+  const [cfg, setCfg] = useState<MinigameConfig | null>(null);
   const [issues, setIssues] = useState<string[]>([]);
   const [saved, setSaved] = useState<string | null>(null);
 
@@ -25,17 +26,12 @@ export function MinigameEditor({ minigameId, onBack }: { minigameId: string; onB
   }, [minigameId]);
 
   if (!cfg) return issues.length ? <Alert severity="error">{issues[0]}</Alert> : <Typography>Chargement…</Typography>;
-  const set = (fn: (c: AtomBuilderConfig) => void) => {
-    const next = structuredClone(cfg);
-    fn(next);
-    setCfg(next);
-  };
 
   const save = async () => {
-    const local = atomBuilderSchema.safeParse(cfg);
+    const local = minigameSchema.safeParse(cfg);
     if (!local.success) return setIssues(local.error.issues.map((i) => `${i.path.join('.')} : ${i.message}`));
     try {
-      const r = (await api.saveMinigame(PACK_ID, cfg)) as AtomBuilderConfig;
+      const r = await api.saveMinigame(PACK_ID, cfg);
       setCfg(r);
       setIssues([]);
       setSaved(`Mini-jeu enregistré — version ${r.version}`);
@@ -43,18 +39,43 @@ export function MinigameEditor({ minigameId, onBack }: { minigameId: string; onB
       setIssues(e instanceof ApiError && e.issues.length ? e.issues : [(e as Error).message]);
     }
   };
+  const isAtom = cfg.type === 'atom-builder';
 
   return (
     <Stack spacing={2} sx={{ maxWidth: 980 }}>
       <Stack direction="row" alignItems="center" spacing={1}>
         <IconButton onClick={onBack} aria-label="Retour"><ArrowBackIcon /></IconButton>
         <Box sx={{ flex: 1 }}>
-          <Typography variant="h5">Banc atomique</Typography>
-          <Typography variant="body2" color="text.secondary">Version {cfg.version} · {cfg.targets.length} atome(s) à construire</Typography>
+          <Typography variant="h5">{isAtom ? 'Banc atomique' : 'Balance des réactions'}</Typography>
+          <Typography variant="body2" color="text.secondary">
+            Version {cfg.version} · {cfg.targets.length} {isAtom ? 'atome(s) à construire' : 'équation(s) à équilibrer'}
+          </Typography>
         </Box>
-        <Button variant="contained" startIcon={<SaveIcon />} onClick={save}>Enregistrer</Button>
+        <Button variant="contained" startIcon={<SaveIcon />} onClick={save} data-testid="save-minigame">Enregistrer</Button>
       </Stack>
-      {issues.length > 0 && <Alert severity="error"><ul style={{ margin: 0, paddingLeft: 16 }}>{issues.map((i) => <li key={i}>{i}</li>)}</ul></Alert>}
+      {issues.length > 0 && <Alert severity="error" data-testid="minigame-issues"><ul style={{ margin: 0, paddingLeft: 16 }}>{issues.map((i) => <li key={i}>{i}</li>)}</ul></Alert>}
+      {cfg.type === 'atom-builder' ? (
+        <AtomBuilderForm cfg={cfg} onChange={setCfg} />
+      ) : (
+        <EquationForm cfg={cfg} onChange={setCfg} />
+      )}
+      <Snackbar open={!!saved} autoHideDuration={3500} onClose={() => setSaved(null)}>
+        <Alert severity="success" variant="filled" data-testid="minigame-saved">{saved}</Alert>
+      </Snackbar>
+    </Stack>
+  );
+}
+
+/** Formulaire du banc atomique : aucun code, des listes et des champs. */
+function AtomBuilderForm({ cfg, onChange }: { cfg: AtomBuilderConfig; onChange: (c: AtomBuilderConfig) => void }) {
+  const set = (fn: (c: AtomBuilderConfig) => void) => {
+    const next = structuredClone(cfg);
+    fn(next);
+    onChange(next);
+  };
+
+  return (
+    <>
       <Card>
         <CardContent>
           <Stack spacing={2}>
@@ -119,9 +140,6 @@ export function MinigameEditor({ minigameId, onBack }: { minigameId: string; onB
       >
         Ajouter un atome
       </Button>
-      <Snackbar open={!!saved} autoHideDuration={3500} onClose={() => setSaved(null)}>
-        <Alert severity="success" variant="filled">{saved}</Alert>
-      </Snackbar>
-    </Stack>
+    </>
   );
 }

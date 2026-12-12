@@ -87,9 +87,13 @@ export function ContentLibrary({ onOpen }: { onOpen: (kind: 'dialogue' | 'miniga
           <Card key={g.id} sx={{ flex: '1 1 280px' }}>
             <CardContent>
               <Stack direction="row" justifyContent="space-between"><Typography variant="subtitle1" fontWeight={650}>{g.title}</Typography><Chip size="small" label={`v${g.version}`} /></Stack>
-              <Typography variant="body2" color="text.secondary">Construction atomique · cibles : {g.targets.map((t) => t.symbol).join(', ')}</Typography>
+              <Typography variant="body2" color="text.secondary">
+                {g.type === 'atom-builder'
+                  ? `Construction atomique · cibles : ${g.targets.map((t) => t.symbol).join(', ')}`
+                  : `Équilibrage d'équations · ${g.targets.map((t) => t.label).join(', ')}`}
+              </Typography>
             </CardContent>
-            <CardActions><Button onClick={() => onOpen('minigame', g.id)}>Modifier les cibles</Button></CardActions>
+            <CardActions><Button onClick={() => onOpen('minigame', g.id)} data-testid={`edit-minigame-${g.id}`}>Modifier les cibles</Button></CardActions>
           </Card>
         ))}
       </Section>
