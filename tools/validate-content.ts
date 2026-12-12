@@ -34,7 +34,7 @@ for (const id of readdirSync(PACKS)) {
         if (!spawns.has(npc.spawn)) issues.push(`PNJ ${npc.id} : spawn « ${npc.spawn} » absent de ${map.file}`);
     }
     if (issues.length) throw new ContentValidationError(issues);
-    console.log(`✔ ${id} v${pack.manifest.version} — ${pack.npcs.length} PNJ, ${Object.keys(pack.dialogues).length} dialogues, ${Object.keys(pack.quests).length} quête(s), ${Object.keys(pack.minigames).length} mini-jeu(x)`);
+    console.log(`✔ ${id} v${pack.manifest.version} — ${pack.npcs.length} PNJ, ${Object.keys(pack.dialogues).length} dialogues, ${Object.keys(pack.quests).length} quête(s), ${Object.keys(pack.minigames).length} mini-jeu(x), ${pack.emotes.length} réaction(s)`);
   } catch (e) {
     failed = true;
     console.error(`✘ ${id}\n${e instanceof Error ? e.message : String(e)}`);

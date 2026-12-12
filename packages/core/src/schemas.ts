@@ -254,6 +254,14 @@ export const badgeSchema = z.object({
 });
 export type Badge = z.infer<typeof badgeSchema>;
 
+/** Réaction rapide du mode classe (pas de discussion libre) : icône emoji + libellé court. */
+export const emoteSchema = z.object({
+  id: idSchema,
+  icon: z.string().min(1).max(8),
+  label: z.string().min(1).max(32),
+});
+export type Emote = z.infer<typeof emoteSchema>;
+
 export const packManifestSchema = z.object({
   id: idSchema,
   version: semverSchema,
@@ -279,6 +287,8 @@ export const packManifestSchema = z.object({
   quests: z.array(z.string()),
   minigames: z.array(z.string()),
   badges: z.string(),
+  /** Réactions du mode classe (fichier JSON, facultatif). */
+  emotes: z.string().optional(),
   /** Quête principale suivie par le HUD. */
   mainQuest: idSchema,
 });
@@ -292,4 +302,5 @@ export interface ContentPack {
   quests: Record<string, Quest>;
   minigames: Record<string, MinigameConfig>;
   badges: Record<string, Badge>;
+  emotes: Emote[];
 }

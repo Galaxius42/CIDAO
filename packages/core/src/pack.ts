@@ -6,6 +6,7 @@ import { z } from 'zod';
 import {
   badgeSchema,
   dialogueSchema,
+  emoteSchema,
   minigameSchema,
   npcSchema,
   packManifestSchema,
@@ -38,7 +39,14 @@ export async function loadPack(read: JsonReader): Promise<ContentPack> {
   const npcs = parse(z.array(npcSchema), await read(manifest.npcs), manifest.npcs, issues) ?? [];
   const badgesList = parse(z.array(badgeSchema), await read(manifest.badges), manifest.badges, issues) ?? [];
 
-  const pack: ContentPack = { manifest, npcs, dialogues: {}, quests: {}, minigames: {}, badges: {} };
+  const emotes = manifest.emotes ? (parse(z.array(emoteSchema).max(9), await read(manifest.emotes), manifest.emotes, issues) ?? []) : [];
+  const emoteIds = new Set<string>();
+  for (const e of emotes) {
+    if (emoteIds.has(e.id)) issues.push(`${manifest.emotes} › réaction « ${e.id} » en double`);
+    emoteIds.add(e.id);
+  }
+
+  const pack: ContentPack = { manifest, npcs, dialogues: {}, quests: {}, minigames: {}, badges: {}, emotes };
   for (const b of badgesList) pack.badges[b.id] = b;
 
   for (const file of manifest.dialogues) {
