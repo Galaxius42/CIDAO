@@ -15,3 +15,4 @@ version majeure, changement de format de contenu) ajoute un fichier numéroté i
 | [0008](0008-relief-et-post-traitement.md) | Normal maps générées, post-traitement caméra, tuiles animées |
 | [0009](0009-mode-classe-websocket.md) | Mode classe en direct : WebSocket, salles en mémoire, réactions sans discussion libre |
 | [0010](0010-ateliers-mini-jeux.md) | Ateliers : quatre mini-jeux (états, tableau périodique, ions, pH) sur un socle commun |
+| [0011](0011-packs-art-ressources-artistes.md) | Refonte graphique : packs d'art, ressources d'artistes, cartes en couches |

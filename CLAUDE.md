@@ -31,7 +31,10 @@ legacy/        Ancien site « guide-touristique » conservé tel quel (hors pér
    puis incrémente la version semver (élément et pack). L'historique fin est porté par git.
 6. **Cartes au format Tiled (.tmj)**, tilesets embarqués, calques `Ground`, `Shade`, `Walls`,
    `Decor`, `Above` + calques d'objets `Spawns`, `Lights`, `Zones`. Collision = propriété `collides`.
-7. **Données personnelles** : uniquement des données fictives dans ce dépôt. Aucune donnée réelle d'élève.
+7. **Art = packs d'art** (`content/art/<pack>/artpack.json`, schéma dans `core/src/art.ts`) : le contenu
+   désigne un identifiant graphique, le pack actif le résout (repli `lpc` → `classic`). Les packs
+   commerciaux vont dans `content/art/vendor-*` via `pnpm assets:import` et ne sont **jamais** commités.
+8. **Données personnelles** : uniquement des données fictives dans ce dépôt. Aucune donnée réelle d'élève.
 
 ## 3. Phaser 4 — utiliser les Skills
 
@@ -63,6 +66,9 @@ pnpm test:e2e            # Playwright : lance ses propres serveurs (ports 3101/5
 pnpm content:validate    # valide tous les packs de content/
 pnpm art:generate        # régénère tileset + sprites + normal maps (_n) + kit artiste (docs/art-kit)
 pnpm map:generate        # régénère la carte de départ de l'académie (.tmj)
+pnpm art:lpc             # recompose les ressources LPC (personnages ULPC, décors LPC Revised)
+pnpm map:benchmark       # régénère la carte de l'Art Benchmark (content/art/lpc/maps)
+pnpm assets:import       # importe un pack graphique déposé dans assets-inbox/ (voir docs/asset-pipeline.md)
 ```
 
 Base de données (facultative ; sans `DATABASE_URL`, le serveur utilise un stockage mémoire) :
@@ -87,7 +93,11 @@ Une fonctionnalité n'est **pas** terminée parce qu'elle compile. Elle l'est qu
 - Textes destinés aux élèves : français, inclusif (point médian accepté), vocabulaire des programmes.
 - Les tests e2e pilotent le jeu au clavier ; l'API `window.__ELEMENTA__` (dev ou `?debug`) sert
   uniquement à inspecter l'état et à téléporter le joueur pour raccourcir les trajets.
-- Art : original uniquement (générateurs dans `tools/art`). Ne jamais copier de ressources
-  d'Eastward, CrossCode, Sea of Stars ou autre jeu. Un PNG d'artiste peut remplacer un PNG généré
-  à format identique (feuilles 16×24, 4×4 frames ; tuiles 16×16 avec les mêmes noms).
+- Art : ressources **d'artistes** sous licence vérifiée (LPC, packs achetés), déclarées avec leurs
+  crédits dans le pack d'art (`docs/assets-licenses.md`). La génération procédurale est réservée au
+  placement, aux ombres, particules, lumières et au traitement d'images existantes — jamais aux
+  personnages, au mobilier ou au décor. Ne jamais copier de ressources d'Eastward, CrossCode, Sea of
+  Stars ou autre jeu. Ne pas compenser un art faible par des shaders, du glow ou des particules.
+- UI : thème v2 (`ui/theme-v2.css`, `docs/art-direction.md`) avec les nouveaux packs ; police Inter
+  lisible pour les textes pédagogiques.
 - Commits en français, petits et thématiques.

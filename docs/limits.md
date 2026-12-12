@@ -45,6 +45,15 @@
 - Les tests e2e tournent en WebGL logiciel (SwiftShader) : ils vérifient le comportement et
   l'affichage, pas les performances. Le jeu n'a pas été profilé sur matériel scolaire réel.
 
+## Refonte graphique v2 (Art Benchmark)
+
+- Le pack `lpc` n'est pas encore le défaut (`?art=lpc` ou réglage « Style graphique ») : à valider.
+- Une seule carte en couches (académie). Pas de portes animées ni de montants de porte.
+- Laboratoire sans matériel de chimie dédié (hotte, verrerie variée, tableau périodique) ; le robot
+  Bécher garde son sprite 16 px agrandi ×2 par repli. Voir la liste d'achats (`docs/asset-pipeline.md`).
+- Sons synthétiques provisoires ; aucune musique (le bus existe).
+- Les personnages d'un pack commercial doivent être associés à la main dans `artpack.json`.
+
 ## Pistes pour la suite
 
 1. Authentification et rattachement des sauvegardes aux élèves → tableau de bord réel.
