@@ -1,15 +1,39 @@
 {
   "id": "professeure-ionis",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Pr Ionis — Mission d'accueil",
   "entries": [
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "equilibre-reactions",
+        "status": "completed"
+      },
+      "node": "apres-quete"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "equilibre-reactions",
+        "objective": "rapport-lavoisier"
+      },
+      "node": "rapport-reactions"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "equilibre-reactions",
+        "status": "active"
+      },
+      "node": "rappel-reactions"
+    },
     {
       "when": {
         "type": "questStatus",
         "quest": "eveil-atome",
         "status": "completed"
       },
-      "node": "apres-quete"
+      "node": "lavoisier"
     },
     {
       "when": {
@@ -183,11 +207,110 @@
     "apres-quete": {
       "speaker": "Pr Ionis",
       "mood": "happy",
-      "text": "Notre nouvelle recrue ! Les prochaines missions arriveront bientôt. En attendant, n'hésite pas à retourner t'entraîner sur le banc atomique.",
+      "text": "Tu maîtrises désormais les atomes et les réactions chimiques : bravo ! D'autres missions arriveront bientôt. En attendant, n'hésite pas à t'entraîner auprès de Bécher.",
       "next": null,
       "editor": {
-        "x": 1056,
+        "x": 1408,
+        "y": 1440
+      }
+    },
+    "lavoisier": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Tu as bien progressé depuis ton arrivée ! Au XVIIIᵉ siècle, le chimiste Antoine Lavoisier a résumé une grande loi : « Rien ne se perd, rien ne se crée, tout se transforme. » Prêt·e pour ta deuxième mission ?",
+      "choices": [
+        {
+          "text": "Je suis prêt·e !",
+          "next": "lavoisier-mission"
+        },
+        {
+          "text": "Que veut dire cette phrase ?",
+          "next": "lavoisier-explication"
+        }
+      ],
+      "editor": {
+        "x": 1408,
         "y": 0
+      }
+    },
+    "lavoisier-explication": {
+      "speaker": "Pr Ionis",
+      "mood": "thinking",
+      "text": "Lors d'une transformation chimique, les molécules des réactifs se cassent et leurs atomes se réarrangent pour former de nouvelles molécules : les produits. Aucun atome n'apparaît, aucun ne disparaît : la masse totale se conserve.",
+      "next": "lavoisier-mission",
+      "editor": {
+        "x": 1760,
+        "y": 0
+      }
+    },
+    "lavoisier-mission": {
+      "speaker": "Pr Ionis",
+      "text": "Voici ta mission : « Rien ne se perd ». Bécher a installé une balance des réactions au laboratoire. Équilibre les équations qu'il te proposera, puis reviens m'expliquer ce que tu as compris.",
+      "effects": [
+        {
+          "type": "startQuest",
+          "quest": "equilibre-reactions"
+        }
+      ],
+      "editor": {
+        "x": 1408,
+        "y": 240
+      }
+    },
+    "rappel-reactions": {
+      "speaker": "Pr Ionis",
+      "text": "La balance des réactions t'attend au laboratoire, auprès de Bécher. Compte bien les atomes de chaque côté de la flèche !",
+      "editor": {
+        "x": 1408,
+        "y": 480
+      }
+    },
+    "rapport-reactions": {
+      "speaker": "Pr Ionis",
+      "text": "Bécher me dit que ta balance est restée parfaitement droite ! Alors, lors d'une transformation chimique, qu'est-ce qui se conserve ?",
+      "choices": [
+        {
+          "text": "Les atomes : ils se réarrangent, mais il y en a autant de chaque sorte.",
+          "next": "rapport-reactions-bon"
+        },
+        {
+          "text": "Les molécules : on retrouve les mêmes à la fin.",
+          "next": "rapport-reactions-faux"
+        },
+        {
+          "text": "Rien : la matière disparaît quand elle brûle.",
+          "next": "rapport-reactions-faux"
+        }
+      ],
+      "editor": {
+        "x": 1408,
+        "y": 720
+      }
+    },
+    "rapport-reactions-faux": {
+      "speaker": "Pr Ionis",
+      "mood": "thinking",
+      "text": "Pas tout à fait. Les molécules changent : c'est justement ce qui définit une transformation chimique ! Et la matière ne disparaît pas : quand une bougie brûle, ses atomes partent dans les gaz produits. Réfléchis encore.",
+      "next": "rapport-reactions",
+      "editor": {
+        "x": 1760,
+        "y": 720
+      }
+    },
+    "rapport-reactions-bon": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Parfaitement ! Les atomes se conservent, donc la masse aussi : c'est pour cela qu'on équilibre les équations de réaction. Lavoisier serait fier de toi.",
+      "effects": [
+        {
+          "type": "completeObjective",
+          "quest": "equilibre-reactions",
+          "objective": "rapport-lavoisier"
+        }
+      ],
+      "editor": {
+        "x": 1408,
+        "y": 960
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "id": "becher",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Bécher — Banc atomique",
   "entries": [
     {
@@ -46,6 +46,14 @@
         "objective": "reviser-bibliotheque"
       },
       "node": "trop-tot"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "equilibre-reactions",
+        "objective": "equilibrer-equations"
+      },
+      "node": "balance"
     },
     {
       "node": "entrainement"
@@ -123,15 +131,30 @@
     "entrainement": {
       "speaker": "Bécher",
       "mood": "happy",
-      "text": "Mission accomplie : vos atomes sont conformes ! Souhaitez-vous vous entraîner à nouveau sur le banc ?",
+      "text": "Mission accomplie ! Souhaitez-vous vous entraîner à nouveau ?",
       "choices": [
         {
-          "text": "Oui, relancer le banc",
+          "text": "Relancer le banc atomique",
           "next": null,
           "effects": [
             {
               "type": "openMinigame",
               "minigame": "atomes-fondamentaux"
+            }
+          ]
+        },
+        {
+          "text": "Relancer la balance des réactions",
+          "next": null,
+          "when": {
+            "type": "questStatus",
+            "quest": "equilibre-reactions",
+            "status": "completed"
+          },
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "balance-reactions"
             }
           ]
         },
@@ -143,6 +166,31 @@
       "editor": {
         "x": 704,
         "y": 480
+      }
+    },
+    "balance": {
+      "speaker": "Bécher",
+      "mood": "happy",
+      "text": "BIP ! Nouvelle installation : la balance des réactions. Placez les bons coefficients devant chaque formule : quand il y a autant d'atomes de chaque sorte des deux côtés, la balance s'équilibre. Lancer la balance ?",
+      "choices": [
+        {
+          "text": "Lancer la balance des réactions",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "balance-reactions"
+            }
+          ]
+        },
+        {
+          "text": "Pas tout de suite",
+          "next": "plus-tard"
+        }
+      ],
+      "editor": {
+        "x": 1056,
+        "y": 0
       }
     }
   }

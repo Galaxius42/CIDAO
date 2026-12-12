@@ -1,0 +1,36 @@
+{
+  "id": "balance-reactions",
+  "kind": "minigame",
+  "title": "Balance des réactions (équations chimiques)",
+  "description": "Mini-jeu où l'élève équilibre des équations de réaction en ajustant les coefficients. Modifiez ensuite les équations dans l'éditeur (formules brutes : H2O, CO2…).",
+  "fields": [
+    { "key": "titre", "label": "Titre", "default": "Balance des réactions — Nouvel exercice" },
+    { "key": "consigne", "label": "Consigne", "default": "Ajuste les coefficients pour que les atomes se conservent." }
+  ],
+  "data": {
+    "type": "equation-balancer",
+    "title": "{{titre}}",
+    "intro": "{{consigne}}",
+    "level": "college",
+    "maxCoefficient": 6,
+    "targets": [
+      {
+        "id": "combustion-soufre",
+        "label": "Combustion du soufre",
+        "reactants": [{ "formula": "S", "name": "soufre" }, { "formula": "O2", "name": "dioxygène" }],
+        "products": [{ "formula": "SO2", "name": "dioxyde de soufre" }],
+        "hint": "Compte les atomes de chaque côté de la flèche.",
+        "xp": 20
+      },
+      {
+        "id": "combustion-magnesium",
+        "label": "Combustion du magnésium",
+        "reactants": [{ "formula": "Mg", "name": "magnésium" }, { "formula": "O2", "name": "dioxygène" }],
+        "products": [{ "formula": "MgO", "name": "oxyde de magnésium" }],
+        "hint": "Il y a 2 atomes O dans O₂ : combien faut-il de MgO ?",
+        "xp": 30
+      }
+    ],
+    "completionXp": 40
+  }
+}
