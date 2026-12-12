@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { SHELL_CAPACITY, SHELL_NAMES, elementByZ, shellDistribution, type AtomState } from '@elementa/core';
+import { labColors, labFont } from './LabScene';
 import { store, type MinigameState } from '../../state/store';
 
 import { panelRect, stageRect } from './panelLayout';
@@ -88,9 +89,10 @@ export class AtomLab extends Phaser.Scene {
     this.center = { x: area.w / 2, y: area.h / 2 + 10 * this.unit };
 
     const g = this.bg.clear();
-    g.fillGradientStyle(0x0d0a1c, 0x0d0a1c, 0x161233, 0x101a2e, 1);
+    const c = labColors();
+    g.fillGradientStyle(c.top, c.top, c.bottom, c.bottom, 1);
     g.fillRect(0, 0, width, height);
-    g.lineStyle(1, 0x2a3a5e, 0.35);
+    g.lineStyle(1, c.grid, 0.35);
     for (let x = 0; x < width; x += 32) g.lineBetween(x, 0, x, height);
     for (let y = 0; y < height; y += 32) g.lineBetween(0, y, width, y);
     // socle de l'hologramme
@@ -193,7 +195,7 @@ export class AtomLab extends Phaser.Scene {
         this.labels.push(
           this.add
             .text(cx + r * 0.72 + 6, cy - r * 0.72 - 6, `${SHELL_NAMES[i]} · ${shells[i] ?? 0}/${SHELL_CAPACITY[i]}`, {
-              fontFamily: '"Pixelify Sans", monospace',
+              fontFamily: labFont(),
               fontSize: `${Math.max(10, Math.round(15 * this.unit))}px`,
               color: '#cfe8ff',
             })

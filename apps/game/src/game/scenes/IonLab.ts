@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { ionById, observe, reagentById, type IonTestsConfig } from '@elementa/core';
 import type { LabState } from '../../state/store';
-import { hex, LabScene, PIXEL_FONT } from './LabScene';
+import { hex, LabScene, labFont, labColors } from './LabScene';
 
 interface Tube {
   x: number;
@@ -40,7 +40,7 @@ export class IonLab extends LabScene {
     this.tested = 0;
     this.liquid = this.add.graphics().setDepth(4);
     this.glass = this.add.graphics().setDepth(6);
-    this.flaskLabel = this.add.text(0, 0, '', { fontFamily: PIXEL_FONT, fontSize: '16px', color: '#160f26', backgroundColor: '#f3e9c6', padding: { x: 6, y: 2 } }).setOrigin(0.5).setDepth(7);
+    this.flaskLabel = this.add.text(0, 0, '', { fontFamily: labFont(), fontSize: '16px', color: '#160f26', backgroundColor: '#f3e9c6', padding: { x: 6, y: 2 } }).setOrigin(0.5).setDepth(7);
     this.grains = this.add.particles(0, 0, 'soft-dot', {
       emitting: false,
       lifespan: 1400,
@@ -65,7 +65,7 @@ export class IonLab extends LabScene {
       reagent: null,
       color: null,
       amount: 0,
-      label: this.add.text(0, 0, '', { fontFamily: PIXEL_FONT, fontSize: `${Math.max(9, Math.round(12 * u))}px`, color: '#cfe8ff', align: 'center', wordWrap: { width: gap - 6 } }).setOrigin(0.5, 0).setDepth(7),
+      label: this.add.text(0, 0, '', { fontFamily: labFont(), fontSize: `${Math.max(9, Math.round(12 * u))}px`, color: '#cfe8ff', align: 'center', wordWrap: { width: gap - 6 } }).setOrigin(0.5, 0).setDepth(7),
     }));
     this.tubes.forEach((t) => t.label.setPosition(t.x, this.benchY + 6 * u));
     this.tested = 0;
@@ -156,7 +156,7 @@ export class IonLab extends LabScene {
       const x0 = this.tubes[0]!.x - this.tube.w;
       const x1 = this.tubes.at(-1)!.x + this.tube.w;
       g.fillStyle(0x3b3163, 1).fillRect(x0, rackY, x1 - x0, 8 * u);
-      g.fillStyle(0x2a2346, 1).fillRect(x0, this.benchY - 6 * u, x1 - x0, 6 * u);
+      g.fillStyle(labColors().stand, 1).fillRect(x0, this.benchY - 6 * u, x1 - x0, 6 * u);
     }
     for (const t of this.tubes) {
       const x = t.x - this.tube.w / 2;

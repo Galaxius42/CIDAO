@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { elementBySymbol, periodicShells, type PeriodicTableConfig } from '@elementa/core';
 import type { LabState } from '../../state/store';
-import { hex, LabScene, PIXEL_FONT } from './LabScene';
+import { hex, LabScene, labFont } from './LabScene';
 
 const SHELL_NAMES = ['K', 'L', 'M', 'N'];
 
@@ -31,7 +31,7 @@ export class PeriodicLab extends LabScene {
     this.halo = this.add.image(0, 0, 'glow').setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.3);
     this.rings = this.add.graphics().setDepth(5);
     this.nucleus = this.add.image(0, 0, 'soft-dot').setDepth(8);
-    this.nucleusText = this.add.text(0, 0, '', { fontFamily: PIXEL_FONT, fontSize: '18px', color: '#160f26' }).setOrigin(0.5).setDepth(9);
+    this.nucleusText = this.add.text(0, 0, '', { fontFamily: labFont(), fontSize: '18px', color: '#160f26' }).setOrigin(0.5).setDepth(9);
   }
 
   protected arrange() {
@@ -66,7 +66,7 @@ export class PeriodicLab extends LabScene {
       this.shells.push(c);
       this.labels.push(
         this.add
-          .text(x + r * Math.cos(-0.8), y + r * Math.sin(-0.8) - 6 * this.u, SHELL_NAMES[i]!, { fontFamily: PIXEL_FONT, fontSize: `${Math.max(10, Math.round(14 * this.u))}px`, color: '#9fb4d8' })
+          .text(x + r * Math.cos(-0.8), y + r * Math.sin(-0.8) - 6 * this.u, SHELL_NAMES[i]!, { fontFamily: labFont(), fontSize: `${Math.max(10, Math.round(14 * this.u))}px`, color: '#9fb4d8' })
           .setOrigin(0, 1)
           .setDepth(9),
       );

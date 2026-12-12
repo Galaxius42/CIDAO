@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { ELEMENTS, analyzeEquation, parseFormula, type EquationTarget } from '@elementa/core';
+import { labColors, labFont } from './LabScene';
 import { store, type ReactionState } from '../../state/store';
 import { stageRect } from './panelLayout';
 
@@ -53,13 +54,13 @@ export class ReactionLab extends Phaser.Scene {
     this.halo = this.add.image(0, 0, 'glow').setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.25);
     this.beam = this.add.graphics().setDepth(5);
     this.title = this.add
-      .text(0, 0, '', { fontFamily: '"Pixelify Sans", monospace', fontSize: '20px', color: '#e9e4ff' })
+      .text(0, 0, '', { fontFamily: labFont(), fontSize: '20px', color: '#e9e4ff' })
       .setOrigin(0.5, 0)
       .setAlpha(0.9);
     for (const label of ['Réactifs', 'Produits']) {
       const container = this.add.container(0, 0).setDepth(10);
       const text = this.add
-        .text(0, 0, label, { fontFamily: '"Pixelify Sans", monospace', fontSize: '16px', color: '#cfe8ff' })
+        .text(0, 0, label, { fontFamily: labFont(), fontSize: '16px', color: '#cfe8ff' })
         .setOrigin(0.5, 0)
         .setDepth(10);
       this.pans.push({ container, molecules: new Map(), label: text });
@@ -104,18 +105,19 @@ export class ReactionLab extends Phaser.Scene {
     this.pivot = { x: area.w / 2, y: area.y + area.h * 0.36 };
 
     const g = this.bg.clear();
-    g.fillGradientStyle(0x0d0a1c, 0x0d0a1c, 0x1a1330, 0x14112a, 1);
+    const c = labColors();
+    g.fillGradientStyle(c.top, c.top, c.bottom, c.bottom, 1);
     g.fillRect(0, 0, width, height);
-    g.lineStyle(1, 0x3a2f5e, 0.35);
+    g.lineStyle(1, c.grid, 0.35);
     for (let x = 0; x < width; x += 32) g.lineBetween(x, 0, x, height);
     for (let y = 0; y < height; y += 32) g.lineBetween(0, y, width, y);
     // Pied de la balance
     const u = this.unit;
     const { x: px, y: py } = this.pivot;
     const foot = py + 210 * u;
-    g.fillStyle(0x2a2346, 1).fillRect(px - 9 * u, py, 18 * u, foot - py);
+    g.fillStyle(c.stand, 1).fillRect(px - 9 * u, py, 18 * u, foot - py);
     g.fillStyle(0x3b3163, 1).fillRect(px - 9 * u, py, 6 * u, foot - py);
-    g.fillStyle(0x2a2346, 1).fillRoundedRect(px - 90 * u, foot, 180 * u, 18 * u, 6 * u);
+    g.fillStyle(c.stand, 1).fillRoundedRect(px - 90 * u, foot, 180 * u, 18 * u, 6 * u);
     g.fillStyle(0xffe27a, 0.12).fillEllipse(px, foot + 22 * u, 260 * u, 26 * u);
     // Cadran de l'aiguille
     g.lineStyle(3 * u, 0x3b3163, 1).beginPath();

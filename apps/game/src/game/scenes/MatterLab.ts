@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { matterAt, STATE_LABEL, type MatterState, type StateChangesConfig } from '@elementa/core';
 import type { LabState } from '../../state/store';
-import { hex, LabScene, PIXEL_FONT } from './LabScene';
+import { hex, LabScene, labFont, labColors } from './LabScene';
 
 const COUNT = 30;
 const COLS = 6;
@@ -45,7 +45,7 @@ export class MatterLab extends LabScene {
     this.marks = [];
     this.glass = this.add.graphics().setDepth(5);
     this.thermo = this.add.graphics().setDepth(5);
-    this.stateText = this.add.text(0, 0, '', { fontFamily: PIXEL_FONT, fontSize: '16px', color: '#cfe8ff' }).setOrigin(0.5, 0).setDepth(10);
+    this.stateText = this.add.text(0, 0, '', { fontFamily: labFont(), fontSize: '16px', color: '#cfe8ff' }).setOrigin(0.5, 0).setDepth(10);
     for (let i = 0; i < COUNT; i++) {
       const dot = this.add.image(0, 0, 'soft-dot').setDepth(4);
       this.particles.push({ dot, home: { x: (i % COLS) / (COLS - 1), y: Math.floor(i / COLS) / (COUNT / COLS - 1) }, x: 0, y: 0, vx: 0, vy: 0 });
@@ -84,13 +84,13 @@ export class MatterLab extends LabScene {
     // Bécher : verre + reflets + graduations
     g.fillStyle(0xbfe6ff, 0.06).fillRoundedRect(b.x, b.y, b.w, b.h, 10 * u);
     g.lineStyle(4 * u, 0xcfe8ff, 0.7).strokeRoundedRect(b.x, b.y, b.w, b.h, 10 * u);
-    g.fillStyle(0x1c1636, 1).fillRect(b.x - 6 * u, b.y - 4 * u, b.w + 12 * u, 8 * u);
+    g.fillStyle(labColors().bench, 1).fillRect(b.x - 6 * u, b.y - 4 * u, b.w + 12 * u, 8 * u);
     g.lineStyle(2 * u, 0xcfe8ff, 0.35);
     for (let i = 1; i < 5; i++) g.lineBetween(b.x + 8 * u, b.y + (b.h * i) / 5, b.x + 24 * u, b.y + (b.h * i) / 5);
     g.fillStyle(0xffffff, 0.12).fillRect(b.x + b.w - 26 * u, b.y + 14 * u, 8 * u, b.h - 40 * u);
     // Support et brûleur
     g.fillStyle(0x3b3163, 1).fillRect(b.x - 10 * u, b.y + b.h + 4 * u, b.w + 20 * u, 6 * u);
-    g.fillStyle(0x2a2346, 1).fillRect(b.x + b.w / 2 - 14 * u, b.y + b.h + 10 * u, 28 * u, this.benchY - (b.y + b.h + 10 * u));
+    g.fillStyle(labColors().stand, 1).fillRect(b.x + b.w / 2 - 14 * u, b.y + b.h + 10 * u, 28 * u, this.benchY - (b.y + b.h + 10 * u));
     this.flame.setPosition(b.x + b.w / 2, b.y + b.h + 8 * u);
     this.frost.setPosition(b.x + b.w / 2, b.y - 10 * u);
     this.frostZone.setTo(-b.w / 2, 0, b.w, 10);
@@ -122,11 +122,11 @@ export class MatterLab extends LabScene {
       const y = yOf(v);
       g.lineStyle(2 * u, color, 0.9).lineBetween(x - 18 * u, y, x + 18 * u, y);
       this.marks.push(
-        this.add.text(x + 22 * u, y, `${label} ${v.toLocaleString('fr-FR')} °C`, { fontFamily: PIXEL_FONT, fontSize: `${Math.max(10, Math.round(13 * u))}px`, color: Phaser.Display.Color.IntegerToColor(color).rgba }).setOrigin(0, 0.5).setDepth(10),
+        this.add.text(x + 22 * u, y, `${label} ${v.toLocaleString('fr-FR')} °C`, { fontFamily: labFont(), fontSize: `${Math.max(10, Math.round(13 * u))}px`, color: Phaser.Display.Color.IntegerToColor(color).rgba }).setOrigin(0, 0.5).setDepth(10),
       );
     }
     this.marks.push(
-      this.add.text(x - 16 * u, yOf(t), `${t.toLocaleString('fr-FR')} °C`, { fontFamily: PIXEL_FONT, fontSize: `${Math.max(11, Math.round(16 * u))}px`, color: '#ffe27a' }).setOrigin(1, 0.5).setDepth(10),
+      this.add.text(x - 16 * u, yOf(t), `${t.toLocaleString('fr-FR')} °C`, { fontFamily: labFont(), fontSize: `${Math.max(11, Math.round(16 * u))}px`, color: '#ffe27a' }).setOrigin(1, 0.5).setDepth(10),
     );
   }
 

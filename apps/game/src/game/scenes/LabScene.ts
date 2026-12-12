@@ -2,7 +2,17 @@ import Phaser from 'phaser';
 import { store, type LabState } from '../../state/store';
 import { stageRect, type Rect } from './panelLayout';
 
-export const PIXEL_FONT = '"Pixelify Sans", monospace';
+/** Thème v2 (packs d'art modernes) ou thème historique, lu sur <html data-ui>. */
+const v2 = () => document.documentElement.dataset.ui === 'v2';
+
+/** Police des textes des ateliers : Inter (lisible) en v2, Pixelify Sans sinon. */
+export const labFont = () => (v2() ? '"Inter Variable", system-ui, sans-serif' : '"Pixelify Sans", monospace');
+
+/** Couleurs du décor des ateliers (fond, quadrillage, paillasse, socle). */
+export const labColors = () =>
+  v2()
+    ? { top: 0x101b23, bottom: 0x16252e, grid: 0x2c4753, bench: 0x1c2d35, benchEdge: 0x2c4753, stand: 0x233a44 }
+    : { top: 0x0d0a1c, bottom: 0x1a1330, grid: 0x3a2f5e, bench: 0x1c1636, benchEdge: 0x2b2350, stand: 0x2a2346 };
 
 /**
  * Base des scènes d'atelier : fond du laboratoire, mise en page dans la zone libre à côté
@@ -33,7 +43,7 @@ export abstract class LabScene extends Phaser.Scene {
     this.lastKey = '';
     this.lastStatus = 'building';
     this.bg = this.add.graphics();
-    this.title = this.add.text(0, 0, '', { fontFamily: PIXEL_FONT, fontSize: '20px', color: '#e9e4ff' }).setOrigin(0.5, 0).setAlpha(0.9).setDepth(40);
+    this.title = this.add.text(0, 0, '', { fontFamily: labFont(), fontSize: '20px', color: '#e9e4ff' }).setOrigin(0.5, 0).setAlpha(0.9).setDepth(40);
     this.add.particles(0, 0, 'soft-dot', {
       x: { min: 0, max: 2000 },
       y: { min: 0, max: 1200 },
@@ -72,16 +82,17 @@ export abstract class LabScene extends Phaser.Scene {
     const { width, height } = this.scale;
     this.area = stageRect(width, height);
     this.u = Math.max(0.4, Math.min(1.4, Math.min(this.area.w / 660, this.area.h / 460)));
+    const c = labColors();
     const g = this.bg.clear();
-    g.fillGradientStyle(0x0d0a1c, 0x0d0a1c, 0x1a1330, 0x14112a, 1);
+    g.fillGradientStyle(c.top, c.top, c.bottom, c.bottom, 1);
     g.fillRect(0, 0, width, height);
-    g.lineStyle(1, 0x3a2f5e, 0.35);
+    g.lineStyle(1, c.grid, 0.35);
     for (let x = 0; x < width; x += 32) g.lineBetween(x, 0, x, height);
     for (let y = 0; y < height; y += 32) g.lineBetween(0, y, width, y);
     // Paillasse
     const top = this.area.y + this.area.h * 0.8;
-    g.fillStyle(0x1c1636, 1).fillRect(0, top, this.area.w, this.area.y + this.area.h - top);
-    g.fillStyle(0x2b2350, 1).fillRect(0, top, this.area.w, 4 * this.u);
+    g.fillStyle(c.bench, 1).fillRect(0, top, this.area.w, this.area.y + this.area.h - top);
+    g.fillStyle(c.benchEdge, 1).fillRect(0, top, this.area.w, 4 * this.u);
     this.title.setPosition(this.area.x + this.area.w / 2, Math.max(8, this.area.y + 10 * this.u)).setFontSize(Math.max(12, Math.round(20 * this.u)));
     this.arrange();
     const lab = store.get().lab;
