@@ -28,6 +28,7 @@ Le jeu charge le contenu à l'ouverture de la page : recharger l'onglet du jeu p
 | `dialogues/*.json` | points d'entrée conditionnels (`entries`) et nœuds (texte, choix, effets, suite) |
 | `minigames/*.json` | configuration d'un mini-jeu : `atom-builder` (banc atomique) ou `equation-balancer` (balance des réactions) |
 | `badges.json` | badges attribuables |
+| `emotes.json` | réactions du mode classe (9 au plus) : `id`, `icon` (emoji), `label` ; l'ordre donne les touches 1–9 |
 | `maps/*.tmj` | cartes Tiled (calques `Ground`, `Shade`, `Walls`, `Decor`, `Above`, objets `Spawns`, `Lights`, `Zones`) |
 
 Après toute modification manuelle :

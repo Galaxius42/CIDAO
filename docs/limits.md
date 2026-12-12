@@ -4,7 +4,11 @@
 
 - **Un seul pack, une seule carte** (l'Académie), deux quêtes, deux types de mini-jeux
   (construction d'atomes, équilibrage d'équations). Le programme complet n'est pas couvert.
-- **Pas de multijoueur**, pas de comptes : un seul emplacement de sauvegarde de démonstration (`demo`),
+- **Mode classe en direct** volontairement simple : réactions prédéfinies, pas de discussion ni
+  d'interaction entre avatars (pas d'échange d'objets, pas de mini-jeu à plusieurs) ; résultats des
+  défis non enregistrés après la séance ; salles en mémoire d'un seul processus (un redémarrage les
+  ferme, pas de répartition sur plusieurs serveurs). Pas de filtre de pseudos : l'enseignant·e retire.
+- **Pas de comptes : un seul emplacement de sauvegarde de démonstration (`demo`),
   stocké dans le navigateur et copié sur le serveur.
 - **Pas d'authentification** sur le studio ni sur l'API d'écriture du contenu : à ajouter avant toute
   mise en ligne (rôles enseignant·e / élève, lien avec les classes Prisma).

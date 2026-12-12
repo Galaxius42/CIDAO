@@ -13,3 +13,4 @@ version majeure, changement de format de contenu) ajoute un fichier numéroté i
 | [0006](0006-studio-mui9-xyflow13.md) | Studio : MUI 9 et React Flow 13 |
 | [0007](0007-deploiement-docker-caddy.md) | Déploiement Docker Compose + Caddy |
 | [0008](0008-relief-et-post-traitement.md) | Normal maps générées, post-traitement caméra, tuiles animées |
+| [0009](0009-mode-classe-websocket.md) | Mode classe en direct : WebSocket, salles en mémoire, réactions sans discussion libre |

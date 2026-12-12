@@ -17,7 +17,7 @@ test('tableau de bord enseignant avec données fictives', async ({ page }) => {
 
 test('éditeur nodal : modifier une réplique et enregistrer une nouvelle version', async ({ page, request }) => {
   await page.goto('/#/content');
-  await expect(page.getByTestId('pack-version')).toHaveText('v1.2.0');
+  await expect(page.getByTestId('pack-version')).toHaveText('v1.3.0');
   await page.getByTestId('edit-dialogue-leo').click();
   const flow = page.getByTestId('flow');
   await expect(flow.locator('.react-flow__node')).toHaveCount(9);
@@ -34,7 +34,7 @@ test('éditeur nodal : modifier une réplique et enregistrer une nouvelle versio
   // Le contenu servi par l'API a bien changé et le pack est versionné.
   const pack = await (await request.get('/api/packs/academie-elementa')).json();
   expect(pack.dialogues.leo.nodes.avant.text).toContain('elle a une mission pour toi');
-  expect(pack.manifest.version).toBe('1.2.1');
+  expect(pack.manifest.version).toBe('1.3.1');
 });
 
 test('création sans programmation à partir d’un modèle', async ({ page }) => {

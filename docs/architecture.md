@@ -91,6 +91,26 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
 - `repositories/` : interface `Repository` avec deux implémentations — mémoire (démo, données fictives
   déterministes) et Prisma 7 (`@prisma/adapter-pg`).
 
+## Mode classe en direct (multijoueur)
+
+```
+ Studio (enseignant·e)            Serveur Fastify                       Jeu (élèves)
+ POST /api/live  ───────────────▶ LiveHub : code + clé enseignant·e
+ WS ?role=teacher&key=… ◀──────▶ LiveRoom (core, pure)  ◀──────────▶ WS ?role=student&pseudo=…
+   défi, retrait                   valide, diffuse (10 Hz)               positions, réactions, résultats
+```
+
+- `packages/core/src/live.ts` : schémas des messages (zod), `LiveRoom` (pairs abstraits, sans E/S).
+- `apps/server/src/live-hub.ts` : salles en mémoire, routes `POST/GET/DELETE /api/live/:code`,
+  WebSocket `/api/live/:code/ws`, nettoyage des salles abandonnées.
+- `apps/game/src/state/live.ts` : client (reconnexion avec secret de reprise) ; `classmates` (Map lue
+  par `World` à chaque image : avatars interpolés, pseudo, bulle de réaction) ; `ui/LiveHud.tsx`
+  (statut, défi, barre de réactions, touches 1–9). Un défi ouvre le mini-jeu directement sur la cible,
+  compte les essais et renvoie le résultat.
+- `apps/studio/src/pages/LiveClass.tsx` : ouverture de séance, code et lien d'invitation
+  (`?classe=CODE`), élèves (lieu, dernière réaction, résultat), lancement/arrêt d'un défi, retrait.
+- Les réactions sont du **contenu** (`emotes.json`), pas du code. Choix et justification : ADR 0009.
+
 ## Versionnement du contenu
 
 1. **semver par élément et par pack**, géré par le serveur (le jeu affiche la version du pack) ;
@@ -102,6 +122,7 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
 | Niveau | Outil | Contenu |
 | --- | --- | --- |
 | Règles de jeu | Vitest (`packages/core`) | atome, XP, chargement de pack, quête complète |
+| Mode classe | Vitest (`core`, faux pairs) + vrais WebSocket (`server`) | salle, débit, défis, reprise, retrait, refus |
 | API | Vitest + `fastify.inject` | lecture/écriture validée, semver, modèles, sauvegardes |
 | Contenu | `pnpm content:validate` | schémas + références + calques/spawns des cartes |
-| Navigateur | Playwright (WebGL SwiftShader) | menu, déplacements/collisions, quête complète au clavier, sauvegarde/reprise, téléphone (paysage et portrait) au toucher, studio |
+| Navigateur | Playwright (WebGL SwiftShader) | menu, déplacements/collisions, quête complète au clavier, sauvegarde/reprise, téléphone (paysage et portrait) au toucher, studio, classe en direct (enseignant·e + 2 élèves dans 3 navigateurs) |

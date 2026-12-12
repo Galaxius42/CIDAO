@@ -38,8 +38,11 @@ async function newGame(page: Page) {
   await page.waitForFunction(() => (window as unknown as { __ELEMENTA__?: { player: () => unknown } }).__ELEMENTA__?.player());
 }
 
-/** Incline le joystick (dx, dy en pixels) pendant `ms` millisecondes. */
-async function stick(page: Page, dx: number, dy: number, ms: number) {
+/**
+ * Incline le joystick (dx, dy en pixels) pendant au moins `ms` millisecondes, et tant que `until`
+ * (facultatif) n'est pas vrai : le rendu logiciel (SwiftShader) peut figer les premières images.
+ */
+async function stick(page: Page, dx: number, dy: number, ms: number, until?: () => Promise<boolean>) {
   const box = (await page.getByTestId('touch-stick').boundingBox())!;
   const cx = box.x + box.width / 2;
   const cy = box.y + box.height / 2;
@@ -47,6 +50,7 @@ async function stick(page: Page, dx: number, dy: number, ms: number) {
   await page.mouse.down();
   await page.mouse.move(cx + dx, cy + dy, { steps: 4 });
   await page.waitForTimeout(ms);
+  for (let i = 0; until && i < 20 && !(await until()); i++) await page.waitForTimeout(150);
   await page.mouse.up();
 }
 
@@ -91,7 +95,7 @@ for (const [label, device] of [
 
       // Joystick vers le haut puis vers la gauche
       const start = (await api(page, (a) => a.player()))!;
-      await stick(page, 0, -50, 900);
+      await stick(page, 0, -50, 900, async () => (await api(page, (a) => a.player()))!.y < start.y - 24);
       const up = (await api(page, (a) => a.player()))!;
       expect(up.y).toBeLessThan(start.y - 20);
       expect(up.facing).toBe('up');

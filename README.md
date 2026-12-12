@@ -60,8 +60,27 @@ pnpm test:e2e
 | Banc atomique | P / N / E ajoutent un proton / neutron / électron (Maj + touche pour retirer) |
 | Menu pause, journal, sauvegarde | Échap |
 
+| Réaction (mode classe) | 1–9 (ou la barre de réactions) |
+
 Sur téléphone ou tablette, un joystick tactile, un bouton d'action (« Parler ») et un bouton menu
 apparaissent automatiquement ; dialogues, menus et banc atomique se jouent au toucher.
+
+## Jouer en classe (multijoueur)
+
+1. Dans le studio, menu **Classe en direct** : nommer la séance puis **Ouvrir la classe**. Un code à
+   6 caractères s'affiche (et un lien d'invitation `…/?classe=CODE`).
+2. Les élèves choisissent **Jouer avec ma classe** dans le jeu, saisissent le code et un pseudo
+   (pas de nom de famille). Ils se voient dans l'académie et communiquent par **réactions**
+   prédéfinies (« Salut ! », « J'ai besoin d'aide »…), jamais par messages libres.
+3. L'enseignant·e voit qui est connecté, où, la dernière réaction de chacun·e, et lance un **défi**
+   (un atome à construire, une équation à équilibrer) : résultats et nombre d'essais en direct.
+   **Retirer** exclut un·e élève ; **Fermer la classe** termine la séance (les parties continuent en solo).
+
+En salle informatique, lancer `pnpm dev:share` sur le poste enseignant : les élèves ouvrent
+`http://<IP-du-poste>:5173` puis entrent le code. Choix techniques : [ADR 0009](docs/adr/0009-mode-classe-websocket.md).
+
+![Deux élèves dans l'académie, réactions et défi en cours](docs/images/classe-eleve.png)
+![Studio : classe en direct, résultats du défi](docs/images/studio-classe-en-direct.png)
 
 ## Organisation
 
