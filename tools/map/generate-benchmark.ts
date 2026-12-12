@@ -107,8 +107,8 @@ for (let y = 0; y < H; y++)
       const row = !n && !s ? 'h' : !n ? 't' : !s ? 'b' : 'm';
       let name: string;
       if (col === 'v' && row === 'h') name = 'top-o';
-      else if (col === 'v') name = { t: 'top-vt', m: 'top-vm', b: 'top-vb' }[row]!;
-      else if (row === 'h') name = { l: 'top-hl', m: 'top-hm', r: 'top-hr' }[col]!;
+      else if (col === 'v') name = ({ t: 'top-vt', m: 'top-vm', b: 'top-vb' } as Record<string, string>)[row]!;
+      else if (row === 'h') name = ({ l: 'top-hl', m: 'top-hm', r: 'top-hr' } as Record<string, string>)[col]!;
       else name = `top-${row === 'm' ? '' : row}${col === 'm' ? (row === 'm' ? 'c' : '') : col}`;
       put(L.ceiling, x, y, gid(name));
     }
