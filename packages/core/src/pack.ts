@@ -105,8 +105,7 @@ export function crossReferenceIssues(pack: ContentPack): string[] {
           issues.push(`${where} › objectif « ${e.objective} » introuvable`);
         if (e.type === 'openMinigame' && !(e.minigame in pack.minigames))
           issues.push(`${where} › mini-jeu « ${e.minigame} » introuvable`);
-        if (e.type === 'openMinigame' && e.expert && pack.minigames[e.minigame] && !pack.minigames[e.minigame]!.expert)
-          issues.push(`${where} › le mini-jeu « ${e.minigame} » n'a pas de version expert`);
+        // Une épreuve expert désactivée n'est pas une erreur : le choix qui l'ouvre est masqué en jeu.
         if (e.type === 'giveBadge' && !(e.badge in pack.badges)) issues.push(`${where} › badge « ${e.badge} » introuvable`);
       }
     }

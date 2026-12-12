@@ -103,6 +103,8 @@ export class ContentStore {
     if (!parsed.success) throw new ContentValidationError(parsed.error.issues.map((i) => `${i.path.join('.')} : ${i.message}`));
     const { pack, rel } = await this.locate(packId, 'minigames', parsed.data.id);
     const next = { ...parsed.data, version: bumpVersion(pack.minigames[parsed.data.id]!.version) };
+    const issues = crossReferenceIssues({ ...pack, minigames: { ...pack.minigames, [next.id]: next } });
+    if (issues.length) throw new ContentValidationError(issues);
     await this.writeJson(path.join(this.packDir(packId), rel), next);
     await this.bumpPack(packId);
     return next;

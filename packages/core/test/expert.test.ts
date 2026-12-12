@@ -3,6 +3,7 @@ import {
   applyExpertRun,
   attemptsLeft,
   crossReferenceIssues,
+  DialogueRunner,
   drawExpertQuestions,
   expertClock,
   expertQuestionScore,
@@ -105,5 +106,21 @@ describe('mode expert — session et contenu', () => {
     const issues = crossReferenceIssues(pack);
     expect(issues.some((i) => i.includes('questions demandées'))).toBe(true);
     expect(issues.some((i) => i.includes('badge-inexistant'))).toBe(true);
+  });
+
+  it('Dr Kelvin ne propose que les épreuves des ateliers réussis et encore actives', async () => {
+    const session = await newSession();
+    const offered = () => {
+      const view = new DialogueRunner(session, session.pack.dialogues['dr-kelvin']!).start()!;
+      return view.choices.filter((c) => c.choice.text.startsWith('Épreuve expert')).length;
+    };
+    expect(offered()).toBe(0);
+    session.completeMinigame('atomes-fondamentaux', 0);
+    session.completeMinigame('echelle-ph', 0);
+    expect(offered()).toBe(2);
+    // Le professeur désactive une épreuve : le choix disparaît, le contenu reste valide.
+    delete session.pack.minigames['echelle-ph']!.expert;
+    expect(offered()).toBe(1);
+    expect(crossReferenceIssues(session.pack)).toEqual([]);
   });
 });

@@ -2,7 +2,7 @@
  * DialogueRunner : parcourt un graphe de dialogue en appliquant conditions et effets
  * via la GameSession. Ne sait rien de l'affichage.
  */
-import type { Dialogue, DialogueChoice, DialogueNode } from './schemas';
+import type { Dialogue, DialogueChoice, DialogueNode, Effect } from './schemas';
 import type { GameSession } from './session';
 
 export interface DialogueView {
@@ -73,7 +73,12 @@ export class DialogueRunner {
       node,
       choices: node.choices
         .map((choice, index) => ({ index, choice }))
-        .filter(({ choice }) => this.session.evaluate(choice.when)),
+        .filter(({ choice }) => this.session.evaluate(choice.when) && this.expertAvailable(choice.effects)),
     };
+  }
+
+  /** Un choix qui ouvre une épreuve expert est masqué si le professeur l'a désactivée. */
+  private expertAvailable(effects: readonly Effect[]): boolean {
+    return effects.every((e) => e.type !== 'openMinigame' || !e.expert || !!this.session.pack.minigames[e.minigame]?.expert);
   }
 }
