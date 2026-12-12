@@ -51,8 +51,10 @@ Chaque équation est vérifiée à l'enregistrement et par `pnpm content:validat
 
 ### Conditions et effets
 
-Conditions : `questStatus`, `objectiveDone`, `objectiveCurrent`, `flag`, `not`, `all`, `any`.
-Effets : `startQuest`, `completeObjective`, `giveXp`, `setFlag`, `openMinigame`, `giveBadge`.
+Conditions : `questStatus`, `objectiveDone`, `objectiveCurrent`, `flag`, `minigameCompleted`,
+`expertPassed`, `not`, `all`, `any`.
+Effets : `startQuest`, `completeObjective`, `giveXp`, `setFlag`, `openMinigame` (avec `"expert": true`
+pour l'épreuve expert), `giveBadge`.
 Voir `packages/core/src/schemas.ts` pour le détail exact (c'est la référence).
 
 ### Cartes
@@ -83,3 +85,34 @@ Ions disponibles (`ion`, `choices`) : `cuivre-ii`, `fer-ii`, `fer-iii`, `zinc`, 
 Réactifs (`reagents`) : `soude`, `nitrate-argent`, `chlorure-baryum`. Les résultats des tests et les
 teintes du papier pH sont des données de référence de `packages/core` (`ions.ts`, `ph.ts`).
 Chaque cible a aussi `hint` (indice), `fact` (anecdote après réussite, facultative) et `xp`.
+
+## Épreuves expertes
+
+Chaque mini-jeu peut porter un bloc `expert` (réglable dans le studio, carte « Épreuve expert ») :
+l'élève le rejoue auprès de Dr Kelvin une fois le mini-jeu réussi (ADR 0012).
+
+```json
+"expert": {
+  "questions": 4, "shuffle": true,
+  "timer": { "mode": "per-question", "seconds": 60, "onTimeout": "fail" },
+  "attempts": 2, "hints": "penalty", "feedback": "deferred",
+  "passPercent": 60, "xp": 40, "badge": "esprit-expert"
+}
+```
+
+| Champ | Valeurs | Effet |
+| --- | --- | --- |
+| `questions` | 1 à 50, ≤ nombre de cibles | questions tirées parmi les cibles |
+| `shuffle` | booléen | ordre au hasard |
+| `timer.mode` | `none`, `total`, `per-question` | chronomètre de l'épreuve ou de chaque question |
+| `timer.seconds` | 5 à 3600 | durée |
+| `timer.onTimeout` | `fail`, `measure` | question perdue (ou fin de l'épreuve en `total`), ou temps seulement mesuré |
+| `attempts` | 1 à 10, ou `null` (illimités) | essais par question |
+| `hints` | `allowed`, `penalty`, `hidden` | indice libre, à −25 pts, ou masqué |
+| `feedback` | `immediate`, `deferred` | explication à chaque erreur, ou seulement quand la question est terminée |
+| `passPercent` | 0 à 100 | seuil de réussite |
+| `xp`, `badge` | entier, identifiant de badge | récompense de la **première** réussite seulement |
+
+Score : 100 pts par question réussie, −25 par essai supplémentaire, −25 si l'indice pénalisé est
+affiché (minimum 10), plus un bonus de rapidité avec chronomètre. Étoiles : 1 si réussie, 2 à 75 %,
+3 à 90 %. Le meilleur score, le meilleur temps et le nombre d'essais sont gardés dans la sauvegarde.

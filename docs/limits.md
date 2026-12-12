@@ -54,6 +54,16 @@
 - Sons synthétiques provisoires ; aucune musique (le bus existe).
 - Les personnages d'un pack commercial doivent être associés à la main dans `artpack.json`.
 
+## Mode expert
+
+- Les questions sont tirées parmi les cibles du mini-jeu (3 à 6 aujourd'hui) : le tirage varie surtout
+  l'ordre ; il faudra enrichir les banques de cibles pour des épreuves vraiment renouvelées.
+- Pas encore de leviers propres à chaque atelier (ex. masquer la répartition en couches, coefficient
+  maximal plus grand, réactifs supplémentaires).
+- Les défis du mode classe n'utilisent pas encore les réglages expert ; les records ne remontent pas au
+  tableau de bord enseignant (sauvegarde locale).
+- Le chronomètre continue si l'onglet passe en arrière-plan (temps réel, pas de pause).
+
 ## Pistes pour la suite
 
 1. Authentification et rattachement des sauvegardes aux élèves → tableau de bord réel.

@@ -92,6 +92,15 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
 - `repositories/` : interface `Repository` avec deux implémentations — mémoire (démo, données fictives
   déterministes) et Prisma 7 (`@prisma/adapter-pg`).
 
+## Épreuves expertes (ADR 0012)
+
+- `packages/core/src/expert.ts` : réglages (`expertSettingsSchema`), tirage, horloge, score, bilan, records
+  (`save.expert`) ; `GameSession.recordExpertRun` donne XP et badge à la première réussite.
+- `apps/game` : état `expert` du store (déroulé question par question au-dessus du mini-jeu ouvert),
+  `ui/expert/ExpertHud.tsx` (question, chrono, essais), `ExpertResult.tsx` (bilan, record, rejouer).
+- `apps/studio` : `pages/ExpertForm.tsx`, carte commune à tous les types de mini-jeux.
+- Accès : dialogue de Dr Kelvin, conditions `minigameCompleted` / `expertPassed`.
+
 ## Ateliers (mini-jeux à socle commun)
 
 - `packages/core` : `matter.ts` (états de la matière), `periodic.ts` (tableau périodique), `ions.ts`
