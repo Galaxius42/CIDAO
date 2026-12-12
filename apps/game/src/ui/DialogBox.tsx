@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { store } from '../state/store';
 import { useStore } from '../state/useStore';
 import { Portrait } from './Portrait';
+import { uiSound } from '../state/audio';
 
 const SPEED = { slow: 22, normal: 45, fast: 110 } as const; // caractères / seconde
 
@@ -48,11 +49,13 @@ export function DialogBox() {
         else if (/^[1-9]$/.test(e.key) && Number(e.key) <= choices.length) store.chooseDialogue(choices[Number(e.key) - 1]!.index);
         else if (e.key === 'Enter' || e.key === ' ' || e.key === 'e' || e.key === 'E') store.chooseDialogue(choices[selected]!.index);
         else return;
+        uiSound(['ArrowDown', 'ArrowUp', 's', 'S', 'z', 'Z', 'w', 'W'].includes(e.key) ? 'select' : 'confirm');
         e.preventDefault();
         return;
       }
       if (e.key === 'Enter' || e.key === ' ' || e.key === 'e' || e.key === 'E') {
         e.preventDefault();
+        uiSound('text');
         proceed();
       }
     };

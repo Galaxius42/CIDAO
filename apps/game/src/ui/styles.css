@@ -18,6 +18,10 @@
 }
 
 * { box-sizing: border-box; }
+/* Taille du texte réglable (accessibilité) : toutes les tailles en rem suivent. */
+html { font-size: calc(100% * var(--text-scale, 1)); }
+/* Mouvements réduits : réglage du joueur, en plus de la préférence système. */
+[data-reduced-motion='true'] *, [data-reduced-motion='true'] *::before, [data-reduced-motion='true'] *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 html, body, #root { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-ui); overflow: hidden; }
 button, input, select { font: inherit; color: inherit; }
 kbd {
@@ -448,3 +452,11 @@ canvas { touch-action: none; }
   .lab-thermostat .btn { min-width: 40px; padding: 5px 6px; }
   .lab-temp { font-size: 1.2rem; min-width: 76px; }
 }
+
+/* ── Réglages ───────────────────────────────────────────────────── */
+.settings { max-height: 78vh; overflow-y: auto; padding-right: 4px; }
+.volumes { border: 1px solid var(--glass-border); border-radius: 10px; padding: 0.5rem 0.8rem 0.7rem; margin: 0.2rem 0 0; display: grid; gap: 0.35rem; }
+.volumes legend { color: var(--muted); font-size: 0.9rem; padding: 0 0.3rem; }
+.volumes label { display: grid; grid-template-columns: 8.5rem 1fr 2.4rem; align-items: center; gap: 0.6rem; color: var(--ink); }
+.volumes input { accent-color: var(--violet); }
+.volumes output { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }

@@ -14,6 +14,7 @@ import { PauseMenu } from './ui/PauseMenu';
 import { Toasts } from './ui/Toasts';
 import { LiveHud } from './ui/LiveHud';
 import { LoadingScreen } from './ui/LoadingScreen';
+import { unlockAudio } from './state/audio';
 
 export function App() {
   const s = useStore();
@@ -22,6 +23,17 @@ export function App() {
     Promise.all([fetchPack(), loadArt(requestedArtPack(store.get().settings.artPack))])
       .then(([pack]) => store.packLoaded(pack))
       .catch((e: unknown) => store.packFailed(e instanceof Error ? e.message : String(e)));
+  }, []);
+
+  // Le son ne démarre qu'après un geste de l'utilisateur (règle des navigateurs).
+  useEffect(() => {
+    const unlock = () => unlockAudio();
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
   }, []);
 
   useEffect(() => {

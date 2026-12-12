@@ -6,6 +6,7 @@ import { classmates, live, myEmote } from '../../state/live';
 import { integerZoom } from '../main';
 import { buildLayeredMap, hasLayeredMap, DEPTH as LDEPTH, type LayeredMap } from '../LayeredMap';
 import { art, artTileSize, characterAsset } from '../../state/art';
+import { setAmbience, type Ambience } from '../../state/audio';
 
 type Mode = 'attract' | 'play';
 
@@ -209,6 +210,7 @@ export class World extends Phaser.Scene {
     this.cleanups.push(unsubscribe);
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      setAmbience(null);
       this.cleanups.forEach((c) => c());
       this.cleanups = [];
       if ((window as unknown as { __ELEMENTA__?: unknown }).__ELEMENTA__) delete (window as unknown as { __ELEMENTA__?: unknown }).__ELEMENTA__;
@@ -735,6 +737,9 @@ export class World extends Phaser.Scene {
 
   private updateZone() {
     const p = this.player!.sprite;
+    // Ambiance sonore de la pièce (calque « Audio Zones » des cartes en couches).
+    const audio = this.objectsOf('Audio Zones').find((o) => new Phaser.Geom.Rectangle(o.x ?? 0, o.y ?? 0, o.width ?? 0, o.height ?? 0).contains(p.x, p.y));
+    setAmbience(audio ? prop<Ambience>(audio, 'ambience', null) : null);
     const zone = this.zones.find((z) => z.rect.contains(p.x, p.y));
     const id = zone?.id ?? null;
     if (id !== this.currentZone) {

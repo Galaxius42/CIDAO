@@ -5,6 +5,7 @@ import { useStore } from '../state/useStore';
 import { deleteLocalSave, loadLocalSave } from '../state/saves';
 import { AtomLogo } from './LoadingScreen';
 import { checkClass, live } from '../state/live';
+import { ART_PACKS, art } from '../state/art';
 
 const STUDIO_URL: string = import.meta.env.VITE_STUDIO_URL ?? 'http://localhost:5174';
 
@@ -193,15 +194,40 @@ export function MainMenu() {
   );
 }
 
+const VOLUME_LABELS = { music: 'Musique', ambience: 'Ambiance', sfx: 'Effets sonores', ui: 'Interface' } as const;
+
 export function SettingsPanel({ onBack, inGame = false }: { onBack: () => void; inGame?: boolean }) {
   const { settings } = useStore();
+  const fromUrl = new URLSearchParams(location.search).has('art');
   return (
-    <div className="menu-form">
+    <div className="menu-form settings">
       <h2>Paramètres</h2>
-      <label className="toggle">
-        <input type="checkbox" checked={settings.effects} onChange={(e) => store.updateSettings({ effects: e.target.checked })} />
-        <span>Effets visuels (lumières, relief, halos, particules)</span>
-      </label>
+      <label htmlFor="art-pack">Style graphique</label>
+      <select
+        id="art-pack"
+        data-testid="art-pack"
+        value={art().id}
+        disabled={fromUrl}
+        onChange={(e) => {
+          store.updateSettings({ artPack: e.target.value });
+          store.save();
+          location.reload();
+        }}
+      >
+        {ART_PACKS.map((p) => (
+          <option key={p.id} value={p.id}>
+            {p.label}
+          </option>
+        ))}
+        {!ART_PACKS.some((p) => p.id === art().id) && <option value={art().id}>{art().chain[0]?.title ?? art().id}</option>}
+      </select>
+      {fromUrl && <p className="note">Imposé par l’adresse (?art=…).</p>}
+      <label htmlFor="quality">Qualité graphique</label>
+      <select id="quality" data-testid="quality" value={settings.quality} onChange={(e) => store.updateSettings({ quality: e.target.value as typeof settings.quality })}>
+        <option value="economy">Économie — sans lumières ni particules</option>
+        <option value="standard">Standard — lumières des pièces</option>
+        <option value="high">Élevée — lumières et post-traitement</option>
+      </select>
       {inGame && <p className="note">Appliqué au prochain chargement de la carte.</p>}
       <label htmlFor="text-speed">Vitesse du texte</label>
       <select
@@ -213,6 +239,34 @@ export function SettingsPanel({ onBack, inGame = false }: { onBack: () => void; 
         <option value="normal">Normale</option>
         <option value="fast">Rapide</option>
       </select>
+      <label htmlFor="text-scale">Taille du texte</label>
+      <select id="text-scale" data-testid="text-scale" value={String(settings.textScale)} onChange={(e) => store.updateSettings({ textScale: Number(e.target.value) })}>
+        <option value="1">Normale</option>
+        <option value="1.15">Grande</option>
+        <option value="1.3">Très grande</option>
+      </select>
+      <label className="toggle">
+        <input type="checkbox" checked={settings.reducedMotion} onChange={(e) => store.updateSettings({ reducedMotion: e.target.checked })} />
+        <span>Réduire les mouvements (animations, scintillements, particules)</span>
+      </label>
+      <fieldset className="volumes">
+        <legend>Volumes</legend>
+        {(Object.keys(VOLUME_LABELS) as (keyof typeof VOLUME_LABELS)[]).map((k) => (
+          <label key={k}>
+            <span>{VOLUME_LABELS[k]}</span>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={settings.volumes[k]}
+              aria-valuetext={`${Math.round(settings.volumes[k] * 100)} %`}
+              onChange={(e) => store.updateSettings({ volumes: { ...settings.volumes, [k]: Number(e.target.value) } })}
+            />
+            <output>{Math.round(settings.volumes[k] * 100)}</output>
+          </label>
+        ))}
+      </fieldset>
       <button className="btn ghost" onClick={onBack}>Retour</button>
     </div>
   );
