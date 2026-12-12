@@ -1,0 +1,312 @@
+/**
+ * Génère la carte initiale de l'académie au format Tiled JSON (.tmj).
+ *
+ * Ce script n'est qu'un point de départ : une fois générée, la carte s'édite dans
+ * Tiled (https://www.mapeditor.org). Le moteur ne lit que le .tmj, quel que soit son auteur.
+ *   pnpm map:generate
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const PACK = path.join(ROOT, 'content/packs/academie-elementa');
+const meta = JSON.parse(readFileSync(path.join(PACK, 'tilesets/academie.tiles.json'), 'utf8')) as {
+  tileWidth: number;
+  tileHeight: number;
+  columns: number;
+  count: number;
+  tiles: Record<string, { index: number; collides: boolean }>;
+};
+
+const W = 44;
+const H = 40;
+const T = 16;
+
+type Layer = number[];
+const layer = (): Layer => new Array(W * H).fill(0);
+const layers = { Ground: layer(), Shade: layer(), Walls: layer(), Decor: layer(), Above: layer() };
+type LayerName = keyof typeof layers;
+
+function gid(name: string): number {
+  const t = meta.tiles[name];
+  if (!t) throw new Error(`Tuile inconnue : ${name}`);
+  return t.index + 1;
+}
+
+function put(l: LayerName, x: number, y: number, name: string | 0) {
+  if (x < 0 || y < 0 || x >= W || y >= H) return;
+  layers[l][y * W + x] = name === 0 ? 0 : gid(name);
+}
+
+function fill(l: LayerName, x0: number, y0: number, x1: number, y1: number, name: string | ((x: number, y: number) => string)) {
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) put(l, x, y, typeof name === 'string' ? name : name(x, y));
+}
+
+/** Pose un objet multi-tuiles (noms en lignes) ; `aboveRows` = lignes du haut dessinées au-dessus du joueur. */
+function stamp(x: number, y: number, names: string[][], aboveRows = 0) {
+  names.forEach((row, j) => row.forEach((n, i) => put(j < aboveRows ? 'Above' : 'Decor', x + i, y + j, n)));
+}
+
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+/* ------------------------------- sols ------------------------------- */
+// Cour extérieure
+fill('Ground', 0, 0, W - 1, H - 1, () => (rand() < 0.08 ? 'grass-flowers' : rand() < 0.5 ? 'grass-1' : 'grass-2'));
+fill('Ground', 16, 28, 27, 35, () => (rand() < 0.5 ? 'paving' : 'paving-2'));
+fill('Ground', 20, 27, 23, H - 1, () => (rand() < 0.5 ? 'paving' : 'paving-2'));
+// Intérieurs
+fill('Ground', 1, 1, 13, 23, (x, y) => ((x + y) % 3 ? 'wood-1' : 'wood-2'));
+fill('Ground', 15, 1, 28, 8, (x, y) => ((x + y) % 3 ? 'wood-1' : 'wood-2'));
+fill('Ground', 15, 10, 28, 24, (x, y) => ((x + y) % 2 ? 'marble-a' : 'marble-b'));
+fill('Ground', 30, 1, 42, 23, (x, y) => ((x * 3 + y) % 5 ? 'lab-floor' : 'lab-floor-2'));
+// Tapis : allée centrale et tapis du bureau
+const carpet = (x0: number, y0: number, x1: number, y1: number, openTop = false, openBottom = false) =>
+  fill('Ground', x0, y0, x1, y1, (x, y) => {
+    const v = y === y0 && !openTop ? 't' : y === y1 && !openBottom ? 'b' : '';
+    const h = x === x0 ? 'l' : x === x1 ? 'r' : '';
+    return `carpet-${v + h || 'c'}`;
+  });
+carpet(20, 12, 23, 24, true, true);
+carpet(19, 6, 24, 8);
+fill('Ground', 21, 9, 22, 11, 'carpet-c');
+// Portes latérales
+fill('Ground', 14, 17, 14, 19, 'marble-a');
+fill('Ground', 29, 17, 29, 19, 'marble-b');
+
+/* ------------------------------- murs ------------------------------- */
+fill('Walls', 0, 0, W - 1, 0, 'wall-top');
+for (const x of [0, 14, 29, 43]) fill('Walls', x, 0, x, 24, 'wall-top');
+fill('Walls', 0, 24, W - 1, 24, 'wall-top');
+fill('Walls', 15, 9, 28, 9, 'wall-top');
+// ouvertures
+for (const y of [17, 18, 19]) {
+  put('Walls', 14, y, 0);
+  put('Walls', 29, y, 0);
+}
+for (const x of [21, 22]) {
+  put('Walls', x, 9, 0);
+}
+for (const x of [20, 21, 22, 23]) put('Walls', x, 24, 0);
+
+// Faces des murs nord
+fill('Walls', 1, 1, 13, 1, 'library-upper');
+fill('Walls', 1, 2, 13, 2, 'library-lower');
+fill('Walls', 15, 1, 28, 1, 'plaster-upper');
+fill('Walls', 15, 2, 28, 2, 'plaster-lower');
+fill('Walls', 30, 1, 42, 1, 'lab-wall-upper');
+fill('Walls', 30, 2, 42, 2, 'lab-wall-lower');
+fill('Walls', 15, 10, 28, 10, 'plaster-upper');
+fill('Walls', 15, 11, 28, 11, 'plaster-lower');
+for (const x of [21, 22]) {
+  put('Walls', x, 10, 0);
+  put('Walls', x, 11, 0);
+}
+// décor mural du bureau et du hall
+put('Walls', 16, 1, 'window');
+put('Walls', 27, 1, 'window');
+put('Walls', 18, 1, 'banner');
+put('Walls', 25, 1, 'banner');
+put('Walls', 21, 1, 'chalkboard-l');
+put('Walls', 22, 1, 'chalkboard-r');
+put('Walls', 17, 10, 'banner');
+put('Walls', 26, 10, 'banner');
+put('Walls', 19, 10, 'periodic-poster');
+put('Walls', 24, 10, 'window');
+put('Walls', 33, 1, 'periodic-poster');
+put('Walls', 15, 10, 'window');
+put('Walls', 28, 10, 'window');
+
+// Façade extérieure
+fill('Walls', 0, 25, W - 1, 25, (x) => (x % 4 === 2 ? 'facade-window' : 'facade-upper'));
+fill('Walls', 0, 26, W - 1, 26, 'facade-lower');
+['l', 'm', 'm', 'r'].forEach((s, i) => {
+  put('Walls', 20 + i, 25, `door-upper-${s}`);
+  put('Walls', 20 + i, 26, `door-lower-${s}`);
+});
+
+/* ------------------------------ ombres ------------------------------ */
+fill('Shade', 1, 3, 13, 3, 'shade-top');
+fill('Shade', 15, 3, 28, 3, 'shade-top');
+fill('Shade', 30, 3, 42, 3, 'shade-top');
+fill('Shade', 15, 12, 28, 12, 'shade-top');
+fill('Shade', 1, 4, 1, 23, 'shade-left');
+fill('Shade', 15, 4, 15, 8, 'shade-left');
+fill('Shade', 15, 13, 15, 23, 'shade-left');
+fill('Shade', 30, 4, 30, 23, 'shade-left');
+for (const [x, y] of [[1, 3], [15, 3], [30, 3], [15, 12]] as const) put('Shade', x, y, 'shade-corner');
+fill('Shade', 0, 27, W - 1, 27, (x) => (x >= 20 && x <= 23 ? 'empty' : 'shade-top'));
+
+/* ------------------------------ mobilier ----------------------------- */
+// Bibliothèque
+for (let x = 1; x <= 13; x++) if (x !== 7) stamp(x, 2, [['bookshelf-top'], ['bookshelf-bottom']], 1);
+for (const y of [7, 11]) {
+  for (let x = 2; x <= 5; x++) stamp(x, y, [['bookshelf-top'], ['bookshelf-bottom']], 1);
+  for (let x = 9; x <= 12; x++) stamp(x, y, [['bookshelf-top'], ['bookshelf-bottom']], 1);
+}
+stamp(3, 17, [['reading-table-l', 'reading-table-r']]);
+stamp(9, 17, [['reading-table-l', 'reading-table-r']]);
+stamp(3, 21, [['reading-table-l', 'reading-table-r']]);
+for (const [x, y] of [[3, 18], [4, 18], [9, 18], [10, 18], [4, 22]] as const) stamp(x, y, [['stool']]);
+stamp(12, 22, [['plant']]);
+stamp(1, 22, [['plant']]);
+stamp(7, 4, [['plant']]);
+
+// Bureau de la Pr Ionis
+stamp(18, 4, [['desk-l', 'desk-r']]);
+stamp(15, 3, [['plant']]);
+stamp(28, 3, [['plant']]);
+stamp(26, 3, [['flask-shelf']]);
+stamp(17, 3, [['crate']]);
+
+// Grand hall
+for (const y of [14, 17, 20, 23]) {
+  stamp(16, y - 1, [['column-top'], ['column-bottom']], 1);
+  stamp(27, y - 1, [['column-top'], ['column-bottom']], 1);
+}
+stamp(19, 12, [['plant']]);
+stamp(24, 12, [['plant']]);
+stamp(18, 22, [['bench-l', 'bench-r']]);
+stamp(24, 22, [['bench-l', 'bench-r']]);
+
+// Laboratoire
+stamp(35, 3, [['station-tl', 'station-tr'], ['station-bl', 'station-br']]);
+for (const x of [31, 32, 40, 41]) stamp(x, 3, [['flask-shelf']]);
+for (const [x, y] of [[31, 9], [38, 9], [31, 14], [38, 14], [31, 20], [38, 20]] as const)
+  stamp(x, y, [['lab-bench-l', 'lab-bench-m', 'lab-bench-r']]);
+stamp(42, 22, [['crate']]);
+stamp(42, 23, [['crate']]);
+stamp(41, 23, [['crate']]);
+stamp(30, 23, [['plant']]);
+stamp(34, 10, [['stool']]);
+stamp(41, 10, [['stool']]);
+
+// Cour
+stamp(20, 30, [0, 1, 2].map((y) => [0, 1, 2, 3].map((x) => `fountain-${x}-${y}`)));
+for (const [x, y] of [[2, 29], [7, 32], [2, 35], [11, 36], [36, 29], [40, 33], [34, 36], [29, 30], [13, 29]] as const)
+  stamp(x, y, [['tree-tl', 'tree-tr'], ['tree-bl', 'tree-br']], 1);
+for (const [x, y] of [[17, 28], [26, 28], [17, 35], [26, 35]] as const) stamp(x, y - 1, [['lamp-top'], ['lamp-bottom']], 1);
+stamp(17, 32, [['bench-l', 'bench-r']]);
+stamp(25, 32, [['bench-l', 'bench-r']]);
+for (const [x, y] of [[6, 28], [10, 30], [15, 37], [28, 37], [32, 28], [39, 30], [5, 38], [42, 36]] as const) stamp(x, y, [['bush']]);
+fill('Decor', 0, 28, 0, H - 1, 'hedge');
+fill('Decor', W - 1, 28, W - 1, H - 1, 'hedge');
+fill('Decor', 0, H - 1, W - 1, H - 1, (x) => (x >= 20 && x <= 23 ? 'empty' : 'hedge'));
+for (let i = 0; i < layers.Decor.length; i++) if (layers.Decor[i] === gid('empty')) layers.Decor[i] = 0;
+for (let i = 0; i < layers.Shade.length; i++) if (layers.Shade[i] === gid('empty')) layers.Shade[i] = 0;
+
+/* ------------------------------ objets ------------------------------ */
+let nextId = 1;
+type Prop = { name: string; type: 'string' | 'int' | 'float' | 'bool' | 'color'; value: string | number | boolean };
+const point = (name: string, type: string, tx: number, ty: number, properties: Prop[] = []) => ({
+  id: nextId++, name, type, x: tx * T, y: ty * T, width: 0, height: 0, point: true, rotation: 0, visible: true, properties,
+});
+const rect = (name: string, type: string, tx: number, ty: number, tw: number, th: number, properties: Prop[] = []) => ({
+  id: nextId++, name, type, x: tx * T, y: ty * T, width: tw * T, height: th * T, rotation: 0, visible: true, properties,
+});
+const light = (name: string, tx: number, ty: number, color: string, radius: number, intensity: number, flicker = false) =>
+  point(name, 'light', tx, ty, [
+    { name: 'color', type: 'string', value: color },
+    { name: 'radius', type: 'float', value: radius },
+    { name: 'intensity', type: 'float', value: intensity },
+    { name: 'flicker', type: 'bool', value: flicker },
+  ]);
+
+const spawns = [
+  point('player-start', 'spawn', 22, 37.5, [{ name: 'facing', type: 'string', value: 'up' }]),
+  point('npc-ionis', 'spawn', 22.5, 5.6),
+  point('npc-leo', 'spawn', 7.5, 18.4),
+  point('npc-becher', 'spawn', 36, 7.2),
+];
+
+const lights = [
+  light('lustre-hall-1', 22, 15, '#ffd9a0', 170, 1.1),
+  light('lustre-hall-2', 22, 20.5, '#ffd9a0', 170, 1.1),
+  light('lampe-bureau', 19.4, 4.3, '#ffcf87', 90, 1.4, true),
+  light('fenetre-bureau-1', 16.5, 3, '#cfe8ff', 80, 0.9),
+  light('fenetre-bureau-2', 27.5, 3, '#cfe8ff', 80, 0.9),
+  light('bougie-biblio-1', 5, 17.5, '#ffb25e', 85, 1.4, true),
+  light('bougie-biblio-2', 11, 17.5, '#ffb25e', 85, 1.4, true),
+  light('bougie-biblio-3', 5, 21.5, '#ffb25e', 85, 1.3, true),
+  light('biblio-ambiance', 7, 9, '#ffc98a', 150, 0.6),
+  light('station-atomique', 36, 4.5, '#4ee8ff', 140, 1.8),
+  light('station-violet', 36, 4, '#a78bfa', 70, 1.2),
+  light('paillasse-1', 32.5, 9.3, '#ff6b9a', 60, 0.9),
+  light('paillasse-2', 39.5, 14.3, '#9cff6b', 60, 0.9),
+  light('paillasse-3', 32.5, 20.3, '#ffd36b', 60, 0.9),
+  light('labo-plafonnier', 36.5, 16, '#e6f6ff', 160, 0.7),
+  light('lanterne-1', 17.5, 27.4, '#ffd27a', 90, 1.5, true),
+  light('lanterne-2', 26.5, 27.4, '#ffd27a', 90, 1.5, true),
+  light('lanterne-3', 17.5, 34.4, '#ffd27a', 90, 1.5, true),
+  light('lanterne-4', 26.5, 34.4, '#ffd27a', 90, 1.5, true),
+  light('fontaine', 22, 31.5, '#7fe1ff', 70, 0.8),
+  light('porche', 22, 26, '#ffcf87', 90, 1.2),
+];
+
+const zone = (name: string, title: string, tx: number, ty: number, tw: number, th: number) =>
+  rect(name, 'zone', tx, ty, tw, th, [{ name: 'title', type: 'string', value: title }]);
+const zones = [
+  zone('bibliotheque', 'Bibliothèque', 1, 1, 13, 23),
+  zone('bureau', 'Bureau de la Pr Ionis', 15, 1, 14, 8),
+  zone('grand-hall', 'Grand hall', 15, 10, 14, 15),
+  zone('laboratoire', 'Laboratoire', 30, 1, 13, 23),
+  zone('cour', "Cour de l'académie", 0, 27, 44, 13),
+];
+
+/* ------------------------------ export ------------------------------ */
+const tileLayer = (id: number, name: LayerName) => ({
+  id, name, type: 'tilelayer', width: W, height: H, x: 0, y: 0, opacity: 1, visible: true, data: layers[name],
+});
+const objectLayer = (id: number, name: string, objects: object[]) => ({
+  id, name, type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: 1, visible: true, objects,
+});
+
+const tsRows = Math.ceil(meta.count / meta.columns);
+const map = {
+  type: 'map',
+  version: '1.10',
+  tiledversion: '1.11.0',
+  orientation: 'orthogonal',
+  renderorder: 'right-down',
+  infinite: false,
+  compressionlevel: -1,
+  width: W,
+  height: H,
+  tilewidth: T,
+  tileheight: T,
+  nextlayerid: 9,
+  nextobjectid: nextId,
+  properties: [{ name: 'title', type: 'string', value: 'Académie Elementa' }],
+  layers: [
+    tileLayer(1, 'Ground'),
+    tileLayer(2, 'Shade'),
+    tileLayer(3, 'Walls'),
+    tileLayer(4, 'Decor'),
+    tileLayer(5, 'Above'),
+    objectLayer(6, 'Spawns', spawns),
+    objectLayer(7, 'Lights', lights),
+    objectLayer(8, 'Zones', zones),
+  ],
+  tilesets: [
+    {
+      firstgid: 1,
+      name: 'academie',
+      image: '../tilesets/academie.png',
+      imagewidth: meta.columns * T,
+      imageheight: tsRows * T,
+      tilewidth: T,
+      tileheight: T,
+      columns: meta.columns,
+      tilecount: meta.columns * tsRows,
+      margin: 0,
+      spacing: 0,
+      tiles: Object.values(meta.tiles)
+        .filter((t) => t.collides)
+        .map((t) => ({ id: t.index, properties: [{ name: 'collides', type: 'bool', value: true }] })),
+    },
+  ],
+};
+
+writeFileSync(path.join(PACK, 'maps/academie.tmj'), JSON.stringify(map) + '\n');
+console.log(`✔ Carte ${W}×${H} écrite (${spawns.length} spawns, ${lights.length} lumières, ${zones.length} zones).`);
