@@ -1,6 +1,7 @@
 export * from './schemas';
 export * from './elements';
 export * from './atom';
+export * from './equation';
 export * from './xp';
 export * from './save';
 export * from './session';

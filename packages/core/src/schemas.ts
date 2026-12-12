@@ -6,6 +6,7 @@
  * la source de vérité : le jeu, le studio et le serveur valident tous avec eux.
  */
 import { z } from 'zod';
+import { equationIssues } from './equation';
 
 export const idSchema = z
   .string()
@@ -196,7 +197,49 @@ export const atomBuilderSchema = z.object({
 });
 export type AtomBuilderConfig = z.infer<typeof atomBuilderSchema>;
 
-export const minigameSchema = z.discriminatedUnion('type', [atomBuilderSchema]);
+export const equationSpeciesSchema = z.object({
+  /** Formule brute sans indices typographiques : « H2O », « CO2 », « Ca(OH)2 ». */
+  formula: z.string().min(1).max(24).regex(/^[A-Za-z0-9()]+$/, 'formule brute attendue (ex. H2O)'),
+  name: z.string().min(1),
+});
+export type EquationSpecies = z.infer<typeof equationSpeciesSchema>;
+
+export const equationTargetSchema = z.object({
+  id: idSchema,
+  /** Nom de la transformation : « Combustion du méthane ». */
+  label: z.string().min(1),
+  reactants: z.array(equationSpeciesSchema).min(1).max(3),
+  products: z.array(equationSpeciesSchema).min(1).max(3),
+  hint: z.string(),
+  fact: z.string().optional(),
+  xp: z.number().int().nonnegative(),
+});
+export type EquationTarget = z.infer<typeof equationTargetSchema>;
+
+export const equationBalancerSchema = z
+  .object({
+    id: idSchema,
+    type: z.literal('equation-balancer'),
+    version: semverSchema,
+    title: z.string(),
+    intro: z.string(),
+    level: z.enum(['college', 'lycee']),
+    /** Coefficient maximal proposé par les boutons (la solution doit être atteignable). */
+    maxCoefficient: z.number().int().min(2).max(12).default(9),
+    targets: z.array(equationTargetSchema).min(1),
+    completionXp: z.number().int().nonnegative(),
+  })
+  .superRefine((cfg, ctx) => {
+    const ids = new Set<string>();
+    cfg.targets.forEach((t, i) => {
+      if (ids.has(t.id)) ctx.addIssue({ code: 'custom', path: ['targets', i, 'id'], message: `identifiant « ${t.id} » en double` });
+      ids.add(t.id);
+      for (const message of equationIssues(t, cfg.maxCoefficient)) ctx.addIssue({ code: 'custom', path: ['targets', i], message });
+    });
+  });
+export type EquationBalancerConfig = z.infer<typeof equationBalancerSchema>;
+
+export const minigameSchema = z.discriminatedUnion('type', [atomBuilderSchema, equationBalancerSchema]);
 export type MinigameConfig = z.infer<typeof minigameSchema>;
 
 /* ------------------------------------------------------------------ */

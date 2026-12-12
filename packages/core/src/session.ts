@@ -94,6 +94,20 @@ export class GameSession extends Emitter<SessionEvents> {
     return this.save.quests[questId]?.status ?? 'inactive';
   }
 
+  /**
+   * Quête à suivre dans le HUD : la quête active (la principale d'abord), sinon la prochaine
+   * quête disponible — l'ordre des quêtes dans pack.json est l'ordre de progression —, sinon la dernière.
+   */
+  trackedQuest(): string | null {
+    const ids = this.pack.manifest.quests.map((f) => f.replace(/^.*\//, '').replace(/\.json$/, '')).filter((id) => id in this.pack.quests);
+    const main = this.pack.manifest.mainQuest;
+    if (this.questStatus(main) === 'active') return main;
+    const active = ids.find((id) => this.questStatus(id) === 'active');
+    if (active) return active;
+    const next = ids.find((id, i) => this.questStatus(id) === 'inactive' && ids.slice(0, i).every((p) => this.questStatus(p) === 'completed'));
+    return next ?? ids.at(-1) ?? null;
+  }
+
   /** Premier objectif non terminé d'une quête active (les objectifs sont séquentiels). */
   currentObjective(questId: string): Objective | undefined {
     const quest = this.pack.quests[questId];
@@ -213,11 +227,11 @@ export class GameSession extends Emitter<SessionEvents> {
   }
 
   /** Enregistre une cible réussie. Renvoie l'XP gagnée (0 si déjà réussie). */
-  completeTarget(minigameId: string, target: string, xp: number): number {
+  completeTarget(minigameId: string, target: string, xp: number, reason = `Atome construit : ${target}`): number {
     const progress = this.minigameProgress(minigameId);
     if (progress.completedTargets.includes(target)) return 0;
     progress.completedTargets.push(target);
-    this.giveXp(xp, `Atome construit : ${target}`);
+    this.giveXp(xp, reason);
     return xp;
   }
 

@@ -59,5 +59,21 @@ describe('pack académie', () => {
     expect(s.state.xp).toBe(xpBefore + 150);
     expect(s.level.level).toBeGreaterThanOrEqual(2);
     expect(parseSave(s.snapshot())).not.toBeNull();
+
+    // Quête 2 : « Rien ne se perd » (équilibrage d'équations)
+    expect(s.trackedQuest()).toBe('equilibre-reactions');
+    expect(talk('professeure-ionis', ['phrase'])).toEqual(['lavoisier', 'lavoisier-explication', 'lavoisier-mission']);
+    expect(s.questStatus('equilibre-reactions')).toBe('active');
+    expect(talk('professeure-ionis')).toEqual(['rappel-reactions']);
+    expect(talk('becher', ['Lancer'])).toEqual(['balance']);
+    expect(opened.at(-1)).toBe('balance-reactions');
+    s.completeTarget('balance-reactions', 'combustion-methane', 40);
+    s.completeMinigame('balance-reactions', 60);
+    expect(s.currentObjective('equilibre-reactions')?.id).toBe('rapport-lavoisier');
+    const seen = talk('professeure-ionis', ['molécules', 'atomes']);
+    expect(seen).toContain('rapport-reactions-faux');
+    expect(s.questStatus('equilibre-reactions')).toBe('completed');
+    expect(s.state.badges).toContain('lavoisier-en-herbe');
+    expect(talk('professeure-ionis')).toEqual(['apres-quete']);
   });
 });
