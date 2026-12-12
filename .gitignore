@@ -15,3 +15,12 @@ test-results
 playwright-report
 apps/server/data/saves/*.json
 apps/server/src/generated
+
+# Ressources graphiques tierces
+# - sources clonées par les outils (LPC…) : régénérables
+.cache/
+# - archives déposées pour import (packs achetés ou téléchargés) : jamais publiées
+assets-inbox/*
+!assets-inbox/README.md
+# - packs commerciaux importés : licence non redistribuable, restent sur le poste
+content/art/vendor-*/
