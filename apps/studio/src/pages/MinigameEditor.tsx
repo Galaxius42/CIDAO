@@ -7,8 +7,9 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBackRounded';
 import SaveIcon from '@mui/icons-material/SaveRounded';
 import AddIcon from '@mui/icons-material/AddRounded';
 import DeleteIcon from '@mui/icons-material/DeleteOutlineRounded';
-import { ELEMENTS, elementBySymbol, minigameSchema, type AtomBuilderConfig, type MinigameConfig } from '@elementa/core';
+import { ELEMENTS, elementBySymbol, MINIGAME_KIND_LABEL, minigameSchema, minigameTargets, type AtomBuilderConfig, type MinigameConfig } from '@elementa/core';
 import { EquationForm } from './EquationForm';
+import { IonTestsForm, PeriodicTableForm, PhScaleForm, StateChangesForm } from './LabForms';
 import { api, ApiError, PACK_ID } from '../api';
 
 /** Éditeur de mini-jeu : charge la configuration, choisit le formulaire selon le type, valide et enregistre. */
@@ -39,31 +40,44 @@ export function MinigameEditor({ minigameId, onBack }: { minigameId: string; onB
       setIssues(e instanceof ApiError && e.issues.length ? e.issues : [(e as Error).message]);
     }
   };
-  const isAtom = cfg.type === 'atom-builder';
 
   return (
     <Stack spacing={2} sx={{ maxWidth: 980 }}>
       <Stack direction="row" alignItems="center" spacing={1}>
         <IconButton onClick={onBack} aria-label="Retour"><ArrowBackIcon /></IconButton>
         <Box sx={{ flex: 1 }}>
-          <Typography variant="h5">{isAtom ? 'Banc atomique' : 'Balance des réactions'}</Typography>
+          <Typography variant="h5">{cfg.title}</Typography>
           <Typography variant="body2" color="text.secondary">
-            Version {cfg.version} · {cfg.targets.length} {isAtom ? 'atome(s) à construire' : 'équation(s) à équilibrer'}
+            {MINIGAME_KIND_LABEL[cfg.type]} · version {cfg.version} · {minigameTargets(cfg).length} cible(s)
           </Typography>
         </Box>
         <Button variant="contained" startIcon={<SaveIcon />} onClick={save} data-testid="save-minigame">Enregistrer</Button>
       </Stack>
       {issues.length > 0 && <Alert severity="error" data-testid="minigame-issues"><ul style={{ margin: 0, paddingLeft: 16 }}>{issues.map((i) => <li key={i}>{i}</li>)}</ul></Alert>}
-      {cfg.type === 'atom-builder' ? (
-        <AtomBuilderForm cfg={cfg} onChange={setCfg} />
-      ) : (
-        <EquationForm cfg={cfg} onChange={setCfg} />
-      )}
+      <MinigameForm cfg={cfg} onChange={setCfg} />
       <Snackbar open={!!saved} autoHideDuration={3500} onClose={() => setSaved(null)}>
         <Alert severity="success" variant="filled" data-testid="minigame-saved">{saved}</Alert>
       </Snackbar>
     </Stack>
   );
+}
+
+/** Formulaire adapté au type de mini-jeu. */
+function MinigameForm({ cfg, onChange }: { cfg: MinigameConfig; onChange: (c: MinigameConfig) => void }) {
+  switch (cfg.type) {
+    case 'atom-builder':
+      return <AtomBuilderForm cfg={cfg} onChange={onChange} />;
+    case 'equation-balancer':
+      return <EquationForm cfg={cfg} onChange={onChange} />;
+    case 'state-changes':
+      return <StateChangesForm cfg={cfg} onChange={onChange} />;
+    case 'periodic-table':
+      return <PeriodicTableForm cfg={cfg} onChange={onChange} />;
+    case 'ion-tests':
+      return <IonTestsForm cfg={cfg} onChange={onChange} />;
+    case 'ph-scale':
+      return <PhScaleForm cfg={cfg} onChange={onChange} />;
+  }
 }
 
 /** Formulaire du banc atomique : aucun code, des listes et des champs. */

@@ -4,7 +4,7 @@ import {
 } from '@mui/material';
 import { Stack, Typography } from '../components/layout';
 import AddIcon from '@mui/icons-material/AddCircleOutlineRounded';
-import type { ContentPack } from '@elementa/core';
+import { MINIGAME_KIND_LABEL, minigameTargets, type ContentPack } from '@elementa/core';
 import { api, ApiError, PACK_ID, type Template } from '../api';
 
 export function slugify(s: string) {
@@ -88,9 +88,7 @@ export function ContentLibrary({ onOpen }: { onOpen: (kind: 'dialogue' | 'miniga
             <CardContent>
               <Stack direction="row" justifyContent="space-between"><Typography variant="subtitle1" fontWeight={650}>{g.title}</Typography><Chip size="small" label={`v${g.version}`} /></Stack>
               <Typography variant="body2" color="text.secondary">
-                {g.type === 'atom-builder'
-                  ? `Construction atomique · cibles : ${g.targets.map((t) => t.symbol).join(', ')}`
-                  : `Équilibrage d'équations · ${g.targets.map((t) => t.label).join(', ')}`}
+                {MINIGAME_KIND_LABEL[g.type]} · {minigameTargets(g).map((t) => t.label).join(', ')}
               </Typography>
             </CardContent>
             <CardActions><Button onClick={() => onOpen('minigame', g.id)} data-testid={`edit-minigame-${g.id}`}>Modifier les cibles</Button></CardActions>

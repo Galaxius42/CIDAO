@@ -4,7 +4,7 @@ import {
   TableHead, TableRow, TextField, Tooltip,
 } from '@mui/material';
 import CopyIcon from '@mui/icons-material/ContentCopyRounded';
-import { elementBySymbol, type ContentPack, type LiveChallenge, type LivePlayer, type LiveResult, type ServerMessage } from '@elementa/core';
+import { minigameTargets, type ContentPack, type LiveChallenge, type LivePlayer, type LiveResult, type ServerMessage } from '@elementa/core';
 import { Stack, Typography } from '../components/layout';
 import { api, ApiError, liveSocketUrl, PACK_ID, type LiveSession } from '../api';
 
@@ -36,9 +36,7 @@ function since(at: number, now: number) {
 function targetsOf(pack: ContentPack | null, minigameId: string): { key: string; label: string }[] {
   const mg = pack?.minigames[minigameId];
   if (!mg) return [];
-  return mg.type === 'equation-balancer'
-    ? mg.targets.map((t) => ({ key: t.id, label: t.label }))
-    : mg.targets.map((t) => ({ key: t.symbol, label: `${elementBySymbol(t.symbol)?.name ?? 'Atome'} (${t.symbol})` }));
+  return minigameTargets(mg);
 }
 
 export function LiveClass() {
@@ -285,7 +283,7 @@ export function LiveClass() {
                   slotProps={{ select: { SelectDisplayProps: { 'data-testid': 'live-minigame' } as object } }}
                 >
                   {Object.values(pack?.minigames ?? {}).map((m) => (
-                    <MenuItem key={m.id} value={m.id}>{m.title}</MenuItem>
+                    <MenuItem key={m.id} value={m.id} data-testid={`live-minigame-${m.id}`}>{m.title}</MenuItem>
                   ))}
                 </TextField>
                 <TextField

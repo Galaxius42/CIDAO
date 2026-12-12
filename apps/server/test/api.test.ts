@@ -48,7 +48,7 @@ describe('API', () => {
     const onDisk = JSON.parse(await readFile(path.join(dir, 'packs/academie-elementa/dialogues/leo.json'), 'utf8'));
     expect(onDisk.nodes.avant.text).toBe('Texte modifié par le studio.');
     const manifest = JSON.parse(await readFile(path.join(dir, 'packs/academie-elementa/pack.json'), 'utf8'));
-    expect(manifest.version).toBe('1.3.1');
+    expect(manifest.version).toBe('1.4.1');
 
     leo.nodes.avant.next = 'noeud-inexistant';
     const bad = await app.inject({ method: 'PUT', url: '/api/packs/academie-elementa/dialogues/leo', payload: leo });
@@ -65,9 +65,19 @@ describe('API', () => {
     expect(r.statusCode).toBe(201);
     const pack = (await app.inject('/api/packs/academie-elementa')).json();
     expect(pack.dialogues['quiz-azote'].nodes.question.text).toBe("Combien de protons pour l'azote ?");
-    expect(pack.manifest.version).toBe('1.4.0');
+    expect(pack.manifest.version).toBe('1.5.0');
     const again = await app.inject({ method: 'POST', url: '/api/packs/academie-elementa/from-template', payload: { templateId: 'dialogue-quiz', newId: 'quiz-azote' } });
     expect(again.statusCode).toBe(422);
+  });
+
+  it('chaque modèle de mini-jeu produit un contenu valide', async () => {
+    const templates = (await app.inject('/api/templates')).json() as { id: string; kind: string }[];
+    const ids = templates.filter((t) => t.kind === 'minigame').map((t) => t.id);
+    expect(ids).toEqual(expect.arrayContaining(['atelier-etats', 'atelier-tableau', 'atelier-ions', 'atelier-ph']));
+    for (const templateId of ids) {
+      const r = await app.inject({ method: 'POST', url: '/api/packs/academie-elementa/from-template', payload: { templateId, newId: `essai-${templateId}` } });
+      expect(r.statusCode, `${templateId} : ${r.body}`).toBe(201);
+    }
   });
 
   it('sauvegarde de démonstration', async () => {

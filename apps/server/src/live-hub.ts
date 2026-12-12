@@ -11,6 +11,7 @@ import websocket from '@fastify/websocket';
 import type { WebSocket } from 'ws';
 import { z } from 'zod';
 import {
+  minigameTargets,
   LIVE,
   LiveRoom,
   classCodeSchema,
@@ -39,7 +40,7 @@ function challengeValidator(pack: ContentPack) {
   return (minigameId: string, target: string) => {
     const mg = pack.minigames[minigameId];
     if (!mg) return false;
-    return mg.type === 'atom-builder' ? mg.targets.some((t) => t.symbol === target) : mg.targets.some((t) => t.id === target);
+    return minigameTargets(mg).some((t) => t.key === target);
   };
 }
 
