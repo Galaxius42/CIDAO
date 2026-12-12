@@ -1,0 +1,23 @@
+{
+  "id": "banc-atomique",
+  "kind": "minigame",
+  "title": "Banc atomique (construction d'atomes)",
+  "description": "Mini-jeu où l'élève assemble protons, neutrons et électrons. Choisissez ensuite les éléments cibles dans l'éditeur.",
+  "fields": [
+    { "key": "titre", "label": "Titre", "default": "Banc atomique — Nouvel exercice" },
+    { "key": "consigne", "label": "Consigne", "default": "Construis les atomes demandés." }
+  ],
+  "data": {
+    "type": "atom-builder",
+    "title": "{{titre}}",
+    "intro": "{{consigne}}",
+    "level": "college",
+    "showShells": true,
+    "maxParticles": { "protons": 12, "neutrons": 14, "electrons": 14 },
+    "targets": [
+      { "symbol": "N", "acceptedNeutrons": [7], "charge": 0, "hint": "L'azote a Z = 7 et A = 14.", "xp": 40 },
+      { "symbol": "Ne", "acceptedNeutrons": [10], "charge": 0, "hint": "Le néon a Z = 10 : sa couche L est complète.", "xp": 50 }
+    ],
+    "completionXp": 50
+  }
+}

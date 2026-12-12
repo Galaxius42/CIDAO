@@ -1,0 +1,24 @@
+{
+  "id": "academie-elementa",
+  "version": "1.0.0",
+  "title": "L'Académie Elementa — L'Éveil de l'Atome",
+  "description": "Pack d'introduction : découverte de l'académie et de la structure de l'atome (protons, neutrons, électrons, couches électroniques).",
+  "level": "college",
+  "author": "Équipe ELEMENTA",
+  "start": { "map": "academie", "spawn": "player-start" },
+  "maps": [
+    {
+      "id": "academie",
+      "title": "Académie Elementa",
+      "file": "maps/academie.tmj",
+      "tileset": "tilesets/academie.png",
+      "tilesetName": "academie"
+    }
+  ],
+  "npcs": "npcs.json",
+  "badges": "badges.json",
+  "dialogues": ["dialogues/professeure-ionis.json", "dialogues/leo.json", "dialogues/becher.json"],
+  "quests": ["quests/eveil-atome.json"],
+  "minigames": ["minigames/atomes-fondamentaux.json"],
+  "mainQuest": "eveil-atome"
+}

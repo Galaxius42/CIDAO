@@ -1,0 +1,38 @@
+[
+  {
+    "id": "professeure-ionis",
+    "name": "Pr Ionis",
+    "role": "Directrice du laboratoire",
+    "sprite": "npc-ionis",
+    "map": "academie",
+    "spawn": "npc-ionis",
+    "facing": "down",
+    "dialogue": "professeure-ionis",
+    "idle": "look-around",
+    "accent": "#a78bfa"
+  },
+  {
+    "id": "leo",
+    "name": "Léo",
+    "role": "Élève bibliothécaire",
+    "sprite": "npc-leo",
+    "map": "academie",
+    "spawn": "npc-leo",
+    "facing": "right",
+    "dialogue": "leo",
+    "idle": "breathe",
+    "accent": "#34d399"
+  },
+  {
+    "id": "becher",
+    "name": "Bécher",
+    "role": "Robot assistant de laboratoire",
+    "sprite": "npc-becher",
+    "map": "academie",
+    "spawn": "npc-becher",
+    "facing": "down",
+    "dialogue": "becher",
+    "idle": "hover",
+    "accent": "#38bdf8"
+  }
+]

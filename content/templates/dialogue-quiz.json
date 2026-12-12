@@ -1,0 +1,108 @@
+{
+  "id": "dialogue-quiz",
+  "kind": "dialogue",
+  "title": "Question à choix multiple",
+  "description": "Un personnage pose une question avec trois réponses. Une mauvaise réponse affiche une explication puis repose la question ; la bonne réponse rapporte de l'XP.",
+  "fields": [
+    {
+      "key": "titre",
+      "label": "Titre du dialogue",
+      "default": "Quiz"
+    },
+    {
+      "key": "personnage",
+      "label": "Nom du personnage qui parle",
+      "default": "Pr Ionis"
+    },
+    {
+      "key": "question",
+      "label": "Question",
+      "default": "Combien de protons possède un atome de carbone ?"
+    },
+    {
+      "key": "bonne",
+      "label": "Bonne réponse",
+      "default": "6"
+    },
+    {
+      "key": "mauvaise1",
+      "label": "Mauvaise réponse 1",
+      "default": "12"
+    },
+    {
+      "key": "mauvaise2",
+      "label": "Mauvaise réponse 2",
+      "default": "4"
+    },
+    {
+      "key": "explication",
+      "label": "Explication après une erreur",
+      "default": "Le numéro atomique Z du carbone est 6 : c'est son nombre de protons."
+    },
+    {
+      "key": "bravo",
+      "label": "Félicitations",
+      "default": "Bravo, c'est exact !"
+    }
+  ],
+  "data": {
+    "title": "{{titre}}",
+    "entries": [
+      {
+        "node": "question"
+      }
+    ],
+    "nodes": {
+      "question": {
+        "speaker": "{{personnage}}",
+        "mood": "thinking",
+        "text": "{{question}}",
+        "choices": [
+          {
+            "text": "{{bonne}}",
+            "next": "bravo"
+          },
+          {
+            "text": "{{mauvaise1}}",
+            "next": "explication"
+          },
+          {
+            "text": "{{mauvaise2}}",
+            "next": "explication"
+          }
+        ],
+        "editor": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "explication": {
+        "speaker": "{{personnage}}",
+        "mood": "neutral",
+        "text": "{{explication}}",
+        "next": "question",
+        "editor": {
+          "x": 374,
+          "y": 0
+        }
+      },
+      "bravo": {
+        "speaker": "{{personnage}}",
+        "mood": "happy",
+        "text": "{{bravo}}",
+        "effects": [
+          {
+            "type": "giveXp",
+            "amount": 15,
+            "reason": "Quiz réussi"
+          }
+        ],
+        "next": null,
+        "editor": {
+          "x": 0,
+          "y": 300
+        }
+      }
+    }
+  }
+}

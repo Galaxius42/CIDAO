@@ -1,0 +1,352 @@
+{
+  "tileWidth": 16,
+  "tileHeight": 16,
+  "columns": 8,
+  "count": 86,
+  "tiles": {
+    "empty": {
+      "index": 0,
+      "collides": false
+    },
+    "grass-1": {
+      "index": 1,
+      "collides": false
+    },
+    "grass-2": {
+      "index": 2,
+      "collides": false
+    },
+    "grass-flowers": {
+      "index": 3,
+      "collides": false
+    },
+    "paving": {
+      "index": 4,
+      "collides": false
+    },
+    "paving-2": {
+      "index": 5,
+      "collides": false
+    },
+    "wood-1": {
+      "index": 6,
+      "collides": false
+    },
+    "wood-2": {
+      "index": 7,
+      "collides": false
+    },
+    "marble-a": {
+      "index": 8,
+      "collides": false
+    },
+    "marble-b": {
+      "index": 9,
+      "collides": false
+    },
+    "lab-floor": {
+      "index": 10,
+      "collides": false
+    },
+    "lab-floor-2": {
+      "index": 11,
+      "collides": false
+    },
+    "carpet-tl": {
+      "index": 12,
+      "collides": false
+    },
+    "carpet-t": {
+      "index": 13,
+      "collides": false
+    },
+    "carpet-tr": {
+      "index": 14,
+      "collides": false
+    },
+    "carpet-l": {
+      "index": 15,
+      "collides": false
+    },
+    "carpet-c": {
+      "index": 16,
+      "collides": false
+    },
+    "carpet-r": {
+      "index": 17,
+      "collides": false
+    },
+    "carpet-bl": {
+      "index": 18,
+      "collides": false
+    },
+    "carpet-b": {
+      "index": 19,
+      "collides": false
+    },
+    "carpet-br": {
+      "index": 20,
+      "collides": false
+    },
+    "wall-top": {
+      "index": 21,
+      "collides": true
+    },
+    "plaster-upper": {
+      "index": 22,
+      "collides": true
+    },
+    "plaster-lower": {
+      "index": 23,
+      "collides": true
+    },
+    "window": {
+      "index": 24,
+      "collides": true
+    },
+    "chalkboard-l": {
+      "index": 25,
+      "collides": true
+    },
+    "chalkboard-r": {
+      "index": 26,
+      "collides": true
+    },
+    "periodic-poster": {
+      "index": 27,
+      "collides": true
+    },
+    "banner": {
+      "index": 28,
+      "collides": true
+    },
+    "library-upper": {
+      "index": 29,
+      "collides": true
+    },
+    "library-lower": {
+      "index": 30,
+      "collides": true
+    },
+    "lab-wall-upper": {
+      "index": 31,
+      "collides": true
+    },
+    "lab-wall-lower": {
+      "index": 32,
+      "collides": true
+    },
+    "facade-upper": {
+      "index": 33,
+      "collides": true
+    },
+    "facade-window": {
+      "index": 34,
+      "collides": true
+    },
+    "facade-lower": {
+      "index": 35,
+      "collides": true
+    },
+    "door-upper-l": {
+      "index": 36,
+      "collides": false
+    },
+    "door-lower-l": {
+      "index": 37,
+      "collides": false
+    },
+    "door-upper-m": {
+      "index": 38,
+      "collides": false
+    },
+    "door-lower-m": {
+      "index": 39,
+      "collides": false
+    },
+    "door-upper-r": {
+      "index": 40,
+      "collides": false
+    },
+    "door-lower-r": {
+      "index": 41,
+      "collides": false
+    },
+    "shade-top": {
+      "index": 42,
+      "collides": false
+    },
+    "shade-left": {
+      "index": 43,
+      "collides": false
+    },
+    "shade-corner": {
+      "index": 44,
+      "collides": false
+    },
+    "bookshelf-top": {
+      "index": 45,
+      "collides": true
+    },
+    "bookshelf-bottom": {
+      "index": 46,
+      "collides": true
+    },
+    "plant": {
+      "index": 47,
+      "collides": true
+    },
+    "bush": {
+      "index": 48,
+      "collides": true
+    },
+    "hedge": {
+      "index": 49,
+      "collides": true
+    },
+    "crate": {
+      "index": 50,
+      "collides": true
+    },
+    "stool": {
+      "index": 51,
+      "collides": true
+    },
+    "flask-shelf": {
+      "index": 52,
+      "collides": true
+    },
+    "column-top": {
+      "index": 53,
+      "collides": false
+    },
+    "column-bottom": {
+      "index": 54,
+      "collides": true
+    },
+    "lamp-top": {
+      "index": 55,
+      "collides": false
+    },
+    "lamp-bottom": {
+      "index": 56,
+      "collides": true
+    },
+    "tree-tl": {
+      "index": 57,
+      "collides": false
+    },
+    "tree-tr": {
+      "index": 58,
+      "collides": false
+    },
+    "tree-bl": {
+      "index": 59,
+      "collides": true
+    },
+    "tree-br": {
+      "index": 60,
+      "collides": true
+    },
+    "fountain-0-0": {
+      "index": 61,
+      "collides": true
+    },
+    "fountain-1-0": {
+      "index": 62,
+      "collides": true
+    },
+    "fountain-2-0": {
+      "index": 63,
+      "collides": true
+    },
+    "fountain-3-0": {
+      "index": 64,
+      "collides": true
+    },
+    "fountain-0-1": {
+      "index": 65,
+      "collides": true
+    },
+    "fountain-1-1": {
+      "index": 66,
+      "collides": true
+    },
+    "fountain-2-1": {
+      "index": 67,
+      "collides": true
+    },
+    "fountain-3-1": {
+      "index": 68,
+      "collides": true
+    },
+    "fountain-0-2": {
+      "index": 69,
+      "collides": true
+    },
+    "fountain-1-2": {
+      "index": 70,
+      "collides": true
+    },
+    "fountain-2-2": {
+      "index": 71,
+      "collides": true
+    },
+    "fountain-3-2": {
+      "index": 72,
+      "collides": true
+    },
+    "bench-l": {
+      "index": 73,
+      "collides": true
+    },
+    "bench-r": {
+      "index": 74,
+      "collides": true
+    },
+    "desk-l": {
+      "index": 75,
+      "collides": true
+    },
+    "desk-r": {
+      "index": 76,
+      "collides": true
+    },
+    "reading-table-l": {
+      "index": 77,
+      "collides": true
+    },
+    "reading-table-r": {
+      "index": 78,
+      "collides": true
+    },
+    "lab-bench-l": {
+      "index": 79,
+      "collides": true
+    },
+    "lab-bench-m": {
+      "index": 80,
+      "collides": true
+    },
+    "lab-bench-r": {
+      "index": 81,
+      "collides": true
+    },
+    "station-tl": {
+      "index": 82,
+      "collides": true
+    },
+    "station-tr": {
+      "index": 83,
+      "collides": true
+    },
+    "station-bl": {
+      "index": 84,
+      "collides": true
+    },
+    "station-br": {
+      "index": 85,
+      "collides": true
+    }
+  }
+}

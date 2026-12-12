@@ -1,0 +1,147 @@
+{
+  "id": "leo",
+  "version": "1.0.0",
+  "title": "Léo — Révision à la bibliothèque",
+  "entries": [
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "eveil-atome",
+        "objective": "reviser-bibliotheque"
+      },
+      "node": "revision"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "eveil-atome",
+        "status": "inactive"
+      },
+      "node": "avant"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "eveil-atome",
+        "status": "completed"
+      },
+      "node": "apres"
+    },
+    {
+      "node": "pendant"
+    }
+  ],
+  "nodes": {
+    "avant": {
+      "speaker": "Léo",
+      "text": "Salut ! Tu es nouveau·elle ? Va d'abord voir la Pr Ionis dans son bureau, au nord du grand hall. C'est elle qui distribue les missions.",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 0
+      }
+    },
+    "revision": {
+      "speaker": "Léo",
+      "mood": "happy",
+      "text": "Ah, c'est toi que la Pr Ionis m'envoie ! Installe-toi, on va réviser la structure de l'atome en trois points.",
+      "next": "noyau",
+      "editor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "noyau": {
+      "speaker": "Léo",
+      "text": "1. Au centre, il y a le noyau. Il contient des protons, chargés positivement (+), et des neutrons, qui n'ont pas de charge.",
+      "next": "electrons",
+      "editor": {
+        "x": 0,
+        "y": 240
+      }
+    },
+    "electrons": {
+      "speaker": "Léo",
+      "text": "2. Autour du noyau tournent les électrons, chargés négativement (−). Ils se rangent par couches : 2 au maximum sur la couche K, puis 8 sur la couche L.",
+      "next": "identite",
+      "editor": {
+        "x": 0,
+        "y": 480
+      }
+    },
+    "identite": {
+      "speaker": "Léo",
+      "mood": "thinking",
+      "text": "3. Le nombre de protons s'appelle le numéro atomique, noté Z. Protons + neutrons = nombre de masse, noté A. Petit test pour vérifier : un atome électriquement neutre possède…",
+      "choices": [
+        {
+          "text": "…autant d'électrons que de protons.",
+          "next": "bravo"
+        },
+        {
+          "text": "…autant de neutrons que de protons.",
+          "next": "indice"
+        },
+        {
+          "text": "…aucun électron.",
+          "next": "indice"
+        }
+      ],
+      "editor": {
+        "x": 0,
+        "y": 720
+      }
+    },
+    "indice": {
+      "speaker": "Léo",
+      "mood": "thinking",
+      "text": "Hmm, pas tout à fait. Pense aux charges : chaque proton apporte +1, chaque électron −1, et les neutrons… rien du tout. Pour que le total fasse zéro, il faut… ?",
+      "next": "identite",
+      "editor": {
+        "x": 352,
+        "y": 720
+      }
+    },
+    "bravo": {
+      "speaker": "Léo",
+      "mood": "happy",
+      "text": "Parfait ! Les charges + et − se compensent. Tu es prêt·e pour le laboratoire : Bécher t'attend dans l'aile est. Bonne construction !",
+      "effects": [
+        {
+          "type": "giveXp",
+          "amount": 20,
+          "reason": "Révision réussie"
+        },
+        {
+          "type": "completeObjective",
+          "quest": "eveil-atome",
+          "objective": "reviser-bibliotheque"
+        }
+      ],
+      "next": null,
+      "editor": {
+        "x": 0,
+        "y": 960
+      }
+    },
+    "pendant": {
+      "speaker": "Léo",
+      "text": "Rappelle-toi : Z protons, A − Z neutrons, et autant d'électrons que de protons pour un atome neutre. Courage au labo !",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 240
+      }
+    },
+    "apres": {
+      "speaker": "Léo",
+      "mood": "happy",
+      "text": "Félicitations pour ton badge ! J'ai entendu dire que la prochaine mission parlerait de molécules…",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 480
+      }
+    }
+  }
+}

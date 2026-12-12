@@ -1,0 +1,194 @@
+{
+  "id": "professeure-ionis",
+  "version": "1.0.0",
+  "title": "Pr Ionis — Mission d'accueil",
+  "entries": [
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "eveil-atome",
+        "status": "completed"
+      },
+      "node": "apres-quete"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "eveil-atome",
+        "objective": "rapport-ionis"
+      },
+      "node": "rapport"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "eveil-atome",
+        "objective": "reviser-bibliotheque"
+      },
+      "node": "rappel-biblio"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "eveil-atome",
+        "status": "active"
+      },
+      "node": "rappel-labo"
+    },
+    {
+      "node": "accueil"
+    }
+  ],
+  "nodes": {
+    "accueil": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Bienvenue à l'Académie Elementa ! Ici, chaque élève apprend à percer les secrets de la matière. Tout ce qui t'entoure — l'air, l'eau, toi-même — est fait d'atomes.",
+      "next": "accueil-2",
+      "editor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "accueil-2": {
+      "speaker": "Pr Ionis",
+      "text": "Avant de te confier les clés du laboratoire, j'ai besoin de savoir si tu es prêt·e à relever ta première mission.",
+      "choices": [
+        {
+          "text": "Je suis prêt·e !",
+          "next": "mission"
+        },
+        {
+          "text": "Euh… c'est quoi, exactement, un atome ?",
+          "next": "explication"
+        }
+      ],
+      "editor": {
+        "x": 0,
+        "y": 240
+      }
+    },
+    "explication": {
+      "speaker": "Pr Ionis",
+      "mood": "thinking",
+      "text": "Excellente question ! Un atome est la plus petite brique d'un élément chimique. Il est si petit qu'il en faudrait des millions alignés pour couvrir l'épaisseur d'un cheveu.",
+      "next": "mission",
+      "editor": {
+        "x": 352,
+        "y": 240
+      }
+    },
+    "mission": {
+      "speaker": "Pr Ionis",
+      "text": "Voici ta mission : « L'Éveil de l'Atome ». Commence par retrouver Léo à la bibliothèque, dans l'aile ouest. Il t'expliquera comment un atome est construit.",
+      "effects": [
+        {
+          "type": "startQuest",
+          "quest": "eveil-atome"
+        }
+      ],
+      "next": "mission-2",
+      "editor": {
+        "x": 0,
+        "y": 480
+      }
+    },
+    "mission-2": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Ensuite, rends-toi au laboratoire : Bécher, notre robot assistant, t'attend avec le banc atomique. Reviens me voir quand tu auras réussi !",
+      "next": null,
+      "editor": {
+        "x": 0,
+        "y": 720
+      }
+    },
+    "rappel-biblio": {
+      "speaker": "Pr Ionis",
+      "text": "Léo t'attend à la bibliothèque, à gauche du grand hall. Les livres d'abord, les expériences ensuite !",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 0
+      }
+    },
+    "rappel-labo": {
+      "speaker": "Pr Ionis",
+      "text": "Le laboratoire est dans l'aile est. Bécher a préparé le banc atomique pour toi. Bonne chance !",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 240
+      }
+    },
+    "rapport": {
+      "speaker": "Pr Ionis",
+      "mood": "surprised",
+      "text": "Bécher m'a transmis tes résultats : impressionnant ! Une dernière vérification. D'après toi, qu'est-ce qui détermine l'identité d'un élément chimique ?",
+      "choices": [
+        {
+          "text": "Le nombre de protons dans le noyau (Z).",
+          "next": "rapport-bon"
+        },
+        {
+          "text": "Le nombre de neutrons.",
+          "next": "rapport-faux"
+        },
+        {
+          "text": "Le nombre d'électrons.",
+          "next": "rapport-faux"
+        }
+      ],
+      "editor": {
+        "x": 704,
+        "y": 480
+      }
+    },
+    "rapport-faux": {
+      "speaker": "Pr Ionis",
+      "mood": "thinking",
+      "text": "Pas tout à fait. Les neutrons changent l'isotope, les électrons changent la charge (on obtient alors un ion)… mais l'élément, lui, reste le même. Réfléchis encore.",
+      "next": "rapport",
+      "editor": {
+        "x": 1056,
+        "y": 480
+      }
+    },
+    "rapport-bon": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Exactement ! Le numéro atomique Z, c'est la carte d'identité de l'élément. Tu as bien mérité ton premier badge d'atomiste.",
+      "effects": [
+        {
+          "type": "completeObjective",
+          "quest": "eveil-atome",
+          "objective": "rapport-ionis"
+        }
+      ],
+      "next": "rapport-fin",
+      "editor": {
+        "x": 704,
+        "y": 720
+      }
+    },
+    "rapport-fin": {
+      "speaker": "Pr Ionis",
+      "text": "La suite de ta formation t'attend : molécules, réactions, transformations… Mais pour aujourd'hui, profite de l'académie !",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 960
+      }
+    },
+    "apres-quete": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Notre nouvelle recrue ! Les prochaines missions arriveront bientôt. En attendant, n'hésite pas à retourner t'entraîner sur le banc atomique.",
+      "next": null,
+      "editor": {
+        "x": 1056,
+        "y": 0
+      }
+    }
+  }
+}

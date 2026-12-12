@@ -1,0 +1,149 @@
+{
+  "id": "becher",
+  "version": "1.0.0",
+  "title": "Bécher — Banc atomique",
+  "entries": [
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "eveil-atome",
+        "status": "inactive"
+      },
+      "node": "avant"
+    },
+    {
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "objectiveCurrent",
+            "quest": "eveil-atome",
+            "objective": "construire-atomes"
+          },
+          {
+            "type": "not",
+            "condition": {
+              "type": "flag",
+              "flag": "becher-rencontre"
+            }
+          }
+        ]
+      },
+      "node": "presentation"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "eveil-atome",
+        "objective": "construire-atomes"
+      },
+      "node": "banc"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "eveil-atome",
+        "objective": "reviser-bibliotheque"
+      },
+      "node": "trop-tot"
+    },
+    {
+      "node": "entrainement"
+    }
+  ],
+  "nodes": {
+    "avant": {
+      "speaker": "Bécher",
+      "text": "BIP. Accès au banc atomique réservé aux élèves en mission. Veuillez consulter la Pr Ionis. BIP.",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 0
+      }
+    },
+    "trop-tot": {
+      "speaker": "Bécher",
+      "mood": "thinking",
+      "text": "BIP. Analyse : révisions non terminées. Protocole recommandé : bibliothèque, puis laboratoire. Léo vous attend dans l'aile ouest.",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 240
+      }
+    },
+    "presentation": {
+      "speaker": "Bécher",
+      "mood": "happy",
+      "text": "BIP BIP ! Nouvelle élève détectée. Je suis Bécher, unité d'assistance de laboratoire, modèle 2-B. Le banc atomique est calibré pour vous.",
+      "effects": [
+        {
+          "type": "setFlag",
+          "flag": "becher-rencontre"
+        }
+      ],
+      "next": "banc",
+      "editor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "banc": {
+      "speaker": "Bécher",
+      "text": "Protocole : reproduire trois atomes — hélium, carbone, oxygène. Ajoutez protons, neutrons et électrons, puis validez. Lancer le banc ?",
+      "choices": [
+        {
+          "text": "Lancer le banc atomique",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "atomes-fondamentaux"
+            }
+          ]
+        },
+        {
+          "text": "Pas tout de suite",
+          "next": "plus-tard"
+        }
+      ],
+      "editor": {
+        "x": 0,
+        "y": 240
+      }
+    },
+    "plus-tard": {
+      "speaker": "Bécher",
+      "text": "Compris. Le banc reste sous tension. BIP.",
+      "next": null,
+      "editor": {
+        "x": 352,
+        "y": 240
+      }
+    },
+    "entrainement": {
+      "speaker": "Bécher",
+      "mood": "happy",
+      "text": "Mission accomplie : vos atomes sont conformes ! Souhaitez-vous vous entraîner à nouveau sur le banc ?",
+      "choices": [
+        {
+          "text": "Oui, relancer le banc",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "atomes-fondamentaux"
+            }
+          ]
+        },
+        {
+          "text": "Non merci",
+          "next": null
+        }
+      ],
+      "editor": {
+        "x": 704,
+        "y": 480
+      }
+    }
+  }
+}

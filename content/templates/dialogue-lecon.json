@@ -1,0 +1,72 @@
+{
+  "id": "dialogue-lecon",
+  "kind": "dialogue",
+  "title": "Mini-leçon en trois étapes",
+  "description": "Un personnage présente une notion en trois bulles (accroche, notion, à retenir).",
+  "fields": [
+    {
+      "key": "titre",
+      "label": "Titre du dialogue",
+      "default": "Mini-leçon"
+    },
+    {
+      "key": "personnage",
+      "label": "Nom du personnage qui parle",
+      "default": "Léo"
+    },
+    {
+      "key": "accroche",
+      "label": "Accroche",
+      "default": "Tu savais que l'eau est faite de molécules ?"
+    },
+    {
+      "key": "notion",
+      "label": "Notion",
+      "default": "Une molécule d'eau (H₂O) contient deux atomes d'hydrogène et un atome d'oxygène."
+    },
+    {
+      "key": "retenir",
+      "label": "À retenir",
+      "default": "À retenir : une molécule est un assemblage d'atomes liés entre eux."
+    }
+  ],
+  "data": {
+    "title": "{{titre}}",
+    "entries": [
+      {
+        "node": "accroche"
+      }
+    ],
+    "nodes": {
+      "accroche": {
+        "speaker": "{{personnage}}",
+        "mood": "happy",
+        "text": "{{accroche}}",
+        "next": "notion",
+        "editor": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "notion": {
+        "speaker": "{{personnage}}",
+        "mood": "thinking",
+        "text": "{{notion}}",
+        "next": "retenir",
+        "editor": {
+          "x": 0,
+          "y": 270
+        }
+      },
+      "retenir": {
+        "speaker": "{{personnage}}",
+        "text": "{{retenir}}",
+        "next": null,
+        "editor": {
+          "x": 0,
+          "y": 540
+        }
+      }
+    }
+  }
+}
