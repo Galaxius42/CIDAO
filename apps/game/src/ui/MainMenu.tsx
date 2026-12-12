@@ -1,13 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
-import { levelFromXp } from '@elementa/core';
+import { classCodeSchema, levelFromXp, pseudoSchema } from '@elementa/core';
 import { store } from '../state/store';
 import { useStore } from '../state/useStore';
 import { deleteLocalSave, loadLocalSave } from '../state/saves';
 import { AtomLogo } from './LoadingScreen';
+import { checkClass, live } from '../state/live';
 
 const STUDIO_URL: string = import.meta.env.VITE_STUDIO_URL ?? 'http://localhost:5174';
 
-type Panel = 'main' | 'new' | 'settings' | 'credits';
+type Panel = 'main' | 'new' | 'class' | 'settings' | 'credits';
+
+/** Lien d'invitation du studio : `?classe=ABC234` ouvre directement le formulaire. */
+const invitedCode = new URLSearchParams(location.search).get('classe') ?? '';
 
 function formatDuration(sec: number) {
   const m = Math.floor(sec / 60);
@@ -16,9 +20,28 @@ function formatDuration(sec: number) {
 
 export function MainMenu() {
   const { pack } = useStore();
-  const [panel, setPanel] = useState<Panel>('main');
+  const [panel, setPanel] = useState<Panel>(invitedCode ? 'class' : 'main');
   const [name, setName] = useState('');
   const save = useMemo(() => loadLocalSave(), [panel]);
+  const [code, setCode] = useState(invitedCode.toUpperCase());
+  const [pseudo, setPseudo] = useState('');
+  const [classError, setClassError] = useState<string | null>(null);
+  const [joining, setJoining] = useState(false);
+
+  const joinClass = async () => {
+    const c = classCodeSchema.safeParse(code);
+    if (!c.success) return setClassError('Le code de classe compte 6 caractères (lettres et chiffres).');
+    const p = pseudoSchema.safeParse(pseudo || save?.player.name || '');
+    if (!p.success) return setClassError(`Pseudo : ${p.error.issues[0]?.message ?? 'invalide'}.`);
+    setJoining(true);
+    setClassError(null);
+    const info = await checkClass(c.data);
+    setJoining(false);
+    if ('error' in info) return setClassError(info.error);
+    // Ta progression te suit : on reprend la sauvegarde s'il y en a une.
+    store.startSession(save, p.data);
+    live.join(c.data, p.data, info.title);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -57,6 +80,10 @@ export function MainMenu() {
               <span>Nouvelle partie</span>
               {pack && <small>{pack.manifest.title}</small>}
             </button>
+            <button className="btn" onClick={() => setPanel('class')} data-testid="menu-class">
+              <span>Jouer avec ma classe</span>
+              <small>Code donné par ton enseignant·e</small>
+            </button>
             <a className="btn" href={STUDIO_URL} target="_blank" rel="noreferrer">
               <span>Studio enseignant</span>
               <small>Suivi de classe et création de contenus</small>
@@ -91,6 +118,51 @@ export function MainMenu() {
             <div className="menu-row">
               <button type="button" className="btn ghost" onClick={() => setPanel('main')}>Retour</button>
               <button type="submit" className="btn primary" data-testid="start-game">Entrer dans l'académie</button>
+            </div>
+          </form>
+        )}
+
+        {panel === 'class' && (
+          <form
+            className="menu-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void joinClass();
+            }}
+          >
+            <h2>Jouer avec ma classe</h2>
+            <label htmlFor="class-code">Code de la classe</label>
+            <input
+              id="class-code"
+              className="code-input"
+              autoFocus={!invitedCode}
+              maxLength={6}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              placeholder="ABC234"
+              value={code}
+              onChange={(e) => setCode(e.target.value.toUpperCase())}
+              data-testid="class-code"
+            />
+            <label htmlFor="class-pseudo">Ton pseudo</label>
+            <input
+              id="class-pseudo"
+              autoFocus={!!invitedCode}
+              maxLength={16}
+              placeholder={save?.player.name ?? 'Prénom ou surnom'}
+              value={pseudo}
+              onChange={(e) => setPseudo(e.target.value)}
+              data-testid="class-pseudo"
+            />
+            <p className="note">Pas de nom de famille : ton prénom ou un surnom suffit. Tes camarades verront ce pseudo.</p>
+            {save && <p className="note">Ta partie de {save.player.name} continue avec la classe.</p>}
+            {classError && <p className="warn" role="alert" data-testid="class-error">{classError}</p>}
+            <div className="menu-row">
+              <button type="button" className="btn ghost" onClick={() => setPanel('main')}>Retour</button>
+              <button type="submit" className="btn primary" disabled={joining} data-testid="class-join">
+                {joining ? 'Connexion…' : 'Rejoindre'}
+              </button>
             </div>
           </form>
         )}

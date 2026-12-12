@@ -10,6 +10,7 @@ import { AtomBuilderPanel } from './ui/AtomBuilderPanel';
 import { ReactionPanel } from './ui/ReactionPanel';
 import { PauseMenu } from './ui/PauseMenu';
 import { Toasts } from './ui/Toasts';
+import { LiveHud } from './ui/LiveHud';
 import { LoadingScreen } from './ui/LoadingScreen';
 
 export function App() {
@@ -22,11 +23,12 @@ export function App() {
   }, []);
 
   return (
-    <div className={`app ${s.minigame || s.reaction ? 'minigame-open' : ''}`}>
+    <div className={`app ${s.minigame || s.reaction ? 'minigame-open' : ''} ${s.live ? 'live-on' : ''}`}>
       {s.pack && <PhaserGame />}
       {s.screen === 'loading' && <LoadingScreen error={s.loadError} />}
       {s.screen === 'menu' && <MainMenu />}
       {s.screen === 'playing' && !s.minigame && !s.reaction && <Hud />}
+      {s.screen === 'playing' && !s.minigame && !s.reaction && <LiveHud />}
       {s.dialogue && <DialogBox />}
       {s.minigame && <AtomBuilderPanel />}
       {s.reaction && <ReactionPanel />}

@@ -1,9 +1,12 @@
 import Phaser from 'phaser';
+import { LIVE } from '@elementa/core';
 import { store } from '../../state/store';
 import { packUrl } from '../../state/content';
 import { EventBus, GameEvents } from '../EventBus';
 
-export const CHARACTER_SHEETS = ['player', 'npc-ionis', 'npc-leo', 'npc-becher'] as const;
+/** Camarades du mode classe : autant de tenues que LIVE.looks (feuilles générées par tools/art). */
+export const CLASSMATE_SHEETS = Array.from({ length: LIVE.looks }, (_, i) => `classmate-${i}`);
+export const CHARACTER_SHEETS = ['player', 'npc-ionis', 'npc-leo', 'npc-becher', ...CLASSMATE_SHEETS] as const;
 const FX = ['soft-dot', 'glow', 'sparkle', 'pixel', 'proton', 'neutron', 'electron', 'quest-marker', 'talk-bubble'];
 const DIRS = ['down', 'left', 'right', 'up'] as const;
 
@@ -17,7 +20,12 @@ export class Boot extends Phaser.Scene {
     const pack = store.get().pack!;
     for (const key of CHARACTER_SHEETS) {
       // [diffuse, normal map] : la carte de normales donne du relief sous les lumières (WebGL).
-      this.load.spritesheet(key, [`assets/sprites/${key}.png`, `assets/sprites/${key}_n.png`], { frameWidth: 16, frameHeight: 24 });
+      this.load.spritesheet({
+        key,
+        url: `assets/sprites/${key}.png`,
+        normalMap: `assets/sprites/${key}_n.png`,
+        frameConfig: { frameWidth: 16, frameHeight: 24 },
+      });
     }
     for (const key of FX) this.load.image(key, `assets/fx/${key}.png`);
     for (const map of pack.manifest.maps) {

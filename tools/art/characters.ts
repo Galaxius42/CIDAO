@@ -200,3 +200,16 @@ export const LOOKS: Record<string, Look> = {
     glasses: true,
   },
 };
+
+/**
+ * Tenues des camarades en mode classe (`classmate-0` … `classmate-5`) : variété de peaux,
+ * coiffures et couleurs, attribuées à tour de rôle par la salle (LIVE.looks).
+ */
+export const CLASSMATE_LOOKS: Look[] = [
+  { skin: '#f2c6a0', hair: '#c9772f', hairStyle: 'long', top: '#c2415d', accent: '#ffd166', pants: '#2b2f45', shoes: '#3a2a22' },
+  { skin: '#8d5a3b', hair: '#1c1616', hairStyle: 'curly', top: '#2a9d8f', accent: '#e9f5db', pants: '#3d405b', shoes: '#f1f1f1' },
+  { skin: '#e9b48a', hair: '#2d2a4a', hairStyle: 'bun', top: '#f4a261', accent: '#264653', pants: '#4a4e69', shoes: '#22223b' },
+  { skin: '#c68b62', hair: '#5b3a29', hairStyle: 'short', top: '#6a4c93', accent: '#8ac926', pants: '#1d3557', shoes: '#6b4226' },
+  { skin: '#5e3a24', hair: '#0f0d0d', hairStyle: 'short', top: '#e9c46a', accent: '#e76f51', pants: '#2f3e46', shoes: '#d9d9d9', glasses: true },
+  { skin: '#f6d2b8', hair: '#e8d27a', hairStyle: 'long', top: '#4d908e', accent: '#f9c74f', pants: '#577590', shoes: '#3c2f2f' },
+];

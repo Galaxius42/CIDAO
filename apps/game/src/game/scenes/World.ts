@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import type { Direction, GameSession, Npc } from '@elementa/core';
 import { isModalOpen, lastModalClose, store } from '../../state/store';
 import { touchInput } from '../../state/touch';
+import { classmates, live, myEmote } from '../../state/live';
 import { integerZoom } from '../main';
 
 type Mode = 'attract' | 'play';
@@ -24,6 +25,13 @@ interface Grade {
   b: number;
   saturation: number;
   brightness: number;
+}
+
+/** Avatar d'un·e camarade (mode classe) : interpolé vers la dernière position reçue. */
+interface MateActor extends Actor {
+  tag: Phaser.GameObjects.Text;
+  bubble: Phaser.GameObjects.Text | null;
+  emoteAt: number;
 }
 
 interface ZoneRect {
@@ -73,6 +81,10 @@ export class World extends Phaser.Scene {
   private lit = false;
   private saveTimer = 0;
   private tileAnimations: TileAnimation[] = [];
+  private mates = new Map<string, MateActor>();
+  private liveTimer = 0;
+  private myBubble: Phaser.GameObjects.Text | null = null;
+  private myEmoteAt = 0;
   private grade: Grade = { ...NEUTRAL_GRADE };
   private gradeFilter: Phaser.Filters.ColorMatrix | null = null;
   private gradeTween: Phaser.Tweens.Tween | null = null;
@@ -94,6 +106,10 @@ export class World extends Phaser.Scene {
     this.npcBlocks = [];
     this.cleanups = [];
     this.tileAnimations = [];
+    this.mates = new Map();
+    this.liveTimer = 0;
+    this.myBubble = null;
+    this.myEmoteAt = 0;
     this.grade = { ...NEUTRAL_GRADE };
     this.gradeFilter = null;
     this.gradeTween = null;
@@ -476,6 +492,17 @@ export class World extends Phaser.Scene {
       rightArrow: kb.addKey(K.RIGHT, false),
     };
     this.interactKeys = [kb.addKey(K.E, false), kb.addKey(K.SPACE, false), kb.addKey(K.ENTER, false)];
+    // Réactions du mode classe : touches 1 à 9 (dans l'ordre du fichier emotes.json). Événement
+    // « keydown » plutôt que JustDown : un appui bref entre deux images n'est pas perdu.
+    const onEmoteKey = (event: KeyboardEvent) => {
+      const digit = /^(?:Digit|Numpad)([1-9])$/.exec(event.code)?.[1];
+      const s = store.get();
+      if (!digit || !s.live || isModalOpen(s) || s.paused) return;
+      const emote = s.pack?.emotes[Number(digit) - 1];
+      if (emote) live.sendEmote(emote.id);
+    };
+    kb.on(Phaser.Input.Keyboard.Events.ANY_KEY_DOWN, onEmoteKey);
+    this.cleanups.push(() => kb.off(Phaser.Input.Keyboard.Events.ANY_KEY_DOWN, onEmoteKey));
     const onEsc = (event: KeyboardEvent) => {
       const s = store.get();
       if (event?.defaultPrevented || performance.now() - lastModalClose < 300) return;
@@ -533,6 +560,7 @@ export class World extends Phaser.Scene {
 
   update(time: number, delta: number) {
     this.animateTiles(time);
+    this.updateClassmates(delta);
     if (this.mode !== 'play' || !this.player || !this.session) return;
     const s = store.get();
     const blocked = isModalOpen(s) || s.paused;
@@ -578,6 +606,7 @@ export class World extends Phaser.Scene {
 
     this.updateInteraction(blocked);
     this.updateZone();
+    this.updateLive(delta, blocked, vx !== 0 || vy !== 0);
 
     this.session.addPlayTime(delta / 1000);
     this.saveTimer += delta;
@@ -721,6 +750,105 @@ export class World extends Phaser.Scene {
     this.time.delayedCall(1200, () => e.destroy());
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Mode classe                                                         */
+  /* ------------------------------------------------------------------ */
+
+  /** Envoie ma position (10 Hz, seulement si elle change) et affiche ma dernière réaction. */
+  private updateLive(delta: number, blocked: boolean, moving: boolean) {
+    if (!store.get().live || !this.player) return;
+    this.liveTimer += delta;
+    if (this.liveTimer >= 100) {
+      this.liveTimer = 0;
+      const p = this.player.sprite;
+      live.sendMove(p.x, p.y, this.facing, moving && !blocked, this.currentZone);
+    }
+    const mine = myEmote.current;
+    if (mine && mine.at !== this.myEmoteAt) {
+      this.myEmoteAt = mine.at;
+      this.myBubble?.destroy();
+      this.myBubble = this.emoteBubble(mine.id);
+    }
+    if (this.myBubble) this.myBubble.setPosition(this.player.sprite.x, this.player.sprite.y - 30);
+  }
+
+  private emoteBubble(emoteId: string): Phaser.GameObjects.Text | null {
+    const emote = store.get().pack?.emotes.find((e) => e.id === emoteId);
+    if (!emote) return null;
+    const t = this.add
+      .text(0, 0, emote.icon, { fontFamily: '"Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif', fontSize: '48px', padding: { x: 6, y: 6 } })
+      .setOrigin(0.5, 1)
+      .setScale(0.25)
+      .setDepth(DEPTH.ui + 2);
+    this.tweens.add({ targets: t, scale: 0.3, duration: 160, yoyo: true, ease: 'Back.out' });
+    this.tweens.add({
+      targets: t,
+      alpha: 0,
+      delay: 2400,
+      duration: 400,
+      onComplete: () => {
+        t.destroy();
+        if (this.myBubble === t) this.myBubble = null;
+        for (const m of this.mates.values()) if (m.bubble === t) m.bubble = null;
+      },
+    });
+    return t;
+  }
+
+  /** Crée, déplace (interpolation) et retire les avatars des camarades. */
+  private updateClassmates(delta: number) {
+    if (this.mode !== 'play') return;
+    for (const [id, actor] of this.mates) {
+      if (!classmates.has(id)) {
+        actor.sprite.destroy();
+        actor.shadow.destroy();
+        actor.tag.destroy();
+        actor.bubble?.destroy();
+        this.mates.delete(id);
+      }
+    }
+    const k = 1 - Math.exp(-delta / 90);
+    for (const [id, mate] of classmates) {
+      if (mate.tx < 0 || mate.ty < 0) continue; // pas encore entré·e sur la carte
+      let a = this.mates.get(id);
+      const key = `classmate-${mate.player.look}`;
+      if (!a) {
+        const base = this.makeActor(mate.tx, mate.ty, key, DIR_ROW[mate.facing] * 4);
+        const tag = this.add
+          .text(mate.tx, mate.ty - 26, mate.player.pseudo, {
+            fontFamily: '"Pixelify Sans", monospace',
+            fontSize: '28px',
+            color: '#f4f0ff',
+            stroke: '#1b1430',
+            strokeThickness: 8,
+          })
+          .setOrigin(0.5, 1)
+          .setScale(0.25)
+          .setDepth(DEPTH.ui);
+        a = { ...base, tag, bubble: null, emoteAt: 0 };
+        this.mates.set(id, a);
+      }
+      const { sprite, shadow, tag } = a;
+      if (Math.hypot(mate.tx - sprite.x, mate.ty - sprite.y) > 48) sprite.setPosition(mate.tx, mate.ty);
+      else sprite.setPosition(sprite.x + (mate.tx - sprite.x) * k, sprite.y + (mate.ty - sprite.y) * k);
+      if (mate.moving) sprite.anims.play(`${key}-walk-${mate.facing}`, true);
+      else {
+        sprite.anims.stop();
+        sprite.setFrame(DIR_ROW[mate.facing] * 4);
+      }
+      shadow.setPosition(sprite.x, sprite.y);
+      sprite.setDepth(DEPTH.actors + sprite.y);
+      shadow.setDepth(DEPTH.actors + sprite.y - 1);
+      tag.setPosition(sprite.x, sprite.y - 24);
+      if (mate.emote && mate.emote.at !== a.emoteAt) {
+        a.emoteAt = mate.emote.at;
+        a.bubble?.destroy();
+        a.bubble = this.emoteBubble(mate.emote.id);
+      }
+      a.bubble?.setPosition(sprite.x, sprite.y - 32);
+    }
+  }
+
   /** API de pilotage pour les tests Playwright et le débogage (dev ou `?debug`). */
   private exposeDebugApi() {
     if (!import.meta.env.DEV && !location.search.includes('debug')) return;
@@ -743,6 +871,7 @@ export class World extends Phaser.Scene {
       nearNpc: () => this.nearNpc?.npc.id ?? null,
       state: () => store.get().session?.snapshot() ?? null,
       fps: () => this.game.loop.actualFps,
+      classmates: () => [...this.mates.entries()].map(([id, a]) => ({ id, pseudo: a.tag.text, x: Math.round(a.sprite.x), y: Math.round(a.sprite.y), emote: !!a.bubble })),
     };
   }
 }

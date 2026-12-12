@@ -16,6 +16,7 @@ import {
   type SaveData,
 } from '@elementa/core';
 import { persistSave } from './saves';
+import type { LiveState } from './live';
 
 export type Screen = 'loading' | 'menu' | 'playing';
 
@@ -26,7 +27,14 @@ export interface Toast {
   body?: string;
 }
 
+/** Mini-jeu ouvert pour un défi de la classe : on compte les essais. */
+export interface ChallengeRun {
+  id: string;
+  attempts: number;
+}
+
 export interface MinigameState {
+  challenge?: ChallengeRun;
   config: AtomBuilderConfig;
   targetIndex: number;
   atom: AtomState;
@@ -36,6 +44,7 @@ export interface MinigameState {
 
 /** Mini-jeu « balance des réactions » : coefficients = réactifs puis produits. */
 export interface ReactionState {
+  challenge?: ChallengeRun;
   config: EquationBalancerConfig;
   targetIndex: number;
   coefficients: number[];
@@ -63,6 +72,8 @@ export interface AppState {
   area: string | null;
   prompt: string | null;
   settings: Settings;
+  /** Mode classe en direct (null = partie solo). */
+  live: LiveState | null;
 }
 
 type Listener = () => void;
@@ -81,6 +92,7 @@ let state: AppState = {
   area: null,
   prompt: null,
   settings: loadSettings(),
+  live: null,
 };
 
 const listeners = new Set<Listener>();
@@ -216,19 +228,31 @@ export const store = {
 
   /* ---------------------------- mini-jeu ----------------------------- */
 
-  openMinigame(minigameId: string) {
+  setLive(live: LiveState | null) {
+    set({ live });
+  },
+
+  /** Ouvre un mini-jeu ; avec `challenge`, directement sur la cible du défi de la classe. */
+  openMinigame(minigameId: string, challenge?: { id: string; target: string }) {
     const config = state.session?.pack.minigames[minigameId];
     if (!config) return;
     const progress = state.session!.minigameProgress(minigameId);
+    const run = challenge ? { id: challenge.id, attempts: 0 } : undefined;
     if (config.type === 'equation-balancer') {
-      const todo = config.targets.findIndex((t) => !progress.completedTargets.includes(t.id));
+      const todo = challenge
+        ? config.targets.findIndex((t) => t.id === challenge.target)
+        : config.targets.findIndex((t) => !progress.completedTargets.includes(t.id));
       const targetIndex = todo === -1 ? 0 : todo;
-      set({ reaction: { config, targetIndex, coefficients: freshCoefficients(config, targetIndex), feedback: [], status: 'building' } });
+      set({ minigame: null, reaction: { challenge: run, config, targetIndex, coefficients: freshCoefficients(config, targetIndex), feedback: [], status: 'building' } });
       return;
     }
-    const firstTodo = config.targets.findIndex((t) => !progress.completedTargets.includes(t.symbol));
+    const firstTodo = challenge
+      ? config.targets.findIndex((t) => t.symbol === challenge.target)
+      : config.targets.findIndex((t) => !progress.completedTargets.includes(t.symbol));
     set({
+      reaction: null,
       minigame: {
+        challenge: run,
         config,
         targetIndex: firstTodo === -1 ? 0 : firstTodo,
         atom: { ...EMPTY_ATOM },

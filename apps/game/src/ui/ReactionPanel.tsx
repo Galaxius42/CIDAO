@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { analyzeEquation, checkEquation, formatFormula, type EquationSpecies } from '@elementa/core';
 import { store } from '../state/store';
 import { useStore } from '../state/useStore';
+import { reportChallengeAttempt } from '../state/live';
 
 /** Panneau de commande de la balance des réactions (la balance elle-même est dessinée par ReactionLab). */
 export function ReactionPanel() {
@@ -139,7 +140,7 @@ export function ReactionPanel() {
           <footer className="atom-actions">
             {status === 'success' ? (
               <button className="btn primary" autoFocus onClick={next} data-testid="reaction-next">
-                {targetIndex + 1 < config.targets.length ? 'Équation suivante →' : 'Terminer'}
+                {reaction.challenge ? 'Défi réussi : retour à la classe' : targetIndex + 1 < config.targets.length ? 'Équation suivante →' : 'Terminer'}
               </button>
             ) : (
               <button className="btn primary" onClick={validate} data-testid="reaction-validate">
@@ -173,11 +174,14 @@ function validate() {
   } else {
     store.reactionResult(false, result.feedback);
   }
+  reportChallengeAttempt(result.ok);
 }
 
 function next() {
   const { reaction: r, session } = store.get();
   if (!r || !session) return;
+  // Défi de la classe : une seule cible, on revient dans l'académie.
+  if (r.challenge) return store.closeMinigame();
   if (r.targetIndex + 1 >= r.config.targets.length) session.completeMinigame(r.config.id, r.config.completionXp);
   store.nextReaction();
 }

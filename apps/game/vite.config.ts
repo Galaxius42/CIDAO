@@ -46,7 +46,7 @@ export default defineConfig({
   server: {
     // Autorise le partage temporaire par tunnel (pnpm dev:share + cloudflared).
     allowedHosts: ['.trycloudflare.com', '.pinggy.link', '.loca.lt'],
-    proxy: { '/api': process.env.API_PROXY ?? 'http://localhost:3001' },
+    proxy: { '/api': { target: process.env.API_PROXY ?? 'http://localhost:3001', ws: true } },
   },
   build: {
     chunkSizeWarningLimit: 2000,

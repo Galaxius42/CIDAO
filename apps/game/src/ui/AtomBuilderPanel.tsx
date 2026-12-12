@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { analyzeAtom, checkAtom, electronConfigLabel, elementBySymbol, type AtomState } from '@elementa/core';
 import { store } from '../state/store';
 import { useStore } from '../state/useStore';
+import { reportChallengeAttempt } from '../state/live';
 
 type Kind = keyof AtomState;
 
@@ -129,7 +130,7 @@ export function AtomBuilderPanel() {
           <footer className="atom-actions">
             {status === 'success' ? (
               <button className="btn primary" autoFocus onClick={next} data-testid="atom-next">
-                {targetIndex + 1 < config.targets.length ? 'Atome suivant →' : 'Terminer le protocole'}
+                {minigame.challenge ? 'Défi réussi : retour à la classe' : targetIndex + 1 < config.targets.length ? 'Atome suivant →' : 'Terminer le protocole'}
               </button>
             ) : (
               <button className="btn primary" onClick={validate} disabled={atom.protons + atom.neutrons + atom.electrons === 0} data-testid="atom-validate">
@@ -164,11 +165,14 @@ function validate() {
   } else {
     store.minigameResult(false, result.feedback);
   }
+  reportChallengeAttempt(result.success);
 }
 
 function next() {
   const { minigame: mg, session } = store.get();
   if (!mg || !session) return;
+  // Défi de la classe : une seule cible, on revient dans l'académie.
+  if (mg.challenge) return store.closeMinigame();
   if (mg.targetIndex + 1 >= mg.config.targets.length) session.completeMinigame(mg.config.id, mg.config.completionXp);
   store.nextTarget();
 }

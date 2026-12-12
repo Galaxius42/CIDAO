@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildTileDefs, renderTileset, renderTilesetNormals, COLUMNS, TILE } from './tileset';
-import { humanSheet, robotSheet, LOOKS, FRAME_W, FRAME_H } from './characters';
+import { humanSheet, robotSheet, LOOKS, CLASSMATE_LOOKS, FRAME_W, FRAME_H } from './characters';
 import { normalMap } from './painter';
 import { characterTemplate, tileIndexMarkdown, tilesetGuide } from './kit';
 import { electron, neutron, pixel, proton, questMarker, softDot, sparkle, talkBubble } from './fx';
@@ -40,6 +40,7 @@ writeFileSync(
 const sheets: [string, ReturnType<typeof robotSheet>][] = [
   ...Object.entries(LOOKS).map(([key, look]) => [key, humanSheet(look)] as [string, ReturnType<typeof robotSheet>]),
   ['npc-becher', robotSheet()],
+  ...CLASSMATE_LOOKS.map((look, i) => [`classmate-${i}`, humanSheet(look)] as [string, ReturnType<typeof robotSheet>]),
 ];
 for (const [key, sheet] of sheets) {
   sheet.save(path.join(ASSETS, 'sprites', `${key}.png`));
