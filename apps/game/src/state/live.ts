@@ -5,7 +5,7 @@
  * - Les positions des camarades, mises à jour 10 fois par seconde, vivent dans `classmates`
  *   (Map mutable lue par la scène World à chaque image, sans re-rendu React).
  */
-import { DIRECTIONS, elementBySymbol, type Direction, type LiveChallenge, type LivePlayer, type ServerMessage } from '@elementa/core';
+import { DIRECTIONS, minigameTargets, type Direction, type LiveChallenge, type LivePlayer, type ServerMessage } from '@elementa/core';
 import { store } from './store';
 
 export interface Classmate {
@@ -235,22 +235,21 @@ export const live = {
   },
 };
 
-/** Intitulé d'un défi, tiré du contenu : la cible (élément ou équation) et le mini-jeu. */
+/** Intitulé d'un défi, tiré du contenu : la cible (élément, équation, flacon…) et le mini-jeu. */
 export function challengeInfo(ch: LiveChallenge): { title: string; minigame: string } | null {
   const mg = store.get().pack?.minigames[ch.minigameId];
   if (!mg) return null;
-  if (mg.type === 'equation-balancer') {
-    const t = mg.targets.find((x) => x.id === ch.target);
-    return t ? { title: t.label, minigame: mg.title } : null;
-  }
-  const el = elementBySymbol(ch.target);
-  return { title: el ? `${el.name} (${el.symbol})` : ch.target, minigame: mg.title };
+  const t = minigameTargets(mg).find((x) => x.key === ch.target);
+  if (!t) return null;
+  // Tests d'ions : on ne dévoile pas l'ion à trouver.
+  const title = mg.type === 'ion-tests' ? mg.targets.find((x) => x.id === ch.target)!.label : t.label;
+  return { title, minigame: mg.title };
 }
 
 /** À appeler après chaque vérification dans un mini-jeu ouvert en mode défi. */
 export function reportChallengeAttempt(success: boolean) {
   const s = store.get();
-  const ch = s.minigame?.challenge ?? s.reaction?.challenge;
+  const ch = s.minigame?.challenge ?? s.reaction?.challenge ?? s.lab?.challenge;
   if (!ch) return;
   ch.attempts++;
   live.sendResult(ch.id, success, ch.attempts);

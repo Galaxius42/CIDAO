@@ -7,7 +7,13 @@ import {
   DialogueRunner,
   EMPTY_ATOM,
   GameSession,
+  isLabConfig,
+  minigameTargets,
+  newLabAnswer,
+  targetIndexOf,
   newSave,
+  type AnswerOf,
+  type LabConfig,
   type AtomBuilderConfig,
   type EquationBalancerConfig,
   type AtomState,
@@ -52,6 +58,19 @@ export interface ReactionState {
   status: 'building' | 'success' | 'error' | 'complete';
 }
 
+/**
+ * Ateliers (états de la matière, tableau périodique, tests d'ions, pH) : un état commun,
+ * la réponse en cours ayant la forme propre à chaque type (voir @elementa/core/labs).
+ */
+export interface LabState<C extends LabConfig = LabConfig> {
+  challenge?: ChallengeRun;
+  config: C;
+  targetIndex: number;
+  answer: AnswerOf<C>;
+  feedback: string[];
+  status: 'building' | 'success' | 'error' | 'complete';
+}
+
 export interface Settings {
   effects: boolean;
   textSpeed: 'slow' | 'normal' | 'fast';
@@ -67,6 +86,7 @@ export interface AppState {
   dialogue: (DialogueView & { npcId: string }) | null;
   minigame: MinigameState | null;
   reaction: ReactionState | null;
+  lab: LabState | null;
   paused: boolean;
   toasts: Toast[];
   area: string | null;
@@ -87,6 +107,7 @@ let state: AppState = {
   dialogue: null,
   minigame: null,
   reaction: null,
+  lab: null,
   paused: false,
   toasts: [],
   area: null,
@@ -141,7 +162,7 @@ export const store = {
     const data = save ?? newSave(pack.manifest.id, pack.manifest.version, pack.manifest.start.map, -1, -1, playerName);
     const session = new GameSession(pack, data);
     unbindSession = bindSessionToasts(session);
-    set({ session, screen: 'playing', dialogue: null, minigame: null, reaction: null, paused: false, toasts: [], revision: state.revision + 1 });
+    set({ session, screen: 'playing', dialogue: null, minigame: null, reaction: null, lab: null, paused: false, toasts: [], revision: state.revision + 1 });
     if (fresh) {
       store.toast('info', `Bienvenue, ${data.player.name} !`, 'Explore l\'académie et parle à la Pr Ionis, au nord du grand hall.');
     }
@@ -152,7 +173,7 @@ export const store = {
     unbindSession?.();
     unbindSession = null;
     runner = null;
-    set({ session: null, screen: 'menu', dialogue: null, minigame: null, reaction: null, paused: false, toasts: [], area: null, prompt: null });
+    set({ session: null, screen: 'menu', dialogue: null, minigame: null, reaction: null, lab: null, paused: false, toasts: [], area: null, prompt: null });
   },
 
   save(silent = true) {
@@ -238,12 +259,20 @@ export const store = {
     if (!config) return;
     const progress = state.session!.minigameProgress(minigameId);
     const run = challenge ? { id: challenge.id, attempts: 0 } : undefined;
+    if (isLabConfig(config)) {
+      const keys = minigameTargets(config).map((t) => t.key);
+      const todo = challenge ? targetIndexOf(config, challenge.target) : keys.findIndex((k) => !progress.completedTargets.includes(k));
+      const targetIndex = todo === -1 ? 0 : todo;
+      const lab: LabState = { challenge: run, config, targetIndex, answer: newLabAnswer(config, targetIndex), feedback: [], status: 'building' };
+      set({ minigame: null, reaction: null, lab });
+      return;
+    }
     if (config.type === 'equation-balancer') {
       const todo = challenge
         ? config.targets.findIndex((t) => t.id === challenge.target)
         : config.targets.findIndex((t) => !progress.completedTargets.includes(t.id));
       const targetIndex = todo === -1 ? 0 : todo;
-      set({ minigame: null, reaction: { challenge: run, config, targetIndex, coefficients: freshCoefficients(config, targetIndex), feedback: [], status: 'building' } });
+      set({ minigame: null, lab: null, reaction: { challenge: run, config, targetIndex, coefficients: freshCoefficients(config, targetIndex), feedback: [], status: 'building' } });
       return;
     }
     const firstTodo = challenge
@@ -251,6 +280,7 @@ export const store = {
       : config.targets.findIndex((t) => !progress.completedTargets.includes(t.symbol));
     set({
       reaction: null,
+      lab: null,
       minigame: {
         challenge: run,
         config,
@@ -304,9 +334,31 @@ export const store = {
     set({ reaction: { ...r, targetIndex: next, coefficients: freshCoefficients(r.config, next), feedback: [], status: 'building' } });
   },
 
+  /** Met à jour la réponse en cours d'un atelier (efface le dernier retour). */
+  setLabAnswer<C extends LabConfig>(answer: AnswerOf<C>) {
+    if (!state.lab) return;
+    set({ lab: { ...state.lab, answer, status: 'building', feedback: [] } as LabState });
+  },
+
+  labResult(success: boolean, feedback: string[]) {
+    if (!state.lab) return;
+    set({ lab: { ...state.lab, status: success ? 'success' : 'error', feedback } });
+  },
+
+  nextLab() {
+    const lab = state.lab;
+    if (!lab) return;
+    const next = lab.targetIndex + 1;
+    if (next >= lab.config.targets.length) {
+      set({ lab: { ...lab, status: 'complete' } });
+      return;
+    }
+    set({ lab: { ...lab, targetIndex: next, answer: newLabAnswer(lab.config, next), feedback: [], status: 'building' } as LabState });
+  },
+
   closeMinigame() {
     lastModalClose = performance.now();
-    set({ minigame: null, reaction: null });
+    set({ minigame: null, reaction: null, lab: null });
     store.save();
   },
 };
@@ -318,7 +370,7 @@ function freshCoefficients(config: EquationBalancerConfig, index: number): numbe
 
 /** Une fenêtre (dialogue ou mini-jeu) bloque-t-elle l'exploration ? */
 export function isModalOpen(s: AppState): boolean {
-  return !!(s.dialogue || s.minigame || s.reaction);
+  return !!(s.dialogue || s.minigame || s.reaction || s.lab);
 }
 
 /** Un mini-jeu demandé pendant un dialogue s'ouvre à la fin de celui-ci. */

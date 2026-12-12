@@ -695,7 +695,15 @@ export class World extends Phaser.Scene {
 
   private syncMinigameScene() {
     const s = store.get();
-    for (const [key, open] of [['AtomLab', !!s.minigame], ['ReactionLab', !!s.reaction]] as const) {
+    const lab = s.lab?.config.type;
+    for (const [key, open] of [
+      ['AtomLab', !!s.minigame],
+      ['ReactionLab', !!s.reaction],
+      ['MatterLab', lab === 'state-changes'],
+      ['PeriodicLab', lab === 'periodic-table'],
+      ['IonLab', lab === 'ion-tests'],
+      ['PhLab', lab === 'ph-scale'],
+    ] as const) {
       const running = this.scene.isActive(key);
       if (open && !running) this.scene.launch(key);
       if (!open && running) this.scene.stop(key);

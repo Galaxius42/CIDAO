@@ -8,6 +8,7 @@ import { Hud } from './ui/Hud';
 import { DialogBox } from './ui/DialogBox';
 import { AtomBuilderPanel } from './ui/AtomBuilderPanel';
 import { ReactionPanel } from './ui/ReactionPanel';
+import { LabPanel } from './ui/labs/LabPanel';
 import { PauseMenu } from './ui/PauseMenu';
 import { Toasts } from './ui/Toasts';
 import { LiveHud } from './ui/LiveHud';
@@ -23,15 +24,16 @@ export function App() {
   }, []);
 
   return (
-    <div className={`app ${s.minigame || s.reaction ? 'minigame-open' : ''} ${s.live ? 'live-on' : ''}`}>
+    <div className={`app ${s.minigame || s.reaction || s.lab ? 'minigame-open' : ''} ${s.live ? 'live-on' : ''}`}>
       {s.pack && <PhaserGame />}
       {s.screen === 'loading' && <LoadingScreen error={s.loadError} />}
       {s.screen === 'menu' && <MainMenu />}
-      {s.screen === 'playing' && !s.minigame && !s.reaction && <Hud />}
-      {s.screen === 'playing' && !s.minigame && !s.reaction && <LiveHud />}
+      {s.screen === 'playing' && !s.minigame && !s.reaction && !s.lab && <Hud />}
+      {s.screen === 'playing' && !s.minigame && !s.reaction && !s.lab && <LiveHud />}
       {s.dialogue && <DialogBox />}
       {s.minigame && <AtomBuilderPanel />}
       {s.reaction && <ReactionPanel />}
+      {s.lab && <LabPanel />}
       {s.paused && <PauseMenu />}
       <Toasts />
     </div>
