@@ -6,13 +6,16 @@ contenu pédagogique sans programmer.
 
 Cette première livraison est une *tranche verticale* jouable : menu principal, Académie des sciences
 explorable (éclairage dynamique, particules, collisions), personnage animé, 3 PNJ, système de dialogues,
-quête principale « L'Éveil de l'Atome », mini-jeu de construction d'atomes, XP et niveaux, sauvegarde de
+quête principale « L'Éveil de l'Atome », mini-jeu de construction d'atomes, seconde quête « Rien ne se perd »
+avec la **balance des réactions** (équilibrage d'équations chimiques, 4e), XP et niveaux, sauvegarde de
 démonstration, et un studio enseignant (tableau de bord sur données fictives, éditeur nodal de dialogues,
-éditeur de mini-jeu, création à partir de modèles).
+éditeurs des mini-jeux, création à partir de modèles).
 
 | Jeu | Banc atomique | Studio enseignant |
 | --- | --- | --- |
 | ![Dialogue avec la Pr Ionis](docs/images/jeu-dialogue.png) | ![Banc atomique](docs/images/banc-atomique.png) | ![Éditeur nodal de dialogues](docs/images/studio-editeur.png) |
+
+![Balance des réactions : la balance s'équilibre quand les atomes se conservent](docs/images/balance-reactions.png)
 
 ## Démarrage rapide
 

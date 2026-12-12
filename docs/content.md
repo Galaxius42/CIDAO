@@ -11,8 +11,10 @@ Le contenu vit dans `content/packs/<pack>/`, jamais dans le code. Un pack est d�
 3. **Modifier un dialogue** : éditeur nodal. Cliquer sur un nœud pour modifier l'orateur·rice, le texte,
    l'humeur, la suite et les choix ; relier deux nœuds en tirant une flèche ; supprimer une flèche avec
    la touche Suppr. **Enregistrer** valide puis crée une nouvelle version.
-4. **Modifier un mini-jeu** : formulaire des atomes cibles (symbole, neutrons acceptés, charge, indice,
-   anecdote, XP).
+4. **Modifier un mini-jeu** :
+   - banc atomique : atomes cibles (symbole, neutrons acceptés, charge, indice, anecdote, XP) ;
+   - balance des réactions : équations en formules brutes (`CH4`, `O2`, `Ca(OH)2`), 1 à 3 réactifs et
+     1 à 3 produits ; le studio affiche la solution attendue ou explique pourquoi l'équation est impossible.
 
 Le jeu charge le contenu à l'ouverture de la page : recharger l'onglet du jeu pour voir les modifications.
 
@@ -24,7 +26,7 @@ Le jeu charge le contenu à l'ouverture de la page : recharger l'onglet du jeu p
 | `npcs.json` | PNJ : sprite, carte, point d'apparition (calque `Spawns`), dialogue, animation d'attente |
 | `quests/*.json` | objectifs séquentiels avec `trigger` (`talk`, `minigame`, `flag`, `zone`) et récompenses |
 | `dialogues/*.json` | points d'entrée conditionnels (`entries`) et nœuds (texte, choix, effets, suite) |
-| `minigames/*.json` | configuration d'un mini-jeu (`atom-builder` pour l'instant) |
+| `minigames/*.json` | configuration d'un mini-jeu : `atom-builder` (banc atomique) ou `equation-balancer` (balance des réactions) |
 | `badges.json` | badges attribuables |
 | `maps/*.tmj` | cartes Tiled (calques `Ground`, `Shade`, `Walls`, `Decor`, `Above`, objets `Spawns`, `Lights`, `Zones`) |
 
@@ -33,6 +35,18 @@ Après toute modification manuelle :
 ```bash
 pnpm content:validate
 ```
+
+### Ordre des quêtes
+
+L'ordre des quêtes dans `pack.json` est l'ordre de progression : quand aucune quête n'est en cours, le HUD
+et le marqueur au-dessus des personnages indiquent la prochaine quête dont toutes les précédentes sont
+terminées. Une quête démarre par un effet `startQuest` dans un dialogue (souvent conditionné par
+`questStatus` de la quête précédente).
+
+### Balance des réactions
+
+Chaque équation est vérifiée à l'enregistrement et par `pnpm content:validate` : formules lisibles
+(éléments 1 à 20), mêmes éléments des deux côtés, solution atteignable avec `maxCoefficient`.
 
 ### Conditions et effets
 

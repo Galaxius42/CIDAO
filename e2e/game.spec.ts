@@ -166,7 +166,9 @@ test('quête principale complète : dialogues, mini-jeu, XP, badge et sauvegarde
   // 4. Rapport à la Pr Ionis (avec une mauvaise réponse d'abord)
   await talkTo(page, 'professeure-ionis');
   await readDialogue(page, ['neutrons', 'protons']);
-  await expect(page.getByTestId('hud-quest')).toContainText('Quête terminée');
+  await expect(page.locator('.toast').filter({ hasText: 'Quête terminée' }).first()).toBeVisible();
+  // Le HUD propose ensuite la quête suivante
+  await expect(page.getByTestId('hud-quest')).toContainText('Rien ne se perd');
 
   const state = (await api(page, (a) => a.state()))!;
   expect(state.quests['eveil-atome']!.status).toBe('completed');
@@ -186,5 +188,96 @@ test('quête principale complète : dialogues, mini-jeu, XP, badge et sauvegarde
   await expect(page.getByTestId('menu-continue')).toContainText('Inès');
   await page.getByTestId('menu-continue').click();
   await expect(page.getByTestId('hud-level')).toHaveText('Niv. 3');
-  await expect(page.getByTestId('hud-quest')).toContainText('Quête terminée');
+  await expect(page.getByTestId('hud-quest')).toContainText('Rien ne se perd');
+});
+
+test('quête 2 « Rien ne se perd » : balance des réactions', async ({ page }) => {
+  // Partie sauvegardée juste après la quête principale (évite de la rejouer)
+  await page.goto('/');
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem(
+      'elementa:save:demo',
+      JSON.stringify({
+        schemaVersion: 1, packId: 'academie-elementa', packVersion: '1.1.0', savedAt: new Date().toISOString(), playTimeSec: 600,
+        player: { name: 'Noé', map: 'academie', x: 352, y: 400, facing: 'up' },
+        xp: 350, flags: ['becher-rencontre'], badges: ['atomiste-debutant'],
+        quests: { 'eveil-atome': { status: 'completed', completedObjectives: ['reviser-bibliotheque', 'rejoindre-labo', 'construire-atomes', 'rapport-ionis'] } },
+        minigames: { 'atomes-fondamentaux': { completedTargets: ['He', 'C', 'O'], attempts: 4, completed: true } },
+      }),
+    );
+  });
+  await page.reload();
+  await page.getByTestId('menu-continue').click();
+  await page.waitForFunction(() => (window as unknown as { __ELEMENTA__?: { player: () => unknown } }).__ELEMENTA__?.player());
+  await expect(page.getByTestId('hud-quest')).toContainText('Rien ne se perd');
+
+  await talkTo(page, 'professeure-ionis');
+  await readDialogue(page, ['prêt']);
+  await expect(page.getByTestId('quest-objective')).toContainText('balance de Bécher');
+
+  await talkTo(page, 'becher');
+  await readDialogue(page, ['Lancer la balance']);
+  const panel = page.getByTestId('reaction-panel');
+  await expect(panel).toBeVisible();
+  const add = async (i: number, n = 1) => {
+    for (let k = 0; k < n; k++) await page.getByTestId(`add-coef-${i}`).click();
+  };
+  const remove = async (i: number) => page.getByTestId(`remove-coef-${i}`).click();
+
+  // 1. Carbone : déjà équilibrée, mais pas avec des coefficients doublés
+  await expect(page.getByTestId('reaction-target')).toHaveText('Combustion du carbone');
+  for (const i of [0, 1, 2]) await add(i);
+  await page.getByTestId('reaction-validate').click();
+  await expect(page.getByTestId('reaction-feedback')).toContainText('divise-les tous par 2');
+  for (const i of [0, 1, 2]) await remove(i);
+  await page.getByTestId('reaction-validate').click();
+  await expect(page.getByTestId('reaction-feedback')).toContainText('Équation équilibrée');
+  await page.getByTestId('reaction-next').click();
+
+  // 2. Eau : une erreur d'abord, le tableau des atomes guide
+  await expect(page.getByTestId('reaction-target')).toHaveText("Formation de l'eau");
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('reaction-feedback')).toContainText('Atomes O (oxygène) : 2 dans les réactifs, 1 dans les produits');
+  await expect(page.getByTestId('count-O')).toHaveClass(/diff/);
+  await add(2); // 2 H2O
+  await expect(page.getByTestId('count-H')).toHaveClass(/diff/);
+  await add(0); // 2 H2
+  await expect(page.getByTestId('count-H')).toHaveClass(/equal/);
+  await expect(page.getByTestId('reaction-equation')).toContainText('2H₂+1O₂→2H₂O');
+  await page.waitForTimeout(1200); // laisse la balance se stabiliser
+  await page.screenshot({ path: `${SHOTS}/05-balance-reactions.png` });
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('reaction-feedback')).toContainText('Équation équilibrée');
+  await page.keyboard.press('Enter');
+
+  // 3. Méthane : CH4 + 2 O2 → CO2 + 2 H2O
+  await expect(page.getByTestId('reaction-target')).toHaveText('Combustion du méthane');
+  await add(1);
+  await add(3);
+  await page.getByTestId('reaction-validate').click();
+  await expect(page.getByTestId('reaction-feedback')).toContainText('gaz naturel');
+  await page.getByTestId('reaction-next').click();
+
+  // 4. Aluminium : 4 Al + 3 O2 → 2 Al2O3
+  await add(0, 3);
+  await add(1, 2);
+  await add(2, 1);
+  await page.getByTestId('reaction-validate').click();
+  await expect(page.getByTestId('reaction-feedback')).toContainText('feux d');
+  await page.getByTestId('reaction-next').click();
+  await expect(page.getByTestId('reaction-complete')).toBeVisible();
+  await page.getByTestId('reaction-close').click();
+  await expect(panel).toBeHidden();
+  await expect(page.getByTestId('quest-objective')).toContainText('se conserve');
+
+  // 5. Rapport : ce qui se conserve (une mauvaise réponse d'abord)
+  await talkTo(page, 'professeure-ionis');
+  await readDialogue(page, ['molécules', 'atomes']);
+  const state = (await api(page, (a) => a.state()))!;
+  expect(state.quests['equilibre-reactions']!.status).toBe('completed');
+  expect(state.badges).toContain('lavoisier-en-herbe');
+  // 350 + 20 + 30 + 40 + 50 (équations) + 60 (fin du mini-jeu) + 120 (quête)
+  expect(state.xp).toBe(670);
+  await expect(page.getByTestId('hud-level')).toHaveText('Niv. 4');
 });

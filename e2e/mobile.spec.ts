@@ -137,5 +137,48 @@ for (const [label, device] of [
       await expect(page.getByTestId('pause-menu')).toBeVisible();
       await expectInViewport(page, page.getByTestId('pause-save'));
     });
+
+    test('balance des réactions au toucher', async ({ page }) => {
+      // Partie où la quête « Rien ne se perd » vient d'être confiée
+      await page.goto('/');
+      await page.evaluate(() => {
+        localStorage.clear();
+        localStorage.setItem(
+          'elementa:save:demo',
+          JSON.stringify({
+            schemaVersion: 1, packId: 'academie-elementa', packVersion: '1.1.0', savedAt: new Date().toISOString(), playTimeSec: 600,
+            player: { name: 'Noé', map: 'academie', x: 352, y: 400, facing: 'up' },
+            xp: 350, flags: ['becher-rencontre'], badges: ['atomiste-debutant'],
+            quests: {
+              'eveil-atome': { status: 'completed', completedObjectives: ['reviser-bibliotheque', 'rejoindre-labo', 'construire-atomes', 'rapport-ionis'] },
+              'equilibre-reactions': { status: 'active', completedObjectives: [] },
+            },
+            minigames: {},
+          }),
+        );
+      });
+      await page.reload();
+      await page.getByTestId('menu-continue').tap();
+      await page.waitForFunction(() => (window as unknown as { __ELEMENTA__?: { player: () => unknown } }).__ELEMENTA__?.player());
+      await talkTo(page, 'becher');
+      await readDialogue(page, ['Lancer la balance']);
+      await expect(page.getByTestId('reaction-panel')).toBeVisible();
+      const tapIn = async (id: string) => {
+        const el = page.getByTestId(id);
+        await el.scrollIntoViewIfNeeded();
+        await expectInViewport(page, el);
+        await el.tap();
+      };
+      await tapIn('reaction-validate');
+      await tapIn('reaction-next');
+      await expect(page.getByTestId('reaction-target')).toHaveText("Formation de l'eau");
+      await tapIn('add-coef-0');
+      await tapIn('add-coef-2');
+      await expect(page.getByTestId('count-H')).toHaveClass(/equal/);
+      await page.waitForTimeout(1200);
+      await page.screenshot({ path: `${SHOTS}/23-mobile-${label}-balance.png` });
+      await tapIn('reaction-validate');
+      await expect(page.getByTestId('reaction-feedback')).toContainText('Équation équilibrée');
+    });
   });
 }

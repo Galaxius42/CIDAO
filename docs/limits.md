@@ -2,8 +2,8 @@
 
 ## Périmètre volontairement réduit (première livraison)
 
-- **Un seul pack, une seule carte** (l'Académie), une quête principale, un type de mini-jeu
-  (construction d'atomes). Le programme complet n'est pas couvert.
+- **Un seul pack, une seule carte** (l'Académie), deux quêtes, deux types de mini-jeux
+  (construction d'atomes, équilibrage d'équations). Le programme complet n'est pas couvert.
 - **Pas de multijoueur**, pas de comptes : un seul emplacement de sauvegarde de démonstration (`demo`),
   stocké dans le navigateur et copié sur le serveur.
 - **Pas d'authentification** sur le studio ni sur l'API d'écriture du contenu : à ajouter avant toute
@@ -20,6 +20,8 @@
 - Le moteur de dialogues ne gère pas encore de variables (nom du joueur dans le texte, compteurs).
 - Mini-jeu : modèle de Bohr simplifié (couches K, L, M ; Z ≤ 20), conforme au collège / seconde, pas
   au-delà (pas de sous-couches s/p/d).
+- Balance des réactions : éléments 1 à 20 seulement, 3 réactifs et 3 produits au plus, pas d'ions ni
+  d'états physiques (s, l, g, aq) ; la masse affichée par la balance utilise A = Z + N (masses approchées).
 - Les quêtes ont des objectifs séquentiels uniquement (pas d'objectifs parallèles ni de branches).
 - Art généré par code : soigné mais de niveau prototype ; il est conçu pour être remplacé fichier par
   fichier par un·e artiste.
@@ -33,7 +35,7 @@
 
 1. Authentification et rattachement des sauvegardes aux élèves → tableau de bord réel.
 2. Brouillons / publication du contenu, historique consultable dans le studio (git).
-3. Nouveaux mini-jeux : équilibrage d'équations, tableau périodique, molécules (ketcher, cf.
+3. Nouveaux mini-jeux : tableau périodique, ions et équations ioniques, molécules (ketcher, cf.
    `reused-components.md`).
 4. Éditeur de quêtes nodal (React Flow) et prévisualisation du dialogue dans le studio.
 5. Nouvelles zones et cartes, art final.

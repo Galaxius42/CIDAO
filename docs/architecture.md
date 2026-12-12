@@ -46,6 +46,9 @@ Aucune dépendance à Phaser, React ou Node : seulement `zod`. Testé avec Vites
   effets (`startQuest`, `completeObjective`, `giveXp`, `setFlag`, `openMinigame`, `giveBadge`).
 - `atom.ts` + `elements.ts` : modèle de Bohr simplifié (K2, L8, M8) conforme aux programmes du collège et
   de seconde, notation des ions, retours pédagogiques en français.
+- `equation.ts` : lecture des formules brutes (`Ca(OH)2`), comptage des atomes de chaque côté, masses
+  molaires approchées, vérification d'une proposition (atomes conservés, plus petits coefficients) avec
+  retours en français, recherche de la solution (sert aussi à valider le contenu et à l'aperçu du studio).
 - `xp.ts` : courbe `50·L·(L−1)` et titres de niveau. `save.ts` : format de sauvegarde versionné.
 - `pack.ts` : chargement d'un pack + vérification des références croisées (PNJ → dialogue, quête →
   mini-jeu, objectifs, badges…).
@@ -73,7 +76,8 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
 - Bibliothèque de contenu, création à partir de modèles (`content/templates`, champs à remplir, sans code).
 - Éditeur nodal de dialogues (React Flow) : nœuds = répliques, arêtes = `next` / choix ; validation zod
   locale avant envoi, puis validation serveur. Les positions des nœuds sont stockées dans `editor`.
-- Éditeur du banc atomique (formulaire).
+- Éditeurs des mini-jeux (formulaires) : banc atomique, et balance des réactions avec aperçu de la
+  solution calculée à chaque frappe (une équation impossible est signalée avant l'enregistrement).
 
 ## `apps/server`
 

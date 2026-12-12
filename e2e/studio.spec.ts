@@ -17,7 +17,7 @@ test('tableau de bord enseignant avec données fictives', async ({ page }) => {
 
 test('éditeur nodal : modifier une réplique et enregistrer une nouvelle version', async ({ page, request }) => {
   await page.goto('/#/content');
-  await expect(page.getByTestId('pack-version')).toHaveText('v1.0.0');
+  await expect(page.getByTestId('pack-version')).toHaveText('v1.1.0');
   await page.getByTestId('edit-dialogue-leo').click();
   const flow = page.getByTestId('flow');
   await expect(flow.locator('.react-flow__node')).toHaveCount(9);
@@ -34,7 +34,7 @@ test('éditeur nodal : modifier une réplique et enregistrer une nouvelle versio
   // Le contenu servi par l'API a bien changé et le pack est versionné.
   const pack = await (await request.get('/api/packs/academie-elementa')).json();
   expect(pack.dialogues.leo.nodes.avant.text).toContain('elle a une mission pour toi');
-  expect(pack.manifest.version).toBe('1.0.1');
+  expect(pack.manifest.version).toBe('1.1.1');
 });
 
 test('création sans programmation à partir d’un modèle', async ({ page }) => {
@@ -49,4 +49,35 @@ test('création sans programmation à partir d’un modèle', async ({ page }) =
   await expect(page).toHaveURL(/#\/dialogue\/quiz-azote$/);
   await expect(page.getByTestId('flow').locator('.react-flow__node')).toHaveCount(3);
   await expect(page.getByTestId('flow')).toContainText("Combien de protons possède un atome d'azote ?");
+});
+
+test('balance des réactions : ajouter une équation avec aperçu de la solution', async ({ page }) => {
+  await page.goto('/#/content');
+  await page.getByTestId('edit-minigame-balance-reactions').click();
+  await expect(page.getByRole('heading', { name: 'Balance des réactions' })).toBeVisible();
+  // L'aperçu calcule la solution de chaque équation
+  await expect(page.getByTestId('equation-preview-2')).toContainText('CH₄ + 2O₂ → CO₂ + 2H₂O');
+
+  await page.getByTestId('add-equation').click();
+  await page.getByLabel('Nom de la transformation').nth(4).fill("Synthèse de l'ammoniac");
+  await page.getByTestId('formula-4-reactants-0').fill('Xy2');
+  await expect(page.getByTestId('equation-preview-4')).toBeHidden();
+  await page.getByTestId('formula-4-products-0').fill('NH3');
+  await expect(page.getByTestId('equation-preview-4')).toContainText('inconnu');
+  await page.getByTestId('formula-4-reactants-0').fill('N2');
+  await page.getByRole('button', { name: 'Ajouter un réactif' }).nth(4).click();
+  await page.getByTestId('formula-4-reactants-1').fill('H2');
+  await expect(page.getByTestId('equation-preview-4')).toContainText('N₂ + 3H₂ → 2NH₃');
+  const names = page.getByLabel('Nom', { exact: true });
+  await names.nth(13).fill('diazote');
+  await names.nth(14).fill('dihydrogène');
+  await names.nth(15).fill('ammoniac');
+  await page.screenshot({ path: 'test-results/screens/12-studio-balance.png', fullPage: true });
+
+  await page.getByTestId('save-minigame').click();
+  await expect(page.getByTestId('minigame-saved')).toContainText('1.0.1');
+  const pack = await (await page.request.get('/api/packs/academie-elementa')).json();
+  const added = pack.minigames['balance-reactions'].targets[4];
+  expect(added.id).toBe('synthese-de-l-ammoniac');
+  expect(added.reactants.map((s: { formula: string }) => s.formula)).toEqual(['N2', 'H2']);
 });
