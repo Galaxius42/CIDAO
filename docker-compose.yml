@@ -1,0 +1,43 @@
+# ELEMENTA — pile complète : PostgreSQL + API + Caddy (jeu, studio, contenu).
+#   docker compose up --build        puis http://localhost
+#   docker compose exec server pnpm --filter @elementa/server db:seed   (données fictives)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: elementa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-elementa}
+      POSTGRES_DB: elementa
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U elementa"]
+      interval: 5s
+      retries: 10
+
+  server:
+    build: { context: ., target: server }
+    environment:
+      DATABASE_URL: postgresql://elementa:${POSTGRES_PASSWORD:-elementa}@db:5432/elementa
+      CONTENT_DIR: /app/content
+    volumes:
+      - ./content:/app/content
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build: { context: ., target: web }
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./content:/srv/content:ro
+      - caddy-data:/data
+    depends_on:
+      - server
+
+volumes:
+  db-data:
+  caddy-data:
