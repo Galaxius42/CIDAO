@@ -16,7 +16,7 @@ const meta = JSON.parse(readFileSync(path.join(PACK, 'tilesets/academie.tiles.js
   tileHeight: number;
   columns: number;
   count: number;
-  tiles: Record<string, { index: number; collides: boolean }>;
+  tiles: Record<string, { index: number; collides: boolean; animation?: { index: number; duration: number }[] }>;
 };
 
 const W = 44;
@@ -53,14 +53,24 @@ const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
 /* ------------------------------- sols ------------------------------- */
 // Cour extérieure
-fill('Ground', 0, 0, W - 1, H - 1, () => (rand() < 0.08 ? 'grass-flowers' : rand() < 0.5 ? 'grass-1' : 'grass-2'));
-fill('Ground', 16, 28, 27, 35, () => (rand() < 0.5 ? 'paving' : 'paving-2'));
-fill('Ground', 20, 27, 23, H - 1, () => (rand() < 0.5 ? 'paving' : 'paving-2'));
+/** Tire une variante pondérée : [[nom, poids], …]. */
+const pick = (choices: [string, number][]) => () => {
+  const total = choices.reduce((s, [, w]) => s + w, 0);
+  let t = rand() * total;
+  for (const [name, w] of choices) if ((t -= w) < 0) return name;
+  return choices[0]![0];
+};
+const grassMix = pick([['grass-1', 44], ['grass-2', 44], ['grass-flowers', 7], ['grass-pebbles', 3], ['grass-clover', 4]]);
+const pavingMix = pick([['paving', 44], ['paving-2', 44], ['paving-moss', 6], ['paving-cracked', 5]]);
+fill('Ground', 0, 0, W - 1, H - 1, grassMix);
+fill('Ground', 16, 28, 27, 35, pavingMix);
+fill('Ground', 20, 27, 23, H - 1, pavingMix);
 // Intérieurs
-fill('Ground', 1, 1, 13, 23, (x, y) => ((x + y) % 3 ? 'wood-1' : 'wood-2'));
-fill('Ground', 15, 1, 28, 8, (x, y) => ((x + y) % 3 ? 'wood-1' : 'wood-2'));
-fill('Ground', 15, 10, 28, 24, (x, y) => ((x + y) % 2 ? 'marble-a' : 'marble-b'));
-fill('Ground', 30, 1, 42, 23, (x, y) => ((x * 3 + y) % 5 ? 'lab-floor' : 'lab-floor-2'));
+const wood = (x: number, y: number) => ((x * 7 + y * 13) % 23 === 0 ? 'wood-knot' : (x + y) % 3 ? 'wood-1' : 'wood-2');
+fill('Ground', 1, 1, 13, 23, wood);
+fill('Ground', 15, 1, 28, 8, wood);
+fill('Ground', 15, 10, 28, 24, (x, y) => ((x - 15) % 4 === 1 && (y - 10) % 4 === 1 && (x < 20 || x > 23) ? 'marble-inlay' : (x + y) % 2 ? 'marble-a' : 'marble-b'));
+fill('Ground', 30, 1, 42, 23, (x, y) => (x === 36 && y === 17 ? 'lab-floor-drain' : (x * 3 + y) % 5 ? 'lab-floor' : 'lab-floor-2'));
 // Tapis : allée centrale et tapis du bureau
 const carpet = (x0: number, y0: number, x1: number, y1: number, openTop = false, openBottom = false) =>
   fill('Ground', x0, y0, x1, y1, (x, y) => {
@@ -244,14 +254,21 @@ const lights = [
   light('porche', 22, 26, '#ffcf87', 90, 1.2),
 ];
 
-const zone = (name: string, title: string, tx: number, ty: number, tw: number, th: number) =>
-  rect(name, 'zone', tx, ty, tw, th, [{ name: 'title', type: 'string', value: title }]);
+/** Étalonnage d'ambiance : teinte multipliée, saturation (−1…1) et luminosité, appliqués par la caméra. */
+type Grade = { tint: string; saturation: number; brightness: number };
+const zone = (name: string, title: string, tx: number, ty: number, tw: number, th: number, g: Grade) =>
+  rect(name, 'zone', tx, ty, tw, th, [
+    { name: 'title', type: 'string', value: title },
+    { name: 'grade-tint', type: 'color', value: g.tint },
+    { name: 'grade-saturation', type: 'float', value: g.saturation },
+    { name: 'grade-brightness', type: 'float', value: g.brightness },
+  ]);
 const zones = [
-  zone('bibliotheque', 'Bibliothèque', 1, 1, 13, 23),
-  zone('bureau', 'Bureau de la Pr Ionis', 15, 1, 14, 8),
-  zone('grand-hall', 'Grand hall', 15, 10, 14, 15),
-  zone('laboratoire', 'Laboratoire', 30, 1, 13, 23),
-  zone('cour', "Cour de l'académie", 0, 27, 44, 13),
+  zone('bibliotheque', 'Bibliothèque', 1, 1, 13, 23, { tint: '#fff2e0', saturation: 0.08, brightness: 1.04 }),
+  zone('bureau', 'Bureau de la Pr Ionis', 15, 1, 14, 8, { tint: '#fff5e8', saturation: 0.05, brightness: 1.04 }),
+  zone('grand-hall', 'Grand hall', 15, 10, 14, 15, { tint: '#fff8f0', saturation: 0.04, brightness: 0.98 }),
+  zone('laboratoire', 'Laboratoire', 30, 1, 13, 23, { tint: '#eef7ff', saturation: 0.12, brightness: 1.05 }),
+  zone('cour', "Cour de l'académie", 0, 27, 44, 13, { tint: '#fff6ea', saturation: 0.1, brightness: 1.04 }),
 ];
 
 /* ------------------------------ export ------------------------------ */
@@ -302,8 +319,13 @@ const map = {
       margin: 0,
       spacing: 0,
       tiles: Object.values(meta.tiles)
-        .filter((t) => t.collides)
-        .map((t) => ({ id: t.index, properties: [{ name: 'collides', type: 'bool', value: true }] })),
+        .filter((t) => t.collides || t.animation)
+        .map((t) => ({
+          id: t.index,
+          ...(t.collides ? { properties: [{ name: 'collides', type: 'bool', value: true }] } : {}),
+          // Animation au format Tiled : jouée par le moteur (World.animateTiles).
+          ...(t.animation ? { animation: t.animation.map((f) => ({ tileid: f.index, duration: f.duration })) } : {}),
+        })),
     },
   ],
 };

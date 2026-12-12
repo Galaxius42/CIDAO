@@ -3,7 +3,7 @@
  * Chaque tuile a un nom stable ; le générateur de carte s'y réfère par nom,
  * jamais par index, pour que l'ordre puisse évoluer sans casser les cartes.
  */
-import { Canvas, mix, rng } from './painter';
+import { Canvas, mix, normalMap, rng } from './painter';
 
 export const TILE = 16;
 export const COLUMNS = 8;
@@ -12,6 +12,10 @@ export interface TileDef {
   name: string;
   collides?: boolean;
   draw: (c: Canvas, r: () => number) => void;
+  /** Animation Tiled : noms des tuiles-frames (la première est la tuile elle-même) et durée par frame. */
+  animation?: { frames: string[]; ms: number };
+  /** Objet multi-tuiles : dessin complet et position de la tuile, pour calculer la normal map sans couture. */
+  group?: { canvas: Canvas; tx: number; ty: number };
 }
 
 const P = {
@@ -124,6 +128,30 @@ function marble(c: Canvas, r: () => number, dark: boolean) {
   c.vline(0, 0, 16, mix(base, '#ffffff', 0.2));
   c.hline(0, 15, 16, mix(base, '#000000', 0.12));
   c.vline(15, 0, 16, mix(base, '#000000', 0.08));
+}
+
+function pebbles(c: Canvas, r: () => number) {
+  for (let i = 0; i < 4; i++) {
+    const x = 2 + r() * 12;
+    const y = 2 + r() * 12;
+    c.ellipse(x, y, 1.4, 1, P.stoneDark).px(x - 1, y - 1, P.stoneLight);
+  }
+}
+
+function clover(c: Canvas, r: () => number) {
+  for (let i = 0; i < 3; i++) {
+    const x = 3 + Math.floor(r() * 10);
+    const y = 3 + Math.floor(r() * 10);
+    c.px(x, y, P.leafLight).px(x + 1, y, P.leaf).px(x, y + 1, P.leaf).px(x + 1, y + 1, P.leafLight);
+  }
+}
+
+function crack(c: Canvas, r: () => number) {
+  let x = 2 + Math.floor(r() * 4);
+  for (let y = 1; y < 15; y++) {
+    x += Math.floor(r() * 3) - 1;
+    c.px(Math.max(0, Math.min(15, x)), y, '#5e5242', 200);
+  }
 }
 
 function labFloor(c: Canvas, r: () => number) {
@@ -346,17 +374,18 @@ function bookshelf(part: 'top' | 'bottom') {
   };
 }
 
-function multi(names: string[][], draw: (c: Canvas, r: () => number) => void, opts: { collides?: (name: string) => boolean; outline?: boolean } = {}): TileDef[] {
+function multi(names: string[][], draw: (c: Canvas, r: () => number) => void, opts: { collides?: (name: string) => boolean; outline?: boolean; seed?: number } = {}): TileDef[] {
   const h = names.length;
   const w = names[0]!.length;
   const big = new Canvas(w * TILE, h * TILE);
-  draw(big, rng(names.flat().join('').length * 977));
+  draw(big, rng(opts.seed ?? names.flat().join('').length * 977));
   if (opts.outline !== false) big.outline(P.outline);
   const defs: TileDef[] = [];
   names.forEach((row, ty) =>
     row.forEach((name, tx) => {
       defs.push({
         name,
+        group: { canvas: big, tx, ty },
         collides: opts.collides ? opts.collides(name) : true,
         draw: (c) => {
           for (let y = 0; y < TILE; y++)
@@ -369,6 +398,31 @@ function multi(names: string[][], draw: (c: Canvas, r: () => number) => void, op
     }),
   );
   return defs;
+}
+
+/**
+ * Objet multi-tuiles animé : `frames` dessins successifs. La frame 0 garde les noms donnés
+ * (référencés par la carte) ; les suivantes sont suffixées `~1`, `~2`… et ne servent qu'à l'animation.
+ */
+function animatedMulti(
+  names: string[][],
+  frames: number,
+  ms: number,
+  draw: (c: Canvas, r: () => number, frame: number) => void,
+  opts: { collides?: (name: string) => boolean } = {},
+): TileDef[] {
+  const seed = names.flat().join('').length * 977;
+  const sets = Array.from({ length: frames }, (_, f) =>
+    multi(
+      names.map((row) => row.map((n) => (f ? `${n}~${f}` : n))),
+      (c, r) => draw(c, r, f),
+      { ...opts, seed },
+    ),
+  );
+  sets[0]!.forEach((def, i) => {
+    def.animation = { frames: sets.map((set) => set[i]!.name), ms };
+  });
+  return sets.flat();
 }
 
 /** Tuile d'objet unique avec contour automatique. */
@@ -487,8 +541,11 @@ export function buildTileDefs(): TileDef[] {
       c.rect(2, 27, 12, 3, P.marbleA).hline(2, 29, 12, P.marbleVein).rect(3, 26, 10, 1, P.marbleB);
       c.ellipse(8, 31, 6, 1.2, '#000000', 60);
     }, { collides: (n) => n === 'column-bottom' }),
-    ...multi([['lamp-top'], ['lamp-bottom']], (c) => {
-      c.rect(5, 2, 6, 7, '#2e2a3a').rect(6, 3, 4, 5, '#ffe9a8').rect(7, 4, 2, 3, '#fff8dc');
+    ...animatedMulti([['lamp-top'], ['lamp-bottom']], 3, 180, (c, _r, f) => {
+      // Flamme qui vacille : trois intensités de verre.
+      const glass = ['#ffe9a8', '#ffdf8a', '#fff1c4'][f]!;
+      const core = ['#fff8dc', '#ffeeb0', '#ffffff'][f]!;
+      c.rect(5, 2, 6, 7, '#2e2a3a').rect(6, 3, 4, 5, glass).rect(7, 4 + (f === 1 ? 1 : 0), 2, 3 - (f === 1 ? 1 : 0), core);
       c.rect(4, 1, 8, 2, '#2e2a3a').px(7, 0, '#2e2a3a').px(8, 0, '#2e2a3a');
       c.rect(7, 9, 2, 20, '#2e2a3a').vline(7, 9, 20, '#4a4558');
       c.rect(5, 28, 6, 3, '#2e2a3a');
@@ -502,17 +559,32 @@ export function buildTileDefs(): TileDef[] {
       c.speckle(2, 2, 28, 22, P.leafDark, 0.12, r);
       c.speckle(4, 2, 18, 12, P.leafLight, 0.08, r);
     }, { collides: (n) => n === 'tree-bl' || n === 'tree-br' }),
-    ...multi([0, 1, 2].map((y) => [0, 1, 2, 3].map((x) => `fountain-${x}-${y}`)), (c, r) => {
+    ...animatedMulti([0, 1, 2].map((y) => [0, 1, 2, 3].map((x) => `fountain-${x}-${y}`)), 4, 220, (c, _r, f) => {
       c.ellipse(32, 26, 30, 18, P.stoneDark);
       c.ellipse(32, 24, 30, 18, P.stone);
       c.ellipse(32, 24, 26, 14, P.stoneLight);
       c.ellipse(32, 25, 24, 12, '#2d7fb0');
       c.ellipse(32, 24, 23, 11, P.water);
-      c.speckle(10, 14, 44, 20, P.waterLight, 0.04, r);
+      // Ondes concentriques qui s'élargissent d'une frame à l'autre.
+      for (const k of [0, 1]) {
+        const rad = 3.5 + ((f + k * 2) % 4) * 1.7;
+        for (let a = 0; a < 64; a++) {
+          const t = (a / 64) * Math.PI * 2;
+          if ((a + f * 3) % 4 === 0) continue;
+          c.px(32 + Math.cos(t) * rad * 2.1, 24.5 + Math.sin(t) * rad, P.waterLight, 190 - rad * 12);
+        }
+      }
+      const sparkle = rng(40 + f * 13);
+      c.speckle(10, 14, 44, 20, P.waterLight, 0.03, sparkle);
       c.ellipse(32, 26, 6, 4, P.stoneDark).ellipse(32, 24, 5, 3, P.stone);
       c.rect(30, 10, 4, 14, P.stoneLight).vline(30, 10, 14, '#f0e6cf');
       c.ellipse(32, 10, 7, 2.5, P.stone).ellipse(32, 9.5, 6, 1.8, P.water);
-      c.circle(32, 6, 1.6, P.waterLight);
+      // Jet d'eau : gouttes qui retombent.
+      c.circle(32, 6 - (f % 2) * 0.5, 1.6, P.waterLight);
+      for (const side of [-1, 1]) {
+        const dx = 3 + f;
+        c.px(32 + side * dx, 7 + f * 0.7, P.waterLight).px(32 + side * (dx - 1), 6 + f * 0.5, P.glassLight, 200);
+      }
     }),
     ...multi([['bench-l', 'bench-r']], (c) => {
       c.rect(1, 6, 30, 3, P.woodLight).rect(1, 9, 30, 2, P.wood).rect(1, 3, 30, 2, P.woodLight).hline(1, 3, 30, '#d1a272');
@@ -545,24 +617,58 @@ export function buildTileDefs(): TileDef[] {
         }
       }
     }),
-    ...multi([['station-tl', 'station-tr'], ['station-bl', 'station-br']], (c) => {
+    ...animatedMulti([['station-tl', 'station-tr'], ['station-bl', 'station-br']], 4, 200, (c, _r, f) => {
       c.rect(2, 14, 28, 17, P.metalDark).rect(3, 15, 26, 13, P.metal).hline(3, 15, 26, P.metalLight);
       c.rect(6, 19, 20, 6, '#1d2a3a').rect(7, 20, 18, 4, '#163447');
-      c.hline(8, 21, 6, P.cyan).hline(16, 22, 7, P.violet).px(9, 23, '#9cff6b');
+      // Écran : courbe qui défile.
+      for (let x = 0; x < 16; x++) c.px(8 + x, 21.5 + Math.sin((x + f * 4) * 0.8) * 1.2, x % 2 ? P.cyan : P.violet, 230);
+      c.px(9 + ((f * 5) % 15), 23, '#9cff6b');
       c.rect(4, 28, 4, 3, '#2e3442').rect(24, 28, 4, 3, '#2e3442');
       c.ellipse(16, 13, 10, 3, '#2e3442').ellipse(16, 12, 9, 2.4, '#3d4a5e');
-      c.ellipse(16, 12, 6, 1.4, P.cyan, 200);
+      c.ellipse(16, 12, 6, 1.4, P.cyan, 170 + f * 20);
       c.circle(16, 6, 2, '#ffe36b');
       for (let a = 0; a < 40; a++) {
         const t = (a / 40) * Math.PI * 2;
         c.px(16 + Math.cos(t) * 7, 6 + Math.sin(t) * 2.5, P.cyan, 220);
         c.px(16 + Math.cos(t) * 2.5, 6 + Math.sin(t) * 5, P.violet, 220);
       }
-      c.circle(23, 6, 1, '#ffffff').circle(14.5, 1.5, 1, '#ffffff');
+      // Électrons en orbite (un quart de tour par frame).
+      const t1 = (f / 4) * Math.PI * 2;
+      const t2 = t1 + Math.PI * 0.6;
+      c.circle(16 + Math.cos(t1) * 7, 6 + Math.sin(t1) * 2.5, 1, '#ffffff');
+      c.circle(16 + Math.cos(t2) * 2.5, 6 + Math.sin(t2) * 5, 1, '#ffffff');
     }),
   );
 
+  // Variantes de sol (ajoutées en fin de planche : les index existants ne bougent pas).
+  defs.push(
+    { name: 'grass-pebbles', draw: (c, r) => { grass(c, r); pebbles(c, r); } },
+    { name: 'grass-clover', draw: (c, r) => { grass(c, r); clover(c, r); } },
+    { name: 'paving-moss', draw: (c, r) => { paving(c, r); c.speckle(0, 0, 16, 16, P.grassDark, 0.05, r, 200); c.hline(0, 5, 16, P.grassDark, 120); } },
+    { name: 'paving-cracked', draw: (c, r) => { paving(c, r); crack(c, r); } },
+    { name: 'wood-knot', draw: (c, r) => { woodFloor(c, r, 2); c.ellipse(5 + r() * 6, 6, 1.5, 1, P.woodLine, 200); } },
+    { name: 'marble-inlay', draw: (c, r) => { marble(c, r, false); c.rect(6, 6, 4, 4, P.gold, 150).rect(7, 7, 2, 2, P.goldDark, 160); } },
+    { name: 'lab-floor-drain', draw: (c, r) => { labFloor(c, r); c.circle(8, 8, 3, P.metalDark).circle(8, 8, 2, '#3a4252'); for (let k = -1; k <= 1; k++) c.hline(6, 8 + k, 5, P.metal, 160); } },
+  );
+
   return defs;
+}
+
+/**
+ * Normal map de la planche : les sols bouclent dans leur tuile (raccord sans couture),
+ * les objets multi-tuiles sont calculés sur leur dessin complet puis découpés.
+ */
+export function renderTilesetNormals(defs: TileDef[], tileset: Canvas): Canvas {
+  const out = normalMap(tileset, TILE, TILE);
+  const cache = new Map<Canvas, Canvas>();
+  defs.forEach((def, i) => {
+    if (!def.group) return;
+    const { canvas, tx, ty } = def.group;
+    let n = cache.get(canvas);
+    if (!n) cache.set(canvas, (n = normalMap(canvas, canvas.width, canvas.height)));
+    out.blit(n, tx * TILE, ty * TILE, TILE, TILE, (i % COLUMNS) * TILE, Math.floor(i / COLUMNS) * TILE);
+  });
+  return out;
 }
 
 export function renderTileset(defs: TileDef[]): Canvas {

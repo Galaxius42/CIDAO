@@ -263,7 +263,17 @@ export const packManifestSchema = z.object({
   author: z.string(),
   /** Carte de départ + nom de l'objet spawn du joueur. */
   start: z.object({ map: idSchema, spawn: z.string() }),
-  maps: z.array(z.object({ id: idSchema, title: z.string(), file: z.string(), tileset: z.string(), tilesetName: z.string() })),
+  maps: z.array(
+    z.object({
+      id: idSchema,
+      title: z.string(),
+      file: z.string(),
+      tileset: z.string(),
+      /** Carte de normales du tileset (même disposition), facultative : relief sous l'éclairage dynamique. */
+      tilesetNormal: z.string().optional(),
+      tilesetName: z.string(),
+    }),
+  ),
   npcs: z.string(),
   dialogues: z.array(z.string()),
   quests: z.array(z.string()),

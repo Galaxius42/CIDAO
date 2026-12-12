@@ -169,3 +169,85 @@ export class Canvas {
     writeFileSync(file, PNG.sync.write(png));
   }
 }
+
+/**
+ * Carte de normales (normal map) déduite d'un dessin : la luminance sert de relief
+ * (clair = en relief), les bords transparents donnent un biseau. Le calcul est borné
+ * à chaque cellule (tuile ou frame, avec bouclage) pour qu'aucune voisine ne « bave » sur l'autre.
+ * La planche produite a exactement la même disposition que la source.
+ */
+export function normalMap(src: Canvas, cellW: number, cellH: number, strength = 0.7): Canvas {
+  const out = new Canvas(src.width, src.height);
+  const height = new Float32Array(src.width * src.height);
+  for (let y = 0; y < src.height; y++)
+    for (let x = 0; x < src.width; x++) {
+      const i = (y * src.width + x) * 4;
+      const a = src.data[i + 3]! / 255;
+      const lum = (0.299 * src.data[i]! + 0.587 * src.data[i + 1]! + 0.114 * src.data[i + 2]!) / 255;
+      height[y * src.width + x] = a * (0.35 + 0.65 * lum);
+    }
+  for (let y = 0; y < src.height; y++)
+    for (let x = 0; x < src.width; x++) {
+      const cx = Math.floor(x / cellW) * cellW;
+      const cy = Math.floor(y / cellH) * cellH;
+      const h = (dx: number, dy: number) => {
+        // Bouclage dans la cellule : les sols se raccordent sans couture d'une tuile à l'autre.
+        const sx = cx + ((((x - cx + dx) % cellW) + cellW) % cellW);
+        const sy = cy + ((((y - cy + dy) % cellH) + cellH) % cellH);
+        return height[sy * src.width + sx]!;
+      };
+      // Sobel
+      const gx = h(1, -1) + 2 * h(1, 0) + h(1, 1) - h(-1, -1) - 2 * h(-1, 0) - h(-1, 1);
+      const gy = h(-1, 1) + 2 * h(0, 1) + h(1, 1) - h(-1, -1) - 2 * h(0, -1) - h(1, -1);
+      let nx = -gx * strength;
+      let ny = gy * strength; // repère des normal maps « OpenGL » : vert = haut
+      let nz = 1;
+      const len = Math.hypot(nx, ny, nz);
+      nx /= len;
+      ny /= len;
+      nz /= len;
+      const i = (y * src.width + x) * 4;
+      out.data[i] = Math.round((nx * 0.5 + 0.5) * 255);
+      out.data[i + 1] = Math.round((ny * 0.5 + 0.5) * 255);
+      out.data[i + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+      out.data[i + 3] = 255;
+    }
+  return out;
+}
+
+/** Police pixel 3×5 (chiffres) pour annoter les planches du kit artiste. */
+const DIGITS: Record<string, string[]> = {
+  '0': ['111', '101', '101', '101', '111'],
+  '1': ['010', '110', '010', '010', '111'],
+  '2': ['111', '001', '111', '100', '111'],
+  '3': ['111', '001', '011', '001', '111'],
+  '4': ['101', '101', '111', '001', '001'],
+  '5': ['111', '100', '111', '001', '111'],
+  '6': ['111', '100', '111', '101', '111'],
+  '7': ['111', '001', '010', '010', '010'],
+  '8': ['111', '101', '111', '101', '111'],
+  '9': ['111', '101', '111', '001', '111'],
+};
+
+export function drawNumber(c: Canvas, x: number, y: number, n: number, color: string, scale = 1): void {
+  const text = String(n);
+  for (let k = 0; k < text.length; k++) {
+    const glyph = DIGITS[text[k]!]!;
+    glyph.forEach((row, gy) =>
+      [...row].forEach((bit, gx) => {
+        if (bit === '1') c.rect(x + (k * 4 + gx) * scale, y + gy * scale, scale, scale, color);
+      }),
+    );
+  }
+}
+
+/** Agrandit une planche d'un facteur entier (plus proche voisin). */
+export function upscale(src: Canvas, factor: number): Canvas {
+  const out = new Canvas(src.width * factor, src.height * factor);
+  for (let y = 0; y < out.height; y++)
+    for (let x = 0; x < out.width; x++) {
+      const si = (Math.floor(y / factor) * src.width + Math.floor(x / factor)) * 4;
+      out.data.set(src.data.subarray(si, si + 4), (y * out.width + x) * 4);
+    }
+  return out;
+}

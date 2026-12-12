@@ -1,6 +1,6 @@
 {
   "id": "academie-elementa",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": "L'Académie Elementa — L'Éveil de l'Atome",
   "description": "Pack d'introduction : découverte de l'académie, de la structure de l'atome (protons, neutrons, électrons, couches électroniques) et de la conservation des atomes lors d'une transformation chimique.",
   "level": "college",
@@ -15,6 +15,7 @@
       "title": "Académie Elementa",
       "file": "maps/academie.tmj",
       "tileset": "tilesets/academie.png",
+      "tilesetNormal": "tilesets/academie_n.png",
       "tilesetName": "academie"
     }
   ],

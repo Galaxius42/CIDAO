@@ -19,6 +19,7 @@ for (const id of readdirSync(PACKS)) {
     for (const map of pack.manifest.maps) {
       const file = path.join(dir, map.file);
       if (!existsSync(path.join(dir, map.tileset))) issues.push(`tileset manquant : ${map.tileset}`);
+      if (map.tilesetNormal && !existsSync(path.join(dir, map.tilesetNormal))) issues.push(`carte de normales manquante : ${map.tilesetNormal}`);
       if (!existsSync(file)) {
         issues.push(`carte manquante : ${map.file}`);
         continue;
