@@ -6,7 +6,8 @@ import DashboardIcon from '@mui/icons-material/SpaceDashboardRounded';
 import LibraryIcon from '@mui/icons-material/AutoStoriesRounded';
 import PlayIcon from '@mui/icons-material/SportsEsportsRounded';
 import LiveIcon from '@mui/icons-material/GroupsRounded';
-import WorldIcon from '@mui/icons-material/MapRounded';
+import WorldIcon from '@mui/icons-material/PublicRounded';
+import MapIcon from '@mui/icons-material/MapRounded';
 import { useHashRoute } from './useHashRoute';
 import { api, GAME_URL } from './api';
 import { Dashboard } from './pages/Dashboard';
@@ -17,6 +18,7 @@ import { LiveClass } from './pages/LiveClass';
 import { WorldPage } from './pages/WorldPage';
 import { NpcEditor } from './pages/NpcEditor';
 import { QuestEditor } from './pages/QuestEditor';
+import { MapEditor } from './pages/map/MapEditor';
 
 const DRAWER = 248;
 
@@ -35,6 +37,7 @@ export function App() {
     { id: 'live', label: 'Classe en direct', icon: <LiveIcon /> },
     { id: 'content', label: 'Contenus pédagogiques', icon: <LibraryIcon /> },
     { id: 'world', label: 'Monde : personnages et quêtes', icon: <WorldIcon /> },
+    { id: 'map', label: 'Carte : placement', icon: <MapIcon /> },
   ];
 
   return (
@@ -77,6 +80,7 @@ export function App() {
         {page === 'minigame' && route[1] && <MinigameEditor minigameId={route[1]} onBack={() => go('content')} />}
         {page === 'world' && <WorldPage onOpen={go} />}
         {page === 'npc' && route[1] && <NpcEditor key={route[1]} npcId={route[1]} onBack={() => go('world')} onOpen={go} />}
+        {page === 'map' && <MapEditor key={`${route[1]}/${route[2]}`} mapId={route[1]} variant={route[2]} onRoute={go} onOpen={go} />}
         {page === 'quest' && route[1] && <QuestEditor key={route[1]} questId={route[1]} onBack={() => go('world')} onOpen={go} />}
       </Box>
     </Box>

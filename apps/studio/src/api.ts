@@ -1,4 +1,4 @@
-import type { ContentPack, Dialogue, MinigameConfig, Npc, PackManifest, Quest, Side } from '@elementa/core';
+import type { ContentPack, Dialogue, Interactable, MapEdit, MapObjectView, MinigameConfig, Npc, PackManifest, Quest, Side, TiledMap } from '@elementa/core';
 
 const BASE: string = import.meta.env.VITE_API_BASE ?? '/api';
 
@@ -68,6 +68,7 @@ export interface WorldInfo {
   spawns: string[];
   sprites: { id: string; description: string; preview: Preview }[];
   zones: { id: string; title: string }[];
+  props: { id: string; description: string; packs: string[] }[];
 }
 
 export interface AppearanceUpload {
@@ -87,6 +88,29 @@ export interface AppearanceResult {
   label: string;
   animations: string[];
   files: string[];
+}
+
+export interface MapVariant {
+  id: string;
+  label: string;
+  width: number;
+  height: number;
+  tile: number;
+}
+
+export interface MapSummary {
+  id: string;
+  title: string;
+  variants: MapVariant[];
+}
+
+/** Carte Tiled telle que servie au studio : images des tilesets en URL de l'API. */
+export type StudioMap = TiledMap;
+
+export interface MapView {
+  map: StudioMap;
+  objects: MapObjectView[];
+  file: string;
 }
 
 export interface LiveSession {
@@ -129,6 +153,16 @@ export const api = {
   reorderQuests: (packId: string, order: string[]) =>
     request<{ packVersion: string }>(`/packs/${packId}/quest-order`, { method: 'PUT', body: JSON.stringify({ order }) }),
   importAppearance: (body: AppearanceUpload) => request<AppearanceResult>('/art/appearances', { method: 'POST', body: JSON.stringify(body) }),
+  maps: (packId: string) => request<MapSummary[]>(`/packs/${packId}/maps`),
+  mapView: (packId: string, mapId: string, variant: string) => request<MapView>(`/packs/${packId}/maps/${mapId}/${variant}`),
+  saveMap: (packId: string, mapId: string, variant: string, edits: MapEdit[]) =>
+    request<{ objects: MapObjectView[]; packVersion: string }>(`/packs/${packId}/maps/${mapId}/${variant}`, { method: 'PUT', body: JSON.stringify({ edits }) }),
+  saveInteractable: (packId: string, it: Interactable, place?: { variant: string; x: number; y: number }) =>
+    request<{ interactable: Interactable; created: boolean; packVersion: string }>(`/packs/${packId}/interactables/${it.id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ interactable: it, place }),
+    }),
+  deleteInteractable: (packId: string, id: string) => request<{ packVersion: string }>(`/packs/${packId}/interactables/${id}`, { method: 'DELETE' }),
   createLive: (packId: string, title: string) =>
     request<LiveSession>('/live', { method: 'POST', body: JSON.stringify({ packId, title }) }),
   closeLive: (code: string, teacherKey: string) =>
@@ -144,4 +178,7 @@ export const PACK_ID = 'academie-elementa';
 export const GAME_URL: string = import.meta.env.VITE_GAME_URL ?? 'http://localhost:5173';
 
 /** URL d'un aperçu : image servie par l'API (packs d'art) ou par le jeu (feuilles historiques). */
+/** URL d'une image servie par l'API (chemins `/api/...` renvoyés par le serveur). */
+export const apiUrl = (src: string) => src.replace(/^\/api/, BASE);
+
 export const previewUrl = (p: Preview) => (p.origin === 'api' ? p.src.replace(/^\/api/, BASE) : `${GAME_URL.replace(/\/$/, '')}/${p.src}`);
