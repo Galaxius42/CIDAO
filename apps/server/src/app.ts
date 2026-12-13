@@ -74,6 +74,50 @@ export async function buildApp({ contentDir, repo, logger = false, corsOrigins }
     world.reorderQuests(idSchema.parse(req.params.id), z.object({ order: z.array(idSchema) }).parse(req.body).order),
   );
 
+  /* ------------------- cartes : placement et objets interactifs ------------------- */
+  type MapParams = { id: string; mapId: string; variant: string };
+  app.get<{ Params: { id: string } }>('/api/packs/:id/maps', async (req) => world.maps(idSchema.parse(req.params.id)));
+  app.get<{ Params: MapParams }>('/api/packs/:id/maps/:mapId/:variant', async (req) =>
+    world.mapView(idSchema.parse(req.params.id), idSchema.parse(req.params.mapId), idSchema.parse(req.params.variant)),
+  );
+  const editSchema = z.object({
+    role: z.enum(['spawn', 'zone', 'light', 'interaction']),
+    name: z.string().min(1).max(64),
+    x: z.number().finite().optional(),
+    y: z.number().finite().optional(),
+    w: z.number().finite().optional(),
+    h: z.number().finite().optional(),
+    props: z.record(z.string(), z.union([z.string().max(200), z.number().finite(), z.boolean()])).optional(),
+    remove: z.boolean().optional(),
+  });
+  app.put<{ Params: MapParams }>('/api/packs/:id/maps/:mapId/:variant', async (req) =>
+    world.saveMapObjects(
+      idSchema.parse(req.params.id),
+      idSchema.parse(req.params.mapId),
+      idSchema.parse(req.params.variant),
+      z.object({ edits: z.array(editSchema).max(500) }).parse(req.body).edits,
+    ),
+  );
+  app.put<{ Params: { id: string; objId: string } }>('/api/packs/:id/interactables/:objId', async (req) => {
+    const body = z
+      .object({ interactable: z.object({ id: z.string() }).passthrough(), place: z.object({ variant: idSchema, x: z.number().finite(), y: z.number().finite() }).optional() })
+      .parse(req.body);
+    if (body.interactable.id !== req.params.objId) throw new ContentValidationError(["L'identifiant du corps ne correspond pas à l'URL"]);
+    return world.saveInteractable(idSchema.parse(req.params.id), body.interactable, body.place);
+  });
+  app.delete<{ Params: { id: string; objId: string } }>('/api/packs/:id/interactables/:objId', async (req) =>
+    world.deleteInteractable(idSchema.parse(req.params.id), idSchema.parse(req.params.objId)),
+  );
+  /** Images du contenu (tilesets, objets) citées par les cartes, en lecture seule. */
+  const contentRoot = path.resolve(contentDir);
+  app.get<{ Params: { '*': string } }>('/api/files/*', async (req, reply) => {
+    const file = path.resolve(contentRoot, req.params['*']);
+    if (!file.startsWith(contentRoot + path.sep) || !file.endsWith('.png')) return reply.status(404).send({ error: 'not-found' });
+    const data = await readFile(file).catch(() => null);
+    if (!data) return reply.status(404).send({ error: 'not-found' });
+    return reply.type('image/png').header('cache-control', 'no-cache').send(data);
+  });
+
   /** Import d'une apparence (feuille + portrait PNG en base64) : écrit les fichiers et les deux registres. */
   const appearanceBody = z.object({
     id: idSchema,
