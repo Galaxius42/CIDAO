@@ -2,7 +2,7 @@
 
 ## Périmètre volontairement réduit (première livraison)
 
-- **Un seul pack, une seule carte** (l'Académie), trois quêtes, six mini-jeux (construction d'atomes,
+- **Un seul pack, deux cartes** (l'Académie et la réserve de chimie), trois quêtes, six mini-jeux (construction d'atomes,
   équilibrage d'équations, changements d'état, tableau périodique, tests d'ions, pH). Le programme
   complet n'est pas couvert.
 - **Mode classe en direct** volontairement simple : réactions prédéfinies, pas de discussion ni
@@ -17,6 +17,12 @@
   sauvegardes des élèves (le schéma Prisma `Student`/`SaveSlot` le permet).
 
 ## Limites techniques
+
+- Objets interactifs : les rectangles du calque `Interactions` se placent dans Tiled (ou par les
+  générateurs) ; leur comportement s'écrit en JSON (`interactables.json`) en attendant l'éditeur de
+  placement du studio. Une porte ouverte le reste ; pas de porte qui se referme ni d'objet à états multiples.
+- Mode classe : un·e camarade dont la pièce n'existe pas sur ma carte n'est pas affiché·e ; sur une carte
+  sans zones nommées, les avatars d'autres cartes pourraient apparaître (le protocole ne transmet pas la carte).
 
 - Écritures de contenu concurrentes non arbitrées (dernier enregistrement gagnant) ; pas de verrou ni
   de brouillon/publication.

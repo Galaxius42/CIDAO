@@ -105,6 +105,19 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
 - `apps/studio` : `WorldPage`, `NpcEditor`, `QuestEditor`, `RuleEditors` (effets et conditions dans
   l'éditeur nodal).
 
+## Cartes multiples et objets interactifs (ADR 0014)
+
+- **Core** : `interactableSchema` (`schemas.ts`), règles pures dans `interactions.ts` (`interact` : condition,
+  ouverture de portes, effets, message, dialogue, passage ; état = drapeau `<id>-utilise`),
+  `mapContentIssues` (`world.ts`) qui vérifie rectangles et points d'arrivée sur chaque carte.
+- **Jeu** : la scène `World` reçoit `{ map, spawn }` ; un passage fait un fondu, sauvegarde
+  (`player.map` = carte, suffixée du pack d'art si elle en dépend) puis relance la scène sur la nouvelle
+  carte. Les portes sont des sprites animés (frames de la ressource `door-panel`), les portes fermées un
+  corps statique Arcade ; chaque objet est cliquable (zone interactive) et utilisable au clavier.
+- **Contenu** : `interactables.json`, calque `Interactions` dans les cartes classiques et LPC ; les
+  générateurs (`tools/map/generate-academy.ts`, `tools/map/generate-benchmark.ts` + `lpc-map.ts`) produisent
+  les deux cartes de chaque rendu.
+
 ## Épreuves expertes (ADR 0012)
 
 - `packages/core/src/expert.ts` : réglages (`expertSettingsSchema`), tirage, horloge, score, bilan, records

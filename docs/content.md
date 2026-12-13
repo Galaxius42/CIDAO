@@ -49,7 +49,8 @@ Le jeu charge le contenu à l'ouverture de la page : recharger l'onglet du jeu p
 | `minigames/*.json` | configuration d'un mini-jeu, selon `type` (voir ci-dessous) |
 | `badges.json` | badges attribuables |
 | `emotes.json` | réactions du mode classe (9 au plus) : `id`, `icon` (emoji), `label` ; l'ordre donne les touches 1–9 |
-| `maps/*.tmj` | cartes Tiled (calques `Ground`, `Shade`, `Walls`, `Decor`, `Above`, objets `Spawns`, `Lights`, `Zones`) |
+| `interactables.json` | portes, interrupteurs, panneaux et objets : comportement (voir « Objets interactifs ») |
+| `maps/*.tmj` | cartes Tiled (calques `Ground`, `Shade`, `Walls`, `Decor`, `Above`, objets `Spawns`, `Lights`, `Zones`, `Interactions`) |
 
 Après toute modification manuelle :
 
@@ -83,6 +84,45 @@ La carte de l'académie est générée par `pnpm map:generate` (`tools/map/gener
 un fichier Tiled standard : on peut l'ouvrir et la retoucher dans [Tiled](https://www.mapeditor.org/).
 Une tuile bloque le passage si elle porte la propriété booléenne `collides`. Les lumières sont des points
 du calque `Lights` (propriétés `color`, `radius`, `intensity`, `flicker`).
+
+### Plusieurs cartes
+
+Chaque carte est déclarée dans `pack.json › maps` (fichier `.tmj` classique 16 px, tileset) et, pour le
+rendu LPC, dans `content/art/lpc/artpack.json › maps` (même identifiant). Un PNJ vit sur la carte de son
+champ `map`. On passe d'une carte à l'autre par un objet interactif muni de `go` (porte de passage).
+Le pack d'exemple contient l'académie et la **réserve de chimie** (`reserve`), générées par
+`pnpm map:generate` et `pnpm map:benchmark`.
+
+### Objets interactifs
+
+`interactables.json` décrit le **comportement** ; la carte place un **rectangle du même nom** dans le calque
+d'objets `Interactions` (sur chaque rendu : carte classique et carte du pack d'art). L'élève utilise un
+objet en s'en approchant (touche E, Espace, Entrée, bouton tactile) ou en **cliquant dessus** à portée.
+
+| Champ | Rôle |
+| --- | --- |
+| `id`, `map` | identifiant (= nom du rectangle) et carte |
+| `kind` | `door` (porte animée), `switch` (interrupteur, console), `sign` (affiche, fiche), `object` |
+| `label` | invite affichée (« Ouvrir la porte du stockage ») |
+| `when`, `lockedText` | condition d'usage ; sinon le message de verrouillage s'affiche |
+| `text`, `effects` | message et effets (mêmes effets que les dialogues ; l'XP n'est donnée qu'une fois) |
+| `opens` | portes que l'objet ouvre (interrupteur, levier) |
+| `go` | passage : `{ "map": "reserve", "spawn": "entree" }` (point d'arrivée du calque `Spawns`/`Entities`) |
+| `dialogue` | dialogue lancé à l'usage |
+| `once`, `doneText` | effets une seule fois, puis message de rappel |
+| `asset` | visuel facultatif (ressource du pack d'art) ; une porte a la porte LPC animée par défaut |
+
+Une porte **sans** `go` bloque le passage tant qu'elle est fermée ; l'utiliser (si `when` est vraie) ou
+actionner un objet qui la cite dans `opens` l'ouvre définitivement. L'état est gardé dans la sauvegarde
+(drapeau `<id>-utilise`, utilisable dans les conditions). Exemple livré : la clé de la réserve dans
+l'armoire à réactifs du laboratoire, la console de ventilation qui autorise l'ouverture du stockage, la
+fiche des pictogrammes de danger et les flacons rangés par compatibilité.
+
+`pnpm content:validate` vérifie les références (carte, destination, dialogue, portes ouvertes, conditions,
+effets) et la présence de chaque rectangle et de chaque point d'arrivée sur toutes les cartes.
+
+Captures (test e2e `interactions.spec.ts`) : `docs/images/interactions/` — porte verrouillée, réserve,
+porte du stockage ouverte, fiche lue, réserve en rendu classique.
 
 ### Art
 

@@ -30,7 +30,8 @@ legacy/        Ancien site « guide-touristique » conservé tel quel (hors pér
 5. **Le serveur valide toute écriture** de contenu avec les schémas de `core` + références croisées,
    puis incrémente la version semver (élément et pack). L'historique fin est porté par git.
 6. **Cartes au format Tiled (.tmj)**, tilesets embarqués, calques `Ground`, `Shade`, `Walls`,
-   `Decor`, `Above` + calques d'objets `Spawns`, `Lights`, `Zones`. Collision = propriété `collides`.
+   `Decor`, `Above` + calques d'objets `Spawns`, `Lights`, `Zones`, `Interactions` (rectangles nommés comme les
+   objets de `interactables.json`). Collision = propriété `collides`.
 7. **Art = packs d'art** (`content/art/<pack>/artpack.json`, schéma dans `core/src/art.ts`) : le contenu
    désigne un identifiant graphique, le pack actif le résout (repli `lpc` → `classic`). Les packs
    commerciaux vont dans `content/art/vendor-*` via `pnpm assets:import` et ne sont **jamais** commités.
