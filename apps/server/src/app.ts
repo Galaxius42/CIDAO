@@ -2,7 +2,10 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import cors from '@fastify/cors';
 import { ContentValidationError, parseSave, idSchema } from '@elementa/core';
 import { z } from 'zod';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { ContentStore, NotFoundError } from './content-store';
+import { WorldStore } from './world-store';
 import type { DataRepository } from './repositories/types';
 import { registerLive } from './live-hub';
 
@@ -17,6 +20,7 @@ export async function buildApp({ contentDir, repo, logger = false, corsOrigins }
   const app = Fastify({ logger, bodyLimit: 2 * 1024 * 1024 });
   await app.register(cors, { origin: corsOrigins ?? true });
   const content = new ContentStore(contentDir);
+  const world = new WorldStore(content, contentDir);
 
   app.setErrorHandler((err, _req, reply) => {
     if (err instanceof ContentValidationError) return reply.status(422).send({ error: 'validation', issues: err.issues });
@@ -43,6 +47,41 @@ export async function buildApp({ contentDir, repo, logger = false, corsOrigins }
     const body = req.body as { id?: string };
     if (body?.id !== req.params.minigameId) throw new ContentValidationError(["L'identifiant du corps ne correspond pas à l'URL"]);
     return content.saveMinigame(idSchema.parse(req.params.id), body);
+  });
+
+  /* ------------------------- monde : PNJ et quêtes ------------------------- */
+  const placementSchema = z.object({ near: z.string().min(1), side: z.enum(['left', 'right', 'above', 'below']) });
+  app.get<{ Params: { id: string } }>('/api/packs/:id/world', async (req) => world.info(idSchema.parse(req.params.id)));
+
+  app.put<{ Params: { id: string; npcId: string } }>('/api/packs/:id/npcs/:npcId', async (req) => {
+    const body = z.object({ npc: z.object({ id: z.string() }).passthrough(), placement: placementSchema.optional() }).parse(req.body);
+    if (body.npc.id !== req.params.npcId) throw new ContentValidationError(["L'identifiant du corps ne correspond pas à l'URL"]);
+    return world.saveNpc(idSchema.parse(req.params.id), body.npc, body.placement);
+  });
+  app.delete<{ Params: { id: string; npcId: string } }>('/api/packs/:id/npcs/:npcId', async (req) =>
+    world.deleteNpc(idSchema.parse(req.params.id), idSchema.parse(req.params.npcId)),
+  );
+
+  app.put<{ Params: { id: string; questId: string } }>('/api/packs/:id/quests/:questId', async (req) => {
+    const body = req.body as { id?: string };
+    if (body?.id !== req.params.questId) throw new ContentValidationError(["L'identifiant du corps ne correspond pas à l'URL"]);
+    return world.saveQuest(idSchema.parse(req.params.id), body);
+  });
+  app.delete<{ Params: { id: string; questId: string } }>('/api/packs/:id/quests/:questId', async (req) =>
+    world.deleteQuest(idSchema.parse(req.params.id), idSchema.parse(req.params.questId)),
+  );
+  app.put<{ Params: { id: string } }>('/api/packs/:id/quest-order', async (req) =>
+    world.reorderQuests(idSchema.parse(req.params.id), z.object({ order: z.array(idSchema) }).parse(req.body).order),
+  );
+
+  /** Images des packs d'art (aperçus du studio), en lecture seule. */
+  const artRoot = path.resolve(contentDir, 'art');
+  app.get<{ Params: { pack: string; '*': string } }>('/api/art/:pack/*', async (req, reply) => {
+    const file = path.resolve(artRoot, idSchema.parse(req.params.pack), req.params['*']);
+    if (!file.startsWith(artRoot + path.sep) || !file.endsWith('.png')) return reply.status(404).send({ error: 'not-found' });
+    const data = await readFile(file).catch(() => null);
+    if (!data) return reply.status(404).send({ error: 'not-found' });
+    return reply.type('image/png').header('cache-control', 'no-cache').send(data);
   });
 
   app.get('/api/templates', async () => content.listTemplates());
