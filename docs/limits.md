@@ -39,7 +39,14 @@
 - Bloom et filtres caméra : coût GPU non profilé sur matériel scolaire ; le réglage « Effets visuels »
   les désactive (au rechargement de la scène). Le shader de vignette de Phaser 4.3 assombrit
   linéairement depuis le centre, d'où une force volontairement très faible.
-- Le studio n'a pas encore d'éditeur visuel de quêtes ni de cartes (les cartes s'éditent dans Tiled).
+- Le studio édite personnages et quêtes (formulaires) mais pas encore les cartes : le placement d'un
+  personnage se fait « à côté d'un repère » ; le placement à la souris, les portes, plusieurs cartes et
+  la peinture des tuiles sont les phases suivantes. Les cartes restent éditables dans Tiled.
+- Les cartes de l'académie sont produites par `pnpm map:generate` / `pnpm map:benchmark` : relancer ces
+  générateurs **écrase** les personnages placés depuis le studio (à éviter une fois le studio utilisé).
+- Les vignettes d'apparence montrent le portrait LPC quand il existe ; en style classique, le personnage
+  utilise sa feuille 16 px (ou celle de repli).
+- Les conditions combinées (« non », « toutes », « l'une de ») s'affichent mais se modifient dans le JSON.
 - Accessibilité : clavier complet dans le jeu, mais pas encore de mode daltonien, de lecteur d'écran
   pour les dialogues ni de remappage des touches.
 - Les tests e2e tournent en WebGL logiciel (SwiftShader) : ils vérifient le comportement et

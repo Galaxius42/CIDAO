@@ -9,12 +9,32 @@ Le contenu vit dans `content/packs/<pack>/`, jamais dans le code. Un pack est d�
    `Banc atomique (construction d'atomes)`), remplir les champs, valider. Le serveur crée le fichier, l'ajoute au manifeste et
    incrémente la version du pack.
 3. **Modifier un dialogue** : éditeur nodal. Cliquer sur un nœud pour modifier l'orateur·rice, le texte,
-   l'humeur, la suite et les choix ; relier deux nœuds en tirant une flèche ; supprimer une flèche avec
-   la touche Suppr. **Enregistrer** valide puis crée une nouvelle version.
+   l'humeur, la suite, les choix (avec une condition « Proposé si ») et les **effets** (démarrer une quête,
+   valider un objectif, XP, drapeau, mini-jeu, badge) ; sans sélection, le panneau édite les **points
+   d'entrée** (condition → réplique de départ, dans l'ordre). Relier deux nœuds en tirant une flèche ;
+   supprimer une flèche avec la touche Suppr. **Enregistrer** valide puis crée une nouvelle version.
 4. **Modifier un mini-jeu** :
    - banc atomique : atomes cibles (symbole, neutrons acceptés, charge, indice, anecdote, XP) ;
    - balance des réactions : équations en formules brutes (`CH4`, `O2`, `Ca(OH)2`), 1 à 3 réactifs et
      1 à 3 produits ; le studio affiche la solution attendue ou explique pourquoi l'équation est impossible.
+
+5. **Monde : personnages et quêtes** (menu de gauche) :
+   - **Nouveau personnage** : nom, rôle, apparence (vignettes des packs d'art), regard, animation,
+     couleur, dialogue (existant ou créé vide), et place : « à droite de / à gauche de / devant /
+     derrière » un repère (départ de l'élève, autre personnage). Le serveur pose le personnage à la place
+     libre la plus proche (ni mur, ni meuble, ni personnage) sur **chaque** carte (classique et LPC).
+   - **Nouvelle quête** : titre, personne qui la donne, résumé, notions du programme, objectifs dans
+     l'ordre (validés par un dialogue, en parlant à quelqu'un, en réussissant un mini-jeu, en entrant
+     dans une pièce ou par un drapeau ; repère sur la carte ; indice), récompense (XP, badge).
+   - **Brancher au dialogue** (dans la quête enregistrée) : ajoute au dialogue de la personne qui la
+     donne une proposition (« J'accepte ! » démarre la quête), un rappel pendant la quête et, si le
+     dernier objectif n'a pas de déclencheur, le rapport final qui le valide. Les textes se réécrivent
+     ensuite dans l'éditeur nodal.
+   - Ordre des quêtes (flèches) et suppression. Le serveur refuse ce qui casserait le jeu : retirer un
+     personnage qui donne une quête, supprimer la quête principale ou une quête encore citée.
+
+   Captures (test e2e `world.spec.ts`) : `docs/images/editeurs/` — nouveau personnage, quête, page Monde
+   (suppression refusée), puis la quête créée jouée dans le jeu.
 
 Le jeu charge le contenu à l'ouverture de la page : recharger l'onglet du jeu pour voir les modifications.
 

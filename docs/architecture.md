@@ -92,6 +92,19 @@ Structure reprise du template officiel `phaserjs/template-react-ts` : composant 
 - `repositories/` : interface `Repository` avec deux implémentations — mémoire (démo, données fictives
   déterministes) et Prisma 7 (`@prisma/adapter-pg`).
 
+## Éditeurs du monde (studio)
+
+- `packages/core/src/world.ts` : lecture des cartes Tiled (calques à plat, points d'apparition),
+  obstacles (tuiles `collides`, rectangles `Collisions`, mobilier du registre graphique), recherche de
+  place libre, ajout / retrait d'un point. `authoring.ts` : `wireQuestIntoDialogue` (proposition,
+  rappel, rapport d'une quête dans le dialogue de son donneur).
+- `apps/server/src/world-store.ts` : PNJ (création avec placement sur toutes les cartes de l'identifiant :
+  pack de contenu + packs d'art, dialogue vierge), quêtes (création, version, ordre, suppression),
+  `GET /api/packs/:id/world` (repères, apparences, pièces) et `GET /api/art/:pack/*` (aperçus PNG).
+  Toute écriture passe par les références croisées (ex. PNJ cité par une quête, objectif cité par un dialogue).
+- `apps/studio` : `WorldPage`, `NpcEditor`, `QuestEditor`, `RuleEditors` (effets et conditions dans
+  l'éditeur nodal).
+
 ## Épreuves expertes (ADR 0012)
 
 - `packages/core/src/expert.ts` : réglages (`expertSettingsSchema`), tirage, horloge, score, bilan, records

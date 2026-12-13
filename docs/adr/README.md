@@ -17,3 +17,4 @@ version majeure, changement de format de contenu) ajoute un fichier numéroté i
 | [0010](0010-ateliers-mini-jeux.md) | Ateliers : quatre mini-jeux (états, tableau périodique, ions, pH) sur un socle commun |
 | [0011](0011-packs-art-ressources-artistes.md) | Refonte graphique : packs d'art, ressources d'artistes, cartes en couches |
 | [0012](0012-mode-expert.md) | Mode expert : rejouer les mini-jeux avec chrono et difficulté réglés par le professeur |
+| [0013](0013-edition-du-monde-dans-le-studio.md) | Édition du monde dans le studio : personnages, quêtes, placement sur les cartes |
