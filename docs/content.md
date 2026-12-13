@@ -43,6 +43,9 @@ Le contenu vit dans `content/packs/<pack>/`, jamais dans le code. Un pack est d�
      | Feuille LPC ELEMENTA (`pnpm art:lpc`) | 576 × 1024 | marche, attente, émotion, assis |
      | Feuille classique | 64 × 96 (4 × 4 frames 16 × 24) | marche |
 
+     Cahier des charges des feuilles (poses, ordre des lignes, cadre des frames, portrait, gabarits) :
+     [`personnages.md`](personnages.md).
+
      Licences acceptées : création personnelle, CC0, CC-BY, CC-BY-SA, OGA-BY, GPL (crédits exigés sauf
      CC0 et création personnelle). Un pack **acheté** ne passe pas par le studio (`pnpm assets:import`,
      dossier `vendor-*` hors Git).

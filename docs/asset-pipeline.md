@@ -58,7 +58,7 @@ pipeline : éditeur de personnage du studio → **Importer une apparence…** (v
 serveur (`POST /api/art/appearances`) contrôle le PNG (format reconnu d'après ses dimensions, licence
 publiable, crédits), copie les fichiers dans `content/art/lpc/characters/` (ou `classic/`) et déclare
 l'apparence dans les registres `lpc` **et** `classic`, avec une source `studio-<id>`.
-`pnpm art:lpc` conserve ces apparences (sources `studio-*`) quand il régénère le registre LPC.
+Formats et gabarits : [`personnages.md`](personnages.md). `pnpm art:lpc` conserve ces apparences (sources `studio-*`) quand il régénère le registre LPC.
 
 ## Importer un pack acheté ou téléchargé
 

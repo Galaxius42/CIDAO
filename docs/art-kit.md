@@ -29,6 +29,10 @@ reprendre de ressources d'Eastward, CrossCode, Sea of Stars ou d'un autre jeu).
 
 ### Personnages — `apps/game/public/assets/sprites/<clé>.png`
 
+Nouveau personnage (format ULPC, LPC ou classique, importé depuis le studio) : cahier des charges complet
+et gabarits dans [`personnages.md`](personnages.md).
+
+
 - Feuille **64×96 px** = 4×4 frames de **16×24 px**, fond transparent.
 - Lignes : 0 = bas, 1 = gauche, 2 = droite, 3 = haut. Colonnes : cycle de marche (0 et 2 = appui).
 - Les pieds touchent le bas de la frame (origine du sprite au milieu en bas ; une ombre est ajoutée par le moteur).

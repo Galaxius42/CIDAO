@@ -21,6 +21,8 @@ démonstration, et un studio enseignant (tableau de bord sur données fictives, 
 ![Avant / après : relief (normal maps), halos et ambiance par zone](docs/images/graphismes-avant-apres.jpg)
 
 Pour remplacer l'art généré par de l'art fait main : [`docs/art-kit.md`](docs/art-kit.md).
+Pour créer un personnage importable depuis le studio (formats, poses, cadre des frames, gabarits) :
+[`docs/personnages.md`](docs/personnages.md).
 
 ## Démarrage rapide
 
