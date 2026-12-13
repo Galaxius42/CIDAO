@@ -18,3 +18,4 @@ export * from './expert';
 export * from './world';
 export * from './authoring';
 export * from './interactions';
+export * from './appearance';
