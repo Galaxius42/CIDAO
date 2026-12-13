@@ -7,11 +7,13 @@ import {
   badgeSchema,
   dialogueSchema,
   emoteSchema,
+  interactableSchema,
   minigameSchema,
   npcSchema,
   packManifestSchema,
   questSchema,
   type Condition,
+  type Effect,
   type ContentPack,
 } from './schemas';
 
@@ -47,7 +49,11 @@ export async function loadPack(read: JsonReader): Promise<ContentPack> {
     emoteIds.add(e.id);
   }
 
-  const pack: ContentPack = { manifest, npcs, dialogues: {}, quests: {}, minigames: {}, badges: {}, emotes };
+  const interactables = manifest.interactables
+    ? (parse(z.array(interactableSchema), await read(manifest.interactables), manifest.interactables, issues) ?? [])
+    : [];
+
+  const pack: ContentPack = { manifest, npcs, dialogues: {}, quests: {}, minigames: {}, badges: {}, emotes, interactables };
   for (const b of badgesList) pack.badges[b.id] = b;
 
   for (const file of manifest.dialogues) {
@@ -101,22 +107,21 @@ export function crossReferenceIssues(pack: ContentPack): string[] {
         issues.push(`Quête ${quest.id} › objectif ${o.id} › mini-jeu « ${o.trigger.minigame} » introuvable`);
     }
   }
-  for (const d of Object.values(pack.dialogues)) {
-    for (const [nodeId, node] of Object.entries(d.nodes)) {
-      const effects = [...node.effects, ...node.choices.flatMap((c) => c.effects)];
-      for (const e of effects) {
-        const where = `Dialogue ${d.id} › nœud ${nodeId}`;
-        if ((e.type === 'startQuest' || e.type === 'completeObjective') && !hasQuest(e.quest))
-          issues.push(`${where} › quête « ${e.quest} » introuvable`);
-        if (e.type === 'completeObjective' && hasQuest(e.quest) && !hasObjective(e.quest, e.objective))
-          issues.push(`${where} › objectif « ${e.objective} » introuvable`);
-        if (e.type === 'openMinigame' && !(e.minigame in pack.minigames))
-          issues.push(`${where} › mini-jeu « ${e.minigame} » introuvable`);
-        // Une épreuve expert désactivée n'est pas une erreur : le choix qui l'ouvre est masqué en jeu.
-        if (e.type === 'giveBadge' && !(e.badge in pack.badges)) issues.push(`${where} › badge « ${e.badge} » introuvable`);
-      }
+  const checkEffects = (effects: readonly Effect[], where: string) => {
+    for (const e of effects) {
+      if ((e.type === 'startQuest' || e.type === 'completeObjective') && !hasQuest(e.quest))
+        issues.push(`${where} › quête « ${e.quest} » introuvable`);
+      if (e.type === 'completeObjective' && hasQuest(e.quest) && !hasObjective(e.quest, e.objective))
+        issues.push(`${where} › objectif « ${e.objective} » introuvable`);
+      if (e.type === 'openMinigame' && !(e.minigame in pack.minigames))
+        issues.push(`${where} › mini-jeu « ${e.minigame} » introuvable`);
+      // Une épreuve expert désactivée n'est pas une erreur : le choix qui l'ouvre est masqué en jeu.
+      if (e.type === 'giveBadge' && !(e.badge in pack.badges)) issues.push(`${where} › badge « ${e.badge} » introuvable`);
     }
-  }
+  };
+  for (const d of Object.values(pack.dialogues))
+    for (const [nodeId, node] of Object.entries(d.nodes))
+      checkEffects([...node.effects, ...node.choices.flatMap((c) => c.effects)], `Dialogue ${d.id} › nœud ${nodeId}`);
   // Conditions des dialogues : mini-jeux, quêtes et objectifs cités.
   const walk = (c: Condition | undefined, where: string) => {
     if (!c) return;
@@ -130,6 +135,20 @@ export function crossReferenceIssues(pack: ContentPack): string[] {
   for (const d of Object.values(pack.dialogues)) {
     d.entries.forEach((e, i) => walk(e.when, `Dialogue ${d.id} › entrée ${i + 1}`));
     for (const [nodeId, node] of Object.entries(d.nodes)) for (const c of node.choices) walk(c.when, `Dialogue ${d.id} › nœud ${nodeId}`);
+  }
+  // Objets interactifs : carte, destination, dialogue, portes commandées, conditions et effets.
+  const doors = new Set(pack.interactables.filter((i) => i.kind === 'door').map((i) => i.id));
+  const seenIt = new Set<string>();
+  for (const it of pack.interactables) {
+    const where = `Objet ${it.id}`;
+    if (seenIt.has(it.id)) issues.push(`${where} › identifiant en double`);
+    seenIt.add(it.id);
+    if (!mapIds.has(it.map)) issues.push(`${where} › carte « ${it.map} » introuvable`);
+    if (it.go && !mapIds.has(it.go.map)) issues.push(`${where} › destination : carte « ${it.go.map} » introuvable`);
+    if (it.dialogue && !(it.dialogue in pack.dialogues)) issues.push(`${where} › dialogue « ${it.dialogue} » introuvable`);
+    for (const d of it.opens) if (!doors.has(d)) issues.push(`${where} › ouvre « ${d} », qui n'est pas une porte du pack`);
+    walk(it.when, where);
+    checkEffects(it.effects, where);
   }
   // Versions expert : nombre de questions possible, badge existant.
   for (const m of Object.values(pack.minigames)) {

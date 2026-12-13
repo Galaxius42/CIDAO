@@ -435,6 +435,37 @@ export const emoteSchema = z.object({
 });
 export type Emote = z.infer<typeof emoteSchema>;
 
+/**
+ * Objet interactif d'une carte : porte, interrupteur, panneau, objet. Le contenu décrit le comportement ;
+ * la carte Tiled place un rectangle du même nom dans le calque d'objets `Interactions`.
+ */
+export const interactableSchema = z.object({
+  id: idSchema,
+  /** Carte où se trouve l'objet. */
+  map: idSchema,
+  kind: z.enum(['door', 'switch', 'sign', 'object']),
+  /** Verbe affiché dans l'invite (« E : Ouvrir la porte »). */
+  label: z.string().min(1).max(40),
+  /** Utilisable seulement si la condition est vraie ; sinon `lockedText` s'affiche. */
+  when: conditionSchema.optional(),
+  lockedText: z.string().max(240).optional(),
+  /** Message affiché après utilisation. */
+  text: z.string().max(400).optional(),
+  effects: z.array(effectSchema).default([]),
+  /** Portes ouvertes par cet objet (interrupteur, levier…). */
+  opens: z.array(idSchema).default([]),
+  /** Dialogue lancé après utilisation (ex. une affiche commentée). */
+  dialogue: idSchema.optional(),
+  /** Passage vers une autre carte (ou un autre point de la même carte). */
+  go: z.object({ map: idSchema, spawn: z.string().min(1) }).optional(),
+  /** Effets et message une seule fois ; ensuite `doneText` (ou rien). */
+  once: z.boolean().default(false),
+  doneText: z.string().max(240).optional(),
+  /** Visuel facultatif : ressource du pack d'art (les portes ont un visuel par défaut). */
+  asset: z.string().optional(),
+});
+export type Interactable = z.infer<typeof interactableSchema>;
+
 export const packManifestSchema = z.object({
   id: idSchema,
   version: semverSchema,
@@ -462,6 +493,8 @@ export const packManifestSchema = z.object({
   badges: z.string(),
   /** Réactions du mode classe (fichier JSON, facultatif). */
   emotes: z.string().optional(),
+  /** Portes, interrupteurs et objets interactifs (fichier JSON, facultatif). */
+  interactables: z.string().optional(),
   /** Quête principale suivie par le HUD. */
   mainQuest: idSchema,
 });
@@ -476,4 +509,5 @@ export interface ContentPack {
   minigames: Record<string, MinigameConfig>;
   badges: Record<string, Badge>;
   emotes: Emote[];
+  interactables: Interactable[];
 }

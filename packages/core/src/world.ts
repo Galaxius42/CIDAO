@@ -3,6 +3,8 @@
  * d'une place libre. Module pur, partagé par le serveur (placement à l'enregistrement) et le studio.
  */
 
+import type { ContentPack } from './schemas';
+
 export interface TiledProperty {
   name: string;
   type?: string;
@@ -194,4 +196,26 @@ export function removeSpawn(map: TiledMap, name: string): boolean {
   const before = layer?.objects?.length ?? 0;
   if (layer?.objects) layer.objects = layer.objects.filter((o) => o.name !== name);
   return (layer?.objects?.length ?? 0) < before;
+}
+
+/** Objets interactifs d'une carte : rectangles du calque `Interactions`, par nom. */
+export function interactionRects(map: Pick<TiledMap, 'layers'>): Map<string, TiledObject> {
+  return new Map((findLayer(map, 'Interactions')?.objects ?? []).map((o) => [o.name, o]));
+}
+
+/**
+ * Cohérence entre le contenu et une carte (classique ou d'un pack d'art) : point de départ, apparitions
+ * des PNJ, rectangle de chaque objet interactif, points d'arrivée des passages qui mènent à cette carte.
+ */
+export function mapContentIssues(pack: ContentPack, mapId: string, map: Pick<TiledMap, 'layers'>, file: string): string[] {
+  const issues: string[] = [];
+  const spawns = new Set(spawnPoints(map).map((o) => o.name));
+  const rects = interactionRects(map);
+  if (pack.manifest.start.map === mapId && !spawns.has(pack.manifest.start.spawn)) issues.push(`${file} : spawn joueur « ${pack.manifest.start.spawn} » absent`);
+  for (const npc of pack.npcs.filter((n) => n.map === mapId)) if (!spawns.has(npc.spawn)) issues.push(`${file} : spawn « ${npc.spawn} » (PNJ ${npc.id}) absent`);
+  for (const it of pack.interactables) {
+    if (it.map === mapId && !rects.has(it.id)) issues.push(`${file} : objet interactif « ${it.id} » absent du calque Interactions`);
+    if (it.go?.map === mapId && !spawns.has(it.go.spawn)) issues.push(`${file} : point d'arrivée « ${it.go.spawn} » (objet ${it.id}) absent`);
+  }
+  return issues;
 }

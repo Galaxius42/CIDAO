@@ -17,3 +17,4 @@ export * from './art';
 export * from './expert';
 export * from './world';
 export * from './authoring';
+export * from './interactions';

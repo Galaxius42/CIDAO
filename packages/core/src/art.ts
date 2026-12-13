@@ -98,6 +98,8 @@ export const propAssetSchema = assetBase.extend({
   /** Devient translucide quand un personnage passe derrière. */
   occludes: z.boolean().default(true),
   light: lightSchema.optional(),
+  /** Échelle d'affichage (objet partagé avec un pack d'une autre taille de tuile). */
+  scale: z.number().positive().default(1),
 });
 
 /** Tileset Tiled (image + grille). */
