@@ -1,4 +1,4 @@
-import type { ContentPack, Dialogue, MinigameConfig, PackManifest } from '@elementa/core';
+import type { ContentPack, Dialogue, MinigameConfig, Npc, PackManifest, Quest, Side } from '@elementa/core';
 
 const BASE: string = import.meta.env.VITE_API_BASE ?? '/api';
 
@@ -58,6 +58,18 @@ export interface Template {
   fields: { key: string; label: string; default: string }[];
 }
 
+export interface Preview {
+  origin: 'api' | 'game';
+  src: string;
+  frame?: { w: number; h: number };
+}
+
+export interface WorldInfo {
+  spawns: string[];
+  sprites: { id: string; description: string; preview: Preview }[];
+  zones: { id: string; title: string }[];
+}
+
 export interface LiveSession {
   code: string;
   title: string;
@@ -85,6 +97,18 @@ export const api = {
   saveMinigame: (packId: string, m: MinigameConfig) =>
     request<MinigameConfig>(`/packs/${packId}/minigames/${m.id}`, { method: 'PUT', body: JSON.stringify(m) }),
   templates: () => request<Template[]>('/templates'),
+  world: (packId: string) => request<WorldInfo>(`/packs/${packId}/world`),
+  saveNpc: (packId: string, npc: Npc, placement?: { near: string; side: Side }) =>
+    request<{ npc: Npc; created: boolean; dialogueCreated: boolean; packVersion: string }>(`/packs/${packId}/npcs/${npc.id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ npc, placement }),
+    }),
+  deleteNpc: (packId: string, id: string) => request<{ packVersion: string }>(`/packs/${packId}/npcs/${id}`, { method: 'DELETE' }),
+  saveQuest: (packId: string, q: Quest) =>
+    request<{ quest: Quest; created: boolean; packVersion: string }>(`/packs/${packId}/quests/${q.id}`, { method: 'PUT', body: JSON.stringify(q) }),
+  deleteQuest: (packId: string, id: string) => request<{ packVersion: string }>(`/packs/${packId}/quests/${id}`, { method: 'DELETE' }),
+  reorderQuests: (packId: string, order: string[]) =>
+    request<{ packVersion: string }>(`/packs/${packId}/quest-order`, { method: 'PUT', body: JSON.stringify({ order }) }),
   createLive: (packId: string, title: string) =>
     request<LiveSession>('/live', { method: 'POST', body: JSON.stringify({ packId, title }) }),
   closeLive: (code: string, teacherKey: string) =>
@@ -96,3 +120,8 @@ export const api = {
     }),
 };
 export const PACK_ID = 'academie-elementa';
+
+export const GAME_URL: string = import.meta.env.VITE_GAME_URL ?? 'http://localhost:5173';
+
+/** URL d'un aperçu : image servie par l'API (packs d'art) ou par le jeu (feuilles historiques). */
+export const previewUrl = (p: Preview) => (p.origin === 'api' ? p.src.replace(/^\/api/, BASE) : `${GAME_URL.replace(/\/$/, '')}/${p.src}`);

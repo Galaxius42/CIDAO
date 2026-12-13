@@ -6,16 +6,19 @@ import DashboardIcon from '@mui/icons-material/SpaceDashboardRounded';
 import LibraryIcon from '@mui/icons-material/AutoStoriesRounded';
 import PlayIcon from '@mui/icons-material/SportsEsportsRounded';
 import LiveIcon from '@mui/icons-material/GroupsRounded';
+import WorldIcon from '@mui/icons-material/MapRounded';
 import { useHashRoute } from './useHashRoute';
-import { api } from './api';
+import { api, GAME_URL } from './api';
 import { Dashboard } from './pages/Dashboard';
 import { ContentLibrary } from './pages/ContentLibrary';
 import { DialogueEditor } from './pages/DialogueEditor';
 import { MinigameEditor } from './pages/MinigameEditor';
 import { LiveClass } from './pages/LiveClass';
+import { WorldPage } from './pages/WorldPage';
+import { NpcEditor } from './pages/NpcEditor';
+import { QuestEditor } from './pages/QuestEditor';
 
 const DRAWER = 248;
-const GAME_URL: string = import.meta.env.VITE_GAME_URL ?? 'http://localhost:5173';
 
 export function App() {
   const [route, go] = useHashRoute();
@@ -31,6 +34,7 @@ export function App() {
     { id: 'dashboard', label: 'Tableau de bord', icon: <DashboardIcon /> },
     { id: 'live', label: 'Classe en direct', icon: <LiveIcon /> },
     { id: 'content', label: 'Contenus pédagogiques', icon: <LibraryIcon /> },
+    { id: 'world', label: 'Monde : personnages et quêtes', icon: <WorldIcon /> },
   ];
 
   return (
@@ -50,7 +54,7 @@ export function App() {
           {nav.map((n) => (
             <ListItemButton
               key={n.id}
-              selected={page === n.id || (n.id === 'content' && (page === 'dialogue' || page === 'minigame'))}
+              selected={page === n.id || (n.id === 'content' && (page === 'dialogue' || page === 'minigame')) || (n.id === 'world' && (page === 'npc' || page === 'quest'))}
               onClick={() => go(n.id)}
               sx={{ borderRadius: 2, mb: 0.5 }}
             >
@@ -71,6 +75,9 @@ export function App() {
         {page === 'content' && <ContentLibrary onOpen={(kind, id) => go(`${kind}/${id}`)} />}
         {page === 'dialogue' && route[1] && <DialogueEditor dialogueId={route[1]} onBack={() => go('content')} />}
         {page === 'minigame' && route[1] && <MinigameEditor minigameId={route[1]} onBack={() => go('content')} />}
+        {page === 'world' && <WorldPage onOpen={go} />}
+        {page === 'npc' && route[1] && <NpcEditor key={route[1]} npcId={route[1]} onBack={() => go('world')} onOpen={go} />}
+        {page === 'quest' && route[1] && <QuestEditor key={route[1]} questId={route[1]} onBack={() => go('world')} onOpen={go} />}
       </Box>
     </Box>
   );

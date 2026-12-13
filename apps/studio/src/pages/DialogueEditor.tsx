@@ -13,6 +13,7 @@ import AddIcon from '@mui/icons-material/AddRounded';
 import DeleteIcon from '@mui/icons-material/DeleteOutlineRounded';
 import { dialogueSchema, type ContentPack, type Dialogue, type DialogueNode, type Effect } from '@elementa/core';
 import { api, ApiError, PACK_ID } from '../api';
+import { ConditionEditor, EffectsEditor, describeCondition } from './RuleEditors';
 
 type LineData = { id: string; node: DialogueNode; entry: boolean; accent: string };
 type LineNode = Node<LineData, 'line'>;
@@ -275,8 +276,21 @@ export function DialogueEditor({ dialogueId, onBack }: { dialogueId: string; onB
               <Typography variant="subtitle2">Points d'entrée</Typography>
               <Typography variant="body2" color="text.secondary">Le premier dont la condition est remplie démarre le dialogue.</Typography>
               {dialogue.entries.map((e, i) => (
-                <Chip key={i} label={`${e.when ? e.when.type : 'par défaut'} → ${e.node}`} variant="outlined" />
+                <Stack key={i} spacing={1} sx={{ p: 1, borderRadius: 1, bgcolor: '#f3fbf6' }} data-testid={`entry-${i}`}>
+                  <Stack direction="row" spacing={1} alignItems="center">
+                    <Typography variant="caption" sx={{ flex: 1 }}>{i + 1}. si {describeCondition(e.when, pack)}</Typography>
+                    <IconButton size="small" disabled={i === 0} onClick={() => update((d) => void d.entries.splice(i - 1, 0, d.entries.splice(i, 1)[0]!))} aria-label="Monter">↑</IconButton>
+                    <IconButton size="small" disabled={dialogue.entries.length === 1} onClick={() => update((d) => void d.entries.splice(i, 1))} aria-label="Retirer le point d'entrée"><DeleteIcon fontSize="small" /></IconButton>
+                  </Stack>
+                  {pack && <ConditionEditor value={e.when} pack={pack} label="Condition" onChange={(c) => update((d) => { if (c) d.entries[i]!.when = c; else delete d.entries[i]!.when; })} />}
+                  <TextField size="small" select label="Commence à" value={e.node} onChange={(ev) => update((d) => void (d.entries[i]!.node = ev.target.value))}>
+                    {nodeIds.map((n) => <MenuItem key={n} value={n}>{n}</MenuItem>)}
+                  </TextField>
+                </Stack>
               ))}
+              <Button size="small" startIcon={<AddIcon />} onClick={() => update((d) => void d.entries.unshift({ when: { type: 'flag', flag: 'nouveau-drapeau' }, node: nodeIds[0]! }))} data-testid="add-entry">
+                Ajouter un point d'entrée
+              </Button>
               <Divider />
               <Typography variant="body2" color="text.secondary">Sélectionnez une réplique dans le graphe pour la modifier.</Typography>
             </Stack>
@@ -316,19 +330,15 @@ export function DialogueEditor({ dialogueId, onBack }: { dialogueId: string; onB
                     </TextField>
                     <IconButton size="small" onClick={() => update((d) => void d.nodes[selectedId]!.choices.splice(i, 1))} aria-label="Retirer le choix"><DeleteIcon fontSize="small" /></IconButton>
                   </Stack>
-                  {c.effects.map((e, k) => <Typography key={k} variant="caption">{describeEffect(e, pack)}</Typography>)}
+                  {pack && <ConditionEditor value={c.when} pack={pack} label="Proposé si" onChange={(w) => update((d) => { const ch = d.nodes[selectedId]!.choices[i]!; if (w) ch.when = w; else delete ch.when; })} />}
+                  {pack && <EffectsEditor effects={c.effects} pack={pack} onChange={(fx) => update((d) => void (d.nodes[selectedId]!.choices[i]!.effects = fx))} testId={`choice-effects-${i}`} />}
                 </Stack>
               ))}
               <Button size="small" startIcon={<AddIcon />} onClick={() => update((d) => void d.nodes[selectedId]!.choices.push({ text: 'Nouveau choix', next: null, effects: [] }))}>
                 Ajouter un choix
               </Button>
-              {sel.effects.length > 0 && (
-                <>
-                  <Typography variant="subtitle2">Effets de jeu</Typography>
-                  {sel.effects.map((e, k) => <Chip key={k} label={describeEffect(e, pack)} color="secondary" variant="outlined" sx={{ justifyContent: 'flex-start' }} />)}
-                  <Typography variant="caption" color="text.secondary">Les effets (quêtes, XP, mini-jeux) sont définis par les modèles et l'équipe de conception.</Typography>
-                </>
-              )}
+              <Typography variant="subtitle2">Effets quand la réplique s'affiche</Typography>
+              {pack && <EffectsEditor effects={sel.effects} pack={pack} onChange={(fx) => update((d) => void (d.nodes[selectedId]!.effects = fx))} testId="node-effects" />}
             </Stack>
           )}
         </Paper>
