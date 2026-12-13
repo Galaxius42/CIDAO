@@ -31,13 +31,13 @@ export default defineConfig({
       timeout: 60_000,
     },
     {
-      command: 'API_PROXY=http://localhost:3101 pnpm --filter @elementa/game exec vite --port 5183 --strictPort --bypass-lock',
+      command: 'CONTENT_DIR=$PWD/test-results/content API_PROXY=http://localhost:3101 pnpm --filter @elementa/game exec vite --port 5183 --strictPort --bypass-lock',
       url: 'http://localhost:5183',
       reuseExistingServer: false,
       timeout: 60_000,
     },
     {
-      command: 'API_PROXY=http://localhost:3101 pnpm --filter @elementa/studio exec vite --port 5184 --strictPort --bypass-lock',
+      command: 'VITE_GAME_URL=http://localhost:5183 API_PROXY=http://localhost:3101 pnpm --filter @elementa/studio exec vite --port 5184 --strictPort --bypass-lock',
       url: 'http://localhost:5184',
       reuseExistingServer: false,
       timeout: 60_000,

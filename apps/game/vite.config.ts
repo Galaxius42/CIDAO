@@ -4,7 +4,8 @@ import { cpSync, createReadStream, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const CONTENT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../content');
+// CONTENT_DIR : les tests e2e servent la même copie du contenu que le serveur de test.
+const CONTENT_DIR = path.resolve(process.env.CONTENT_DIR ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '../../content'));
 
 const MIME: Record<string, string> = {
   '.json': 'application/json',
