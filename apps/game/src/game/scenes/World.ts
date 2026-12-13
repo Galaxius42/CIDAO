@@ -1148,7 +1148,7 @@ export class World extends Phaser.Scene {
       player: () => (this.player ? { x: this.player.sprite.x, y: this.player.sprite.y, facing: this.facing } : null),
       npc: (id: string) => {
         const a = this.npcs.get(id);
-        return a ? { x: a.sprite.x, y: a.baseY } : null;
+        return a ? { x: a.sprite.x, y: a.baseY, sprite: a.sprite.texture.key, height: a.sprite.displayHeight } : null;
       },
       teleport: (x: number, y: number, facing: Direction = 'up') => {
         if (!this.player) return;

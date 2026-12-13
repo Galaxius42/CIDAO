@@ -3,11 +3,13 @@ import { Alert, Box, Button, Card, CardContent, FormControlLabel, IconButton, Me
 import { Stack, Typography } from '../components/layout';
 import ArrowBackIcon from '@mui/icons-material/ArrowBackRounded';
 import SaveIcon from '@mui/icons-material/SaveRounded';
+import UploadIcon from '@mui/icons-material/UploadFileRounded';
 import { npcSchema, type ContentPack, type Npc, type Side } from '@elementa/core';
 import { api, ApiError, PACK_ID, type WorldInfo } from '../api';
 import { slugify } from './ContentLibrary';
 import { flash, takeFlash } from './flash';
 import { SpritePreview } from './SpritePreview';
+import { AppearanceImport } from './AppearanceImport';
 
 const SIDES: Record<Side, string> = { right: 'à droite de', left: 'à gauche de', below: 'devant (sous)', above: 'derrière (au-dessus de)' };
 const IDLE: Record<Npc['idle'], string> = { breathe: 'Respire', hover: 'Flotte', 'look-around': 'Regarde autour' };
@@ -25,6 +27,7 @@ export function NpcEditor({ npcId, onBack, onOpen }: { npcId: string; onBack: ()
   const [side, setSide] = useState<Side>('right');
   const [issues, setIssues] = useState<string[]>([]);
   const [saved, setSaved] = useState<string | null>(() => takeFlash());
+  const [importing, setImporting] = useState(false);
 
   useEffect(() => {
     Promise.all([api.pack(PACK_ID), api.world(PACK_ID)]).then(([p, w]) => {
@@ -124,11 +127,27 @@ export function NpcEditor({ npcId, onBack, onOpen }: { npcId: string; onBack: ()
               </Box>
             ))}
           </Stack>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-            Une nouvelle apparence se crée dans les packs d'art (personnages LPC, packs achetés) : voir docs/asset-pipeline.md.
-          </Typography>
+          <Stack direction="row" spacing={2} alignItems="center" sx={{ mt: 1.5 }} flexWrap="wrap" useFlexGap>
+            <Button variant="outlined" startIcon={<UploadIcon />} onClick={() => setImporting(true)} data-testid="import-appearance">
+              Importer une apparence…
+            </Button>
+            <Typography variant="body2" color="text.secondary" sx={{ flex: '1 1 320px' }}>
+              Feuille du générateur ULPC (ou feuille classique) et portrait : les fichiers et les registres graphiques sont créés automatiquement.
+            </Typography>
+          </Stack>
         </CardContent>
       </Card>
+      <AppearanceImport
+        open={importing}
+        defaultName={npc.name}
+        onClose={() => setImporting(false)}
+        onImported={async (r) => {
+          setWorld(await api.world(PACK_ID));
+          set({ sprite: r.id });
+          setImporting(false);
+          setSaved(`Apparence « ${r.id} » importée (${r.label}) — enregistrez le personnage pour l'utiliser`);
+        }}
+      />
 
       <Card>
         <CardContent>

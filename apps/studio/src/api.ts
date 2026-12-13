@@ -70,6 +70,25 @@ export interface WorldInfo {
   zones: { id: string; title: string }[];
 }
 
+export interface AppearanceUpload {
+  id: string;
+  name: string;
+  authors: string[];
+  license: string;
+  url?: string;
+  /** PNG encodés en base64. */
+  sheet: string;
+  portrait?: string;
+}
+
+export interface AppearanceResult {
+  id: string;
+  format: 'ulpc' | 'lpc' | 'classic';
+  label: string;
+  animations: string[];
+  files: string[];
+}
+
 export interface LiveSession {
   code: string;
   title: string;
@@ -109,6 +128,7 @@ export const api = {
   deleteQuest: (packId: string, id: string) => request<{ packVersion: string }>(`/packs/${packId}/quests/${id}`, { method: 'DELETE' }),
   reorderQuests: (packId: string, order: string[]) =>
     request<{ packVersion: string }>(`/packs/${packId}/quest-order`, { method: 'PUT', body: JSON.stringify({ order }) }),
+  importAppearance: (body: AppearanceUpload) => request<AppearanceResult>('/art/appearances', { method: 'POST', body: JSON.stringify(body) }),
   createLive: (packId: string, title: string) =>
     request<LiveSession>('/live', { method: 'POST', body: JSON.stringify({ packId, title }) }),
   closeLive: (code: string, teacherKey: string) =>

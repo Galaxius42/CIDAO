@@ -1,3 +1,5 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { PNG } from 'pngjs';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
@@ -8,7 +10,7 @@ const SHOTS = 'test-results/screens';
 const STUDIO = 'http://localhost:5184';
 
 type Api = {
-  npc: (id: string) => { x: number; y: number } | null;
+  npc: (id: string) => { x: number; y: number; sprite: string; height: number } | null;
   teleport: (x: number, y: number, facing?: string) => void;
   nearNpc: () => string | null;
   zone: () => string | null;
@@ -132,4 +134,69 @@ test('studio : créer un personnage et sa quête, puis la jouer', async ({ page 
   await finishDialogue(page);
   await expect.poll(() => api(page, (a) => a.state()?.quests['le-noyau-instable']?.status)).toBe('completed');
   expect((await api(page, (a) => a.state()!.xp))!).toBeGreaterThan(xp);
+});
+
+/**
+ * Feuille au format du générateur ULPC (832 px de large, 54 lignes), recomposée à partir d'une
+ * feuille LPC du dépôt (marche, attente, émotion, assis recopiées sur les lignes ULPC).
+ */
+function ulpcFixture(file: string): string {
+  const src = PNG.sync.read(readFileSync('content/art/lpc/characters/npc-leo.png'));
+  const out = new PNG({ width: 13 * 64, height: 54 * 64 });
+  const rows: [number, number][] = [0, 1, 2, 3].flatMap((d) => [[d, 8 + d], [4 + d, 22 + d], [8 + d, 34 + d], [12 + d, 30 + d]] as [number, number][]);
+  for (const [from, to] of rows) PNG.bitblt(src, out, 0, from * 64, 9 * 64, 64, 0, to * 64);
+  mkdirSync('test-results/fixtures', { recursive: true });
+  writeFileSync(file, PNG.sync.write(out));
+  return file;
+}
+
+test('studio : importer une apparence (feuille ULPC) pour un nouveau personnage', async ({ page }) => {
+  test.setTimeout(180_000);
+  const sheet = ulpcFixture('test-results/fixtures/pr-buron.png');
+
+  await page.goto(`${STUDIO}/#/npc/new`);
+  await page.getByTestId('npc-name').fill('Pr Buron');
+  await page.getByTestId('npc-role').fill('Professeur invité');
+  await page.getByTestId('import-appearance').click();
+  // Une image qui n'est pas une feuille de personnage est refusée avec une explication.
+  await page.getByTestId('appearance-sheet').setInputFiles('content/art/lpc/characters/npc-leo-portrait.png');
+  await expect(page.getByTestId('appearance-format')).toContainText('non reconnue');
+  await expect(page.getByTestId('appearance-submit')).toBeDisabled();
+  await page.getByTestId('appearance-sheet').setInputFiles(sheet);
+  await expect(page.getByTestId('appearance-format')).toContainText('générateur ULPC');
+  await expect(page.getByTestId('appearance-format')).toContainText('attente, émotion, assis');
+  await expect(page.getByTestId('appearance-name')).toHaveValue('Pr Buron');
+  await expect(page.getByTestId('appearance-submit')).toBeDisabled(); // crédits exigés par la licence
+  await page.getByTestId('appearance-authors').fill('Contributeur·rices du générateur ULPC (voir crédits exportés)');
+  await expect(page.getByTestId('appearance-submit')).toBeEnabled();
+  await page.locator('.MuiDialogContent-root').evaluate((e) => (e.scrollTop = 0));
+  await page.waitForTimeout(600); // fin des transitions (fondu de la fenêtre, couleur du bouton)
+  await page.screenshot({ path: `${SHOTS}/18-studio-import-apparence.png` });
+  await page.getByTestId('appearance-submit').click();
+  await expect(page.getByTestId('npc-saved')).toContainText('npc-pr-buron');
+  await expect(page.getByTestId('sprite-npc-pr-buron')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await page.getByTestId('sprite-picker').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${SHOTS}/19-studio-apparence-importee.png` });
+  await page.getByTestId('save-npc').click();
+  await expect(page).toHaveURL(/#\/npc\/pr-buron$/);
+
+  // Le personnage existe dans les deux styles graphiques, à la bonne taille.
+  for (const art of ['lpc', 'classic'] as const) {
+    await page.goto(art === 'lpc' ? '/?art=lpc' : '/');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.getByTestId('menu-new').click();
+    await page.getByTestId('player-name').fill('Camille');
+    await page.getByTestId('start-game').click();
+    await page.waitForFunction(() => (window as unknown as { __ELEMENTA__?: { player: () => unknown } }).__ELEMENTA__?.player());
+    const npc = await api(page, (a) => a.npc('pr-buron'));
+    expect(npc?.sprite).toBe('npc-pr-buron');
+    expect(npc!.height).toBe(art === 'lpc' ? 64 : 32);
+    await talkTo(page, 'pr-buron');
+    await expect(page.getByTestId('dialog')).toContainText('Pr Buron');
+    await page.waitForTimeout(1200);
+    await page.screenshot({ path: `${SHOTS}/${art === 'lpc' ? '20' : '21'}-jeu-apparence-importee-${art}.png` });
+    await finishDialogue(page);
+  }
 });
