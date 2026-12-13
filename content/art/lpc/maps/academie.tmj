@@ -10,8 +10,8 @@
  "tileheight": 32,
  "infinite": false,
  "backgroundcolor": "#101b23",
- "nextlayerid": 186,
- "nextobjectid": 186,
+ "nextlayerid": 189,
+ "nextobjectid": 189,
  "properties": [
   {
    "name": "artPack",
@@ -26,7 +26,7 @@
  ],
  "layers": [
   {
-   "id": 166,
+   "id": 169,
    "name": "Sol",
    "type": "group",
    "x": 0,
@@ -35,7 +35,7 @@
    "visible": true,
    "layers": [
     {
-     "id": 164,
+     "id": 167,
      "name": "Ground",
      "type": "tilelayer",
      "width": 40,
@@ -1008,7 +1008,7 @@
      ]
     },
     {
-     "id": 165,
+     "id": 168,
      "name": "Ground Details",
      "type": "tilelayer",
      "width": 40,
@@ -1983,7 +1983,7 @@
    ]
   },
   {
-   "id": 170,
+   "id": 173,
    "name": "Murs",
    "type": "group",
    "x": 0,
@@ -1992,7 +1992,7 @@
    "visible": true,
    "layers": [
     {
-     "id": 167,
+     "id": 170,
      "name": "Wall Base",
      "type": "tilelayer",
      "width": 40,
@@ -2965,7 +2965,7 @@
      ]
     },
     {
-     "id": 168,
+     "id": 171,
      "name": "Wall Details",
      "type": "tilelayer",
      "width": 40,
@@ -3938,7 +3938,7 @@
      ]
     },
     {
-     "id": 169,
+     "id": 172,
      "name": "Static Shadows",
      "type": "tilelayer",
      "width": 40,
@@ -4913,7 +4913,7 @@
    ]
   },
   {
-   "id": 174,
+   "id": 177,
    "name": "Scène",
    "type": "group",
    "x": 0,
@@ -4922,7 +4922,7 @@
    "visible": true,
    "layers": [
     {
-     "id": 171,
+     "id": 174,
      "name": "Furniture",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -5642,7 +5642,7 @@
      ]
     },
     {
-     "id": 172,
+     "id": 175,
      "name": "Objects",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -5825,7 +5825,7 @@
      ]
     },
     {
-     "id": 173,
+     "id": 176,
      "name": "Entities",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -5900,13 +5900,32 @@
        "point": true,
        "rotation": 0,
        "visible": true
+      },
+      {
+       "id": 137,
+       "name": "retour-reserve",
+       "type": "",
+       "x": 1104,
+       "y": 204.8,
+       "width": 0,
+       "height": 0,
+       "point": true,
+       "rotation": 0,
+       "visible": true,
+       "properties": [
+        {
+         "name": "facing",
+         "value": "down",
+         "type": "string"
+        }
+       ]
       }
      ]
     }
    ]
   },
   {
-   "id": 177,
+   "id": 180,
    "name": "Dessus",
    "type": "group",
    "x": 0,
@@ -5915,7 +5934,7 @@
    "visible": true,
    "layers": [
     {
-     "id": 175,
+     "id": 178,
      "name": "Foreground",
      "type": "tilelayer",
      "width": 40,
@@ -6888,7 +6907,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 179,
      "name": "Ceiling",
      "type": "tilelayer",
      "width": 40,
@@ -7863,7 +7882,7 @@
    ]
   },
   {
-   "id": 185,
+   "id": 188,
    "name": "Logique",
    "type": "group",
    "x": 0,
@@ -7872,7 +7891,7 @@
    "visible": true,
    "layers": [
     {
-     "id": 178,
+     "id": 181,
      "name": "Lighting",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -7882,7 +7901,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 137,
+       "id": 138,
        "name": "fenetre-biblio-4",
        "type": "",
        "x": 144,
@@ -7916,7 +7935,7 @@
        ]
       },
       {
-       "id": 138,
+       "id": 139,
        "name": "fenetre-biblio-9",
        "type": "",
        "x": 304,
@@ -7950,7 +7969,7 @@
        ]
       },
       {
-       "id": 139,
+       "id": 140,
        "name": "fenetre-hall-15",
        "type": "",
        "x": 496,
@@ -7984,7 +8003,7 @@
        ]
       },
       {
-       "id": 140,
+       "id": 141,
        "name": "fenetre-hall-18",
        "type": "",
        "x": 592,
@@ -8018,7 +8037,7 @@
        ]
       },
       {
-       "id": 141,
+       "id": 142,
        "name": "fenetre-hall-21",
        "type": "",
        "x": 688,
@@ -8052,7 +8071,7 @@
        ]
       },
       {
-       "id": 142,
+       "id": 143,
        "name": "fenetre-hall-24",
        "type": "",
        "x": 784,
@@ -8086,7 +8105,7 @@
        ]
       },
       {
-       "id": 143,
+       "id": 144,
        "name": "fenetre-labo-30",
        "type": "",
        "x": 976,
@@ -8120,7 +8139,7 @@
        ]
       },
       {
-       "id": 144,
+       "id": 145,
        "name": "fenetre-labo-35",
        "type": "",
        "x": 1136,
@@ -8154,7 +8173,7 @@
        ]
       },
       {
-       "id": 145,
+       "id": 146,
        "name": "plafonnier-labo-1",
        "type": "",
        "x": 979.2,
@@ -8183,7 +8202,7 @@
        ]
       },
       {
-       "id": 146,
+       "id": 147,
        "name": "plafonnier-labo-2",
        "type": "",
        "x": 1132.8,
@@ -8214,7 +8233,7 @@
      ]
     },
     {
-     "id": 179,
+     "id": 182,
      "name": "Effects",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -8224,7 +8243,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 158,
+       "id": 161,
        "name": "poussiere-bibliotheque",
        "type": "",
        "x": 64,
@@ -8242,7 +8261,7 @@
        ]
       },
       {
-       "id": 159,
+       "id": 162,
        "name": "poussiere-grand-hall",
        "type": "",
        "x": 416,
@@ -8260,7 +8279,7 @@
        ]
       },
       {
-       "id": 160,
+       "id": 163,
        "name": "poussiere-laboratoire",
        "type": "",
        "x": 896,
@@ -8278,7 +8297,7 @@
        ]
       },
       {
-       "id": 161,
+       "id": 164,
        "name": "bulles-paillasse-1",
        "type": "",
        "x": 966.4,
@@ -8302,7 +8321,7 @@
        ]
       },
       {
-       "id": 162,
+       "id": 165,
        "name": "bulles-paillasse-2",
        "type": "",
        "x": 1148.8,
@@ -8328,7 +8347,7 @@
      ]
     },
     {
-     "id": 180,
+     "id": 183,
      "name": "Collisions",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -9033,7 +9052,7 @@
      ]
     },
     {
-     "id": 181,
+     "id": 184,
      "name": "Interactions",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -9043,7 +9062,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 155,
+       "id": 156,
        "name": "porte-bibliotheque",
        "type": "",
        "x": 192,
@@ -9066,7 +9085,7 @@
        ]
       },
       {
-       "id": 156,
+       "id": 157,
        "name": "porte-grand-hall",
        "type": "",
        "x": 576,
@@ -9089,7 +9108,7 @@
        ]
       },
       {
-       "id": 157,
+       "id": 158,
        "name": "porte-laboratoire",
        "type": "",
        "x": 1024,
@@ -9110,11 +9129,33 @@
          "type": "string"
         }
        ]
+      },
+      {
+       "id": 159,
+       "name": "porte-reserve",
+       "type": "",
+       "x": 1088,
+       "y": 128,
+       "width": 32,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 160,
+       "name": "armoire-reactifs",
+       "type": "",
+       "x": 1152,
+       "y": 128,
+       "width": 32,
+       "height": 64,
+       "rotation": 0,
+       "visible": true
       }
      ]
     },
     {
-     "id": 182,
+     "id": 185,
      "name": "Navigation",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -9124,7 +9165,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 163,
+       "id": 166,
        "name": "ronde-couloir",
        "type": "path",
        "x": 0,
@@ -9157,7 +9198,7 @@
      ]
     },
     {
-     "id": 183,
+     "id": 186,
      "name": "Audio Zones",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -9167,7 +9208,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 151,
+       "id": 152,
        "name": "ambiance-bibliotheque",
        "type": "",
        "x": 64,
@@ -9190,7 +9231,7 @@
        ]
       },
       {
-       "id": 152,
+       "id": 153,
        "name": "ambiance-grand-hall",
        "type": "",
        "x": 416,
@@ -9213,7 +9254,7 @@
        ]
       },
       {
-       "id": 153,
+       "id": 154,
        "name": "ambiance-laboratoire",
        "type": "",
        "x": 896,
@@ -9236,7 +9277,7 @@
        ]
       },
       {
-       "id": 154,
+       "id": 155,
        "name": "ambiance-couloir",
        "type": "",
        "x": 64,
@@ -9261,7 +9302,7 @@
      ]
     },
     {
-     "id": 184,
+     "id": 187,
      "name": "Zones",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -9271,7 +9312,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 147,
+       "id": 148,
        "name": "bibliotheque",
        "type": "",
        "x": 64,
@@ -9309,7 +9350,7 @@
        ]
       },
       {
-       "id": 148,
+       "id": 149,
        "name": "grand-hall",
        "type": "",
        "x": 416,
@@ -9347,7 +9388,7 @@
        ]
       },
       {
-       "id": 149,
+       "id": 150,
        "name": "laboratoire",
        "type": "",
        "x": 896,
@@ -9385,7 +9426,7 @@
        ]
       },
       {
-       "id": 150,
+       "id": 151,
        "name": "couloir",
        "type": "",
        "x": 64,

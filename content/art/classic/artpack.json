@@ -15,6 +15,30 @@
         "project-original"
       ],
       "notes": "Repli historique : conservé jusqu’à validation de la nouvelle direction artistique."
+    },
+    {
+      "id": "lpc-revised",
+      "title": "LPC Revised (Eliza Wyatt et contributeurs)",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)",
+        "Lanea Zimmerman (Sharm)",
+        "Stephen Challener (Redshrike)",
+        "BlueCarrot16",
+        "BenCreating",
+        "Durrani",
+        "YuriNikolai",
+        "Craftpix.net 2D Game Assets",
+        "Salvador Oblea Jr. (joblea)"
+      ],
+      "licenses": [
+        "OGA-BY-3.0"
+      ],
+      "urls": [
+        "https://github.com/justgook/LPC-rework",
+        "https://opengameart.org/users/deaths-darling"
+      ],
+      "credits": "../lpc/CREDITS-lpc-revised.md",
+      "notes": "Porte animée des objets interactifs, partagée avec le pack lpc (affichée à l’échelle 1/2)."
     }
   ],
   "assets": [
@@ -1030,6 +1054,42 @@
         }
       },
       "description": "Dr Kelvin (repli : feuille historique classmate-2)"
+    },
+    {
+      "id": "door-panel",
+      "source": "lpc-revised",
+      "file": "../lpc/props/door-panel.png",
+      "description": "Porte à panneaux animée (portes des objets interactifs)",
+      "category": "prop",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 80
+      },
+      "frames": [
+        {
+          "x": 40,
+          "y": 0
+        },
+        {
+          "x": 80,
+          "y": 0
+        },
+        {
+          "x": 120,
+          "y": 0
+        }
+      ],
+      "fps": 12,
+      "anchor": {
+        "x": 24,
+        "y": 76
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 0.5
     }
   ]
 }

@@ -253,6 +253,15 @@ for (const [id, spec] of Object.entries(PROPS)) {
   };
 }
 writeFileSync(path.join(OUT, 'props.json'), JSON.stringify(propMeta, null, 2) + '\n');
+// Porte animée (Lanea Zimmerman, Eliza Wyatt) : frames 3 → 0 de la planche = fermée → ouverte vers l'intérieur.
+// Chaque frame est recadrée sur 40×80 px autour du battant (charnière à gauche).
+const DOOR_SHEET = 'Structure/Doors/32x64px Doors/15 Panel Door A.png';
+const DOOR = { w: 40, h: 80, sx: 24, sy: 20 };
+const door = blank(DOOR.w * 4, DOOR.h);
+[3, 2, 1, 0].forEach((col, k) => copy(door, sheet(DOOR_SHEET), col * 64 + DOOR.sx, DOOR.sy, DOOR.w, DOOR.h, k * DOOR.w, 0));
+writeFileSync(path.join(OUT, 'props', 'door-panel.png'), PNG.sync.write(door));
+credits.set('Structure/Doors', 'Structure/Doors/Credits.txt');
+
 
 // Crédits détaillés (copie des fiches « Credits.txt » des dossiers utilisés)
 for (const rel of ['Structure/Walls', 'Structure/Floor', 'Structure/Windows', 'Structure/Wall Borders']) credits.set(rel, `${rel}/Credits.txt`);
@@ -288,7 +297,7 @@ const pack = artPackSchema.parse({
   version: '0.1.0',
   tileSize: 32,
   fallback: 'classic',
-  maps: { academie: 'maps/academie.tmj' },
+  maps: { academie: 'maps/academie.tmj', reserve: 'maps/reserve.tmj' },
   sources: [
     {
       id: 'ulpc',
@@ -351,6 +360,19 @@ const pack = artPackSchema.parse({
         ...(meta.light ? { light: meta.light } : {}),
       };
     }),
+    {
+      // Porte des objets interactifs : frame 0 fermée, 1-3 ouverture (le moteur la joue à l'ouverture).
+      id: 'door-panel',
+      category: 'prop',
+      source: 'lpc-revised',
+      file: 'props/door-panel.png',
+      description: 'Porte à panneaux animée (portes des objets interactifs)',
+      crop: { x: 0, y: 0, w: DOOR.w, h: DOOR.h },
+      frames: [1, 2, 3].map((k) => ({ x: k * DOOR.w, y: 0 })),
+      fps: 12,
+      anchor: { x: 24, y: 76 },
+      occludes: false,
+    },
   ],
 });
 writeFileSync(path.join(OUT, 'artpack.json'), JSON.stringify(pack, null, 2) + '\n');

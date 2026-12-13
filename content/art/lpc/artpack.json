@@ -5,7 +5,8 @@
   "tileSize": 32,
   "fallback": "classic",
   "maps": {
-    "academie": "maps/academie.tmj"
+    "academie": "maps/academie.tmj",
+    "reserve": "maps/reserve.tmj"
   },
   "sources": [
     {
@@ -3272,6 +3273,41 @@
       "sortOffset": 0,
       "layer": "object",
       "occludes": true
+    },
+    {
+      "id": "door-panel",
+      "source": "lpc-revised",
+      "file": "props/door-panel.png",
+      "description": "Porte à panneaux animée (portes des objets interactifs)",
+      "category": "prop",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 80
+      },
+      "frames": [
+        {
+          "x": 40,
+          "y": 0
+        },
+        {
+          "x": 80,
+          "y": 0
+        },
+        {
+          "x": 120,
+          "y": 0
+        }
+      ],
+      "fps": 12,
+      "anchor": {
+        "x": 24,
+        "y": 76
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false
     }
   ]
 }

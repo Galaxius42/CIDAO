@@ -6,48 +6,22 @@
  * « Murs » pour peindre les dessus de murs, mobilier = objets-tuiles visibles dans l'éditeur).
  *   pnpm map:benchmark
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createLpcMap, pr, type Prop } from './lpc-map';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ART = path.join(ROOT, 'content/art/lpc');
-const meta = JSON.parse(readFileSync(path.join(ART, 'tilesets/interior.tiles.json'), 'utf8')) as {
-  columns: number;
-  count: number;
-  tiles: Record<string, { index: number; collides: boolean }>;
-};
-const props = JSON.parse(readFileSync(path.join(ART, 'props.json'), 'utf8')) as Record<string, { file: string; width: number; height: number; layer: string; description: string }>;
 
-const T = 32;
+/* ============================ Académie (40×24) ============================ */
+
 const W = 40;
 const H = 24;
-const gid = (name: string) => {
-  const t = meta.tiles[name];
-  if (!t) throw new Error(`tuile inconnue : ${name}`);
-  return t.index + 1;
-};
-
-type Grid = number[];
-const grid = (): Grid => new Array(W * H).fill(0);
-const L = { ground: grid(), details: grid(), wallBase: grid(), wallDetails: grid(), shadows: grid(), foreground: grid(), ceiling: grid() };
-const put = (g: Grid, x: number, y: number, v: number) => {
-  if (x >= 0 && y >= 0 && x < W && y < H) g[y * W + x] = v;
-};
+const M = createLpcMap(ART, W, H, 11);
+const { at, rect, put, gid, L, obj, point, area } = M;
 
 /* ------------------------------- plan ------------------------------- */
-
-type Cell = 'void' | 'top' | 'face' | 'floor';
-const cells: Cell[] = new Array(W * H).fill('void');
-const floorStyle: string[] = new Array(W * H).fill('');
-const at = (x: number, y: number): Cell => (x < 0 || y < 0 || x >= W || y >= H ? 'void' : cells[y * W + x]!);
-const set = (x: number, y: number, c: Cell, style = '') => {
-  cells[y * W + x] = c;
-  if (style) floorStyle[y * W + x] = style;
-};
-const rect = (x0: number, y0: number, x1: number, y1: number, c: Cell, style = '') => {
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) set(x, y, c, style);
-};
 
 interface Room {
   id: string;
@@ -83,45 +57,8 @@ for (const r of ROOMS) {
 
 /* ------------------------------- tuiles ------------------------------- */
 
-let seed = 11;
-const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const variants = (prefix: string) => Object.keys(meta.tiles).filter((n) => n.startsWith(`${prefix}-`) && /-\d+$/.test(n));
-
-for (let y = 0; y < H; y++)
-  for (let x = 0; x < W; x++) {
-    const c = at(x, y);
-    if (c === 'floor') {
-      const style = floorStyle[y * W + x]!;
-      const v = variants(style);
-      // Carrelage du hall : motif 2×2 régulier ; autres sols : variantes aléatoires pondérées.
-      const name = style === 'floor-hall' ? `${style}-${(x % 2) + 2 * (y % 2)}` : v[rand() < 0.7 ? 0 : Math.floor(rand() * v.length)]!;
-      put(L.ground, x, y, gid(name));
-    }
-    if (c === 'top') {
-      // Dessus de mur : choix par voisins (autotile 4 directions).
-      const n = at(x, y - 1) === 'top';
-      const s = at(x, y + 1) === 'top';
-      const w = at(x - 1, y) === 'top';
-      const e = at(x + 1, y) === 'top';
-      const col = !w && !e ? 'v' : !w ? 'l' : !e ? 'r' : 'm';
-      const row = !n && !s ? 'h' : !n ? 't' : !s ? 'b' : 'm';
-      let name: string;
-      if (col === 'v' && row === 'h') name = 'top-o';
-      else if (col === 'v') name = ({ t: 'top-vt', m: 'top-vm', b: 'top-vb' } as Record<string, string>)[row]!;
-      else if (row === 'h') name = ({ l: 'top-hl', m: 'top-hm', r: 'top-hr' } as Record<string, string>)[col]!;
-      else name = `top-${row === 'm' ? '' : row}${col === 'm' ? (row === 'm' ? 'c' : '') : col}`;
-      put(L.ceiling, x, y, gid(name));
-    }
-  }
-
-// Façades : chaque segment horizontal reçoit bords gauche/droit, 3 rangées.
-function faces(y0: number, paint: (x: number) => string) {
-  for (let x = 0; x < W; x++) {
-    if (at(x, y0) !== 'face') continue;
-    const col = at(x - 1, y0) !== 'face' ? 'l' : at(x + 1, y0) !== 'face' ? 'r' : 'm';
-    for (let k = 0; k < 3; k++) put(L.wallBase, x, y0 + k, gid(`wall-${paint(x)}-${col}${k}`));
-  }
-}
+M.paintFloorsAndTops();
+const faces = M.faces;
 const roomAt = (x: number) => ROOMS.find((r) => x >= r.x0 && x <= r.x1);
 faces(2, (x) => roomAt(x)!.paint);
 faces(14, () => 'corridor');
@@ -137,46 +74,10 @@ for (const r of ROOMS) {
   }
 }
 
-// Ombres portées au pied des murs (calque « Static Shadows »).
-for (let y = 0; y < H; y++)
-  for (let x = 0; x < W; x++) {
-    if (at(x, y) !== 'floor') continue;
-    const top = at(x, y - 1) === 'face' || at(x, y - 1) === 'top';
-    const left = at(x - 1, y) === 'top';
-    const right = at(x + 1, y) === 'top';
-    if (top && left) put(L.shadows, x, y, gid('shadow-corner'));
-    else if (top) put(L.shadows, x, y, gid('shadow-top'));
-    else if (left) put(L.shadows, x, y, gid('shadow-left'));
-    else if (right) put(L.shadows, x, y, gid('shadow-right'));
-  }
+M.shadows();
 
 /* ------------------------------- objets ------------------------------- */
 
-const PROP_IDS = Object.keys(props);
-const TILES_FIRSTGID = 1;
-const PROPS_FIRSTGID = TILES_FIRSTGID + meta.count;
-let nextId = 1;
-type Prop = { name: string; value: unknown; type: string };
-const pr = (name: string, value: string | number | boolean): Prop => ({ name, value, type: typeof value === 'number' ? (Number.isInteger(value) ? 'int' : 'float') : typeof value === 'boolean' ? 'bool' : name.includes('color') || name === 'ambient' || name === 'grade-tint' ? 'color' : 'string' });
-
-/** Pose un objet du registre : (cx, by) = milieu du bas en tuiles. */
-function obj(id: string, cx: number, by: number, extra: Prop[] = []) {
-  const m = props[id];
-  if (!m) throw new Error(`objet inconnu : ${id}`);
-  return {
-    id: nextId++,
-    name: id,
-    type: '',
-    gid: PROPS_FIRSTGID + PROP_IDS.indexOf(id),
-    x: Math.round(cx * T - m.width / 2),
-    y: Math.round(by * T),
-    width: m.width,
-    height: m.height,
-    rotation: 0,
-    visible: true,
-    ...(extra.length ? { properties: extra } : {}),
-  };
-}
 const onTable = [pr('sortOffset', 24)];
 
 const furniture = [
@@ -248,21 +149,7 @@ const wallItems = [
   obj('painting-abstract', 28.5, 15.4),
 ];
 
-// Collisions : murs (dessus + façades) fusionnés par rangées.
-const collisions: object[] = [];
-for (let y = 0; y < H; y++) {
-  let x = 0;
-  while (x < W) {
-    if (at(x, y) === 'top' || at(x, y) === 'face') {
-      const x0 = x;
-      while (x < W && (at(x, y) === 'top' || at(x, y) === 'face')) x++;
-      collisions.push({ id: nextId++, name: 'mur', type: 'wall', x: x0 * T, y: y * T, width: (x - x0) * T, height: T, rotation: 0, visible: true });
-    } else x++;
-  }
-}
-
-const point = (name: string, x: number, y: number, properties: Prop[] = [], type = '') => ({ id: nextId++, name, type, x: x * T, y: y * T, width: 0, height: 0, point: true, rotation: 0, visible: true, ...(properties.length ? { properties } : {}) });
-const area = (name: string, x: number, y: number, w: number, h: number, properties: Prop[] = [], type = '') => ({ id: nextId++, name, type, x: x * T, y: y * T, width: w * T, height: h * T, rotation: 0, visible: true, ...(properties.length ? { properties } : {}) });
+const collisions = M.wallCollisions();
 
 const spawns = [
   point('player-start', 19.5, 19.6, [pr('facing', 'up')]),
@@ -270,6 +157,8 @@ const spawns = [
   point('npc-leo', 8.5, 11.4),
   point('npc-becher', 33, 10.2),
   point('npc-kelvin', 27.5, 18.4),
+  // Retour de la réserve (porte du laboratoire)
+  point('retour-reserve', 34.5, 6.4, [pr('facing', 'down')]),
 ];
 const lightsObjs = [
   // Lumière du jour par les fenêtres (couleur selon la pièce)
@@ -288,10 +177,15 @@ const audio = [
   ...ROOMS.map((r) => area(`ambiance-${r.id}`, r.x0, 2, r.x1 - r.x0 + 1, 11, [pr('ambience', r.ambience), pr('volume', 0.6)])),
   area('ambiance-couloir', CORRIDOR.x0, 13, CORRIDOR.x1 - CORRIDOR.x0 + 1, 9, [pr('ambience', 'corridor'), pr('volume', 0.4)]),
 ];
-const interactions = ROOMS.map((r) => {
-  const [a, b] = DOORS[r.id]!;
-  return area(`porte-${r.id}`, a, 13, b - a + 1, 4, [pr('kind', 'door'), pr('to', r.id)]);
-});
+const interactions = [
+  ...ROOMS.map((r) => {
+    const [a, b] = DOORS[r.id]!;
+    return area(`porte-${r.id}`, a, 13, b - a + 1, 4, [pr('kind', 'door'), pr('to', r.id)]);
+  }),
+  // Objets interactifs du contenu (interactables.json) : le nom de l'objet = identifiant.
+  area('porte-reserve', 34, 4, 1, 1),
+  area('armoire-reactifs', 36, 4, 1, 2),
+];
 const effects = [
   ...['bibliotheque', 'grand-hall', 'laboratoire'].map((id) => {
     const r = ROOMS.find((x) => x.id === id)!;
@@ -301,95 +195,87 @@ const effects = [
   point('bulles-paillasse-2', 35.9, 8.1, [pr('effect', 'bubbles'), pr('color', '#62a8e5')]),
 ];
 const navigation = [
-  { id: nextId++, name: 'ronde-couloir', type: 'path', x: 0, y: 0, rotation: 0, visible: true, polyline: [[4, 19], [12, 19.5], [20, 19], [28, 19.5], [36, 19]].map(([x, y]) => ({ x: x! * T, y: y! * T })) },
+  M.polyline('ronde-couloir', [[4, 19], [12, 19.5], [20, 19], [28, 19.5], [36, 19]]),
 ];
 
 /* ------------------------------- export ------------------------------- */
 
-const tileLayer = (name: string, data: Grid, extra: object = {}) => ({ id: nextId++, name, type: 'tilelayer', width: W, height: H, x: 0, y: 0, opacity: 1, visible: true, data, ...extra });
-const objectLayer = (name: string, objects: object[], extra: object = {}) => ({ id: nextId++, name, type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: 1, visible: true, objects, ...extra });
-const group = (name: string, layers: object[]) => ({ id: nextId++, name, type: 'group', x: 0, y: 0, opacity: 1, visible: true, layers });
-
-// Wang set « Murs » (bords) : permet de peindre les dessus de murs au pinceau dans Tiled.
-const WANG: Record<string, [number, number, number, number]> = {
-  // [haut, droite, bas, gauche] : 1 = le mur continue de ce côté
-  'top-tl': [0, 1, 1, 0], 'top-t': [0, 1, 1, 1], 'top-tr': [0, 0, 1, 1], 'top-l': [1, 1, 1, 0], 'top-c': [1, 1, 1, 1], 'top-r': [1, 0, 1, 1],
-  'top-bl': [1, 1, 0, 0], 'top-b': [1, 1, 0, 1], 'top-br': [1, 0, 0, 1], 'top-vt': [0, 0, 1, 0], 'top-vm': [1, 0, 1, 0], 'top-vb': [1, 0, 0, 0],
-  'top-hl': [0, 1, 0, 0], 'top-hm': [0, 1, 0, 1], 'top-hr': [0, 0, 0, 1], 'top-o': [0, 0, 0, 0],
-};
-
-const map = {
-  type: 'map',
-  version: '1.10',
-  tiledversion: '1.11.2',
-  orientation: 'orthogonal',
-  renderorder: 'right-down',
-  width: W,
-  height: H,
-  tilewidth: T,
-  tileheight: T,
-  infinite: false,
-  backgroundcolor: '#101b23',
-  nextlayerid: 0,
-  nextobjectid: 0,
-  properties: [pr('artPack', 'lpc'), pr('description', 'Art Benchmark — hall, bibliothèque, laboratoire, couloir (ressources LPC)')],
-  layers: [
-    group('Sol', [tileLayer('Ground', L.ground), tileLayer('Ground Details', L.details)]),
-    group('Murs', [tileLayer('Wall Base', L.wallBase), tileLayer('Wall Details', L.wallDetails), tileLayer('Static Shadows', L.shadows, { opacity: 1 })]),
-    group('Scène', [objectLayer('Furniture', [...furniture, ...wallItems]), objectLayer('Objects', small), objectLayer('Entities', spawns)]),
-    group('Dessus', [tileLayer('Foreground', L.foreground), tileLayer('Ceiling', L.ceiling)]),
-    group('Logique', [
-      objectLayer('Lighting', lightsObjs),
-      objectLayer('Effects', effects),
-      objectLayer('Collisions', collisions, { visible: false }),
-      objectLayer('Interactions', interactions),
-      objectLayer('Navigation', navigation),
-      objectLayer('Audio Zones', audio),
-      objectLayer('Zones', zones),
-    ]),
-  ],
-  tilesets: [
-    {
-      firstgid: TILES_FIRSTGID,
-      name: 'interior',
-      image: '../tilesets/interior.png',
-      imagewidth: meta.columns * T,
-      imageheight: Math.ceil(meta.count / meta.columns) * T,
-      tilewidth: T,
-      tileheight: T,
-      tilecount: meta.count,
-      columns: meta.columns,
-      margin: 0,
-      spacing: 0,
-      tiles: Object.entries(meta.tiles)
-        .filter(([, t]) => t.collides)
-        .map(([, t]) => ({ id: t.index, properties: [pr('collides', true)] })),
-      wangsets: [
-        {
-          name: 'Murs',
-          type: 'edge',
-          tile: meta.tiles['top-c']!.index,
-          colors: [{ name: 'Mur', color: '#d9ba78', tile: meta.tiles['top-c']!.index, probability: 1 }],
-          wangtiles: Object.entries(WANG).map(([name, [t, r, b, l]]) => ({ tileid: meta.tiles[name]!.index, wangid: [t, 0, r, 0, b, 0, l, 0] })),
-        },
-      ],
-    },
-    {
-      firstgid: PROPS_FIRSTGID,
-      name: 'props',
-      tilewidth: Math.max(...Object.values(props).map((m) => m.width)),
-      tileheight: Math.max(...Object.values(props).map((m) => m.height)),
-      tilecount: PROP_IDS.length,
-      columns: 0,
-      margin: 0,
-      spacing: 0,
-      grid: { orientation: 'orthogonal', width: 1, height: 1 },
-      tiles: PROP_IDS.map((id, i) => ({ id: i, image: `../${props[id]!.file}`, imagewidth: props[id]!.width, imageheight: props[id]!.height, properties: [pr('asset', id)] })),
-    },
-  ],
-};
-map.nextlayerid = nextId;
-map.nextobjectid = nextId;
+const academie = M.build({
+  description: 'Art Benchmark — hall, bibliothèque, laboratoire, couloir (ressources LPC)',
+  furniture: [...furniture, ...wallItems],
+  small,
+  entities: spawns,
+  lighting: lightsObjs,
+  effects,
+  collisions,
+  interactions,
+  navigation,
+  audio,
+  zones,
+});
 mkdirSync(path.join(ART, 'maps'), { recursive: true });
-writeFileSync(path.join(ART, 'maps/academie.tmj'), JSON.stringify(map, null, 1) + '\n');
-console.log(`✔ Art Benchmark ${W}×${H} tuiles de ${T} px : ${furniture.length + wallItems.length + small.length} objets, ${lightsObjs.length} lumières → content/art/lpc/maps/academie.tmj`);
+writeFileSync(path.join(ART, 'maps/academie.tmj'), JSON.stringify(academie, null, 1) + '\n');
+console.log(`✔ Art Benchmark ${W}×${H} tuiles de 32 px : ${furniture.length + wallItems.length + small.length} objets, ${lightsObjs.length} lumières → content/art/lpc/maps/academie.tmj`);
+
+/* ======================= Réserve de chimie (16×16) ======================= */
+{
+  const R = createLpcMap(ART, 16, 16, 23);
+  R.rect(1, 1, 14, 14, 'top');
+  // Zone de stockage au nord, entrée au sud ; une ouverture d'une tuile (x = 7) fermée par une porte.
+  R.rect(3, 2, 12, 4, 'face');
+  R.rect(3, 5, 12, 6, 'floor', 'floor-lab');
+  R.rect(2, 8, 13, 10, 'face');
+  R.rect(2, 11, 13, 13, 'floor', 'floor-corridor');
+  R.rect(7, 7, 7, 10, 'floor', 'floor-lab');
+  R.paintFloorsAndTops();
+  R.faces(2, () => 'lab');
+  R.faces(8, () => 'corridor');
+  R.shadows();
+
+  const onTable = [pr('sortOffset', 24)];
+  const furniture = [
+    R.obj('glassware-cabinet', 3.5, 5.9),
+    R.obj('glassware-cabinet', 4.5, 5.9),
+    R.obj('glassware-cabinet', 5.5, 5.9),
+    R.obj('glass-cabinet', 9.5, 5.9),
+    R.obj('glass-cabinet', 10.5, 5.9),
+    R.obj('fridge', 12, 6.0),
+    R.obj('workbench', 3.2, 13.8),
+    R.obj('reading-table', 5.9, 13.8),
+    R.obj('planter-palm', 13.3, 13.9),
+    R.obj('boxes', 13.2, 11.9),
+  ];
+  const wall = [R.obj('wall-sconce', 4.5, 9.3), R.obj('painting-abstract', 9.5, 9.2)];
+  const small = [R.obj('laptop', 3.1, 13.0, onTable), R.obj('papers', 6.1, 13.1, onTable)];
+  const collisions = R.wallCollisions();
+  const entities = [R.point('entree', 11.5, 12.3, [pr('facing', 'down')])];
+  const lighting = [
+    R.point('plafonnier-stockage', 7.5, 6, [pr('color', '#eef8ff'), pr('radius', 170), pr('intensity', 0.35)]),
+    R.point('plafonnier-entree', 7.5, 12.5, [pr('color', '#ffe9c8'), pr('radius', 190), pr('intensity', 0.35)]),
+    R.point('ecran-console', 3.1, 12.6, [pr('color', '#7cc8ff'), pr('radius', 60), pr('intensity', 0.6)]),
+  ];
+  const interactions = [
+    R.area('porte-sortie-reserve', 11, 10, 1, 1),
+    R.area('porte-stockage', 7, 10, 1, 1),
+    R.area('console-ventilation', 2, 12, 2, 2),
+    R.area('fiche-securite', 5, 12.6, 2, 1.2),
+    R.area('flacons', 3, 4.6, 3, 1.4),
+  ];
+  const zones = [R.area('reserve', 2, 2, 12, 12, [pr('title', 'Réserve de chimie'), pr('ambient', '#8f9aa8'), pr('grade-tint', '#eef4ff'), pr('grade-saturation', 0), pr('grade-brightness', 1)])];
+  const audio = [R.area('ambiance-reserve', 2, 2, 12, 12, [pr('ambience', 'lab'), pr('volume', 0.5)])];
+  const reserve = R.build({
+    description: 'Réserve de chimie : entrée, console de ventilation, zone de stockage fermée par une porte',
+    furniture: [...furniture, ...wall],
+    small,
+    entities,
+    lighting,
+    effects: [],
+    collisions,
+    interactions,
+    navigation: [],
+    audio,
+    zones,
+  });
+  writeFileSync(path.join(ART, 'maps/reserve.tmj'), JSON.stringify(reserve, null, 1) + '\n');
+  console.log('✔ Réserve 16×16 tuiles de 32 px → content/art/lpc/maps/reserve.tmj');
+}

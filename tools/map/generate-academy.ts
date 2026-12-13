@@ -229,6 +229,8 @@ const spawns = [
   point('npc-leo', 'spawn', 7.5, 18.4),
   point('npc-becher', 'spawn', 36, 7.2),
   point('npc-kelvin', 'spawn', 24.5, 16.6),
+  // Retour de la réserve (porte du laboratoire)
+  point('retour-reserve', 'spawn', 38.5, 4.4, [{ name: 'facing', type: 'string', value: 'down' }]),
 ];
 
 const lights = [
@@ -272,6 +274,9 @@ const zones = [
   zone('cour', "Cour de l'académie", 0, 27, 44, 13, { tint: '#fff6ea', saturation: 0.1, brightness: 1.04 }),
 ];
 
+/** Objets interactifs du contenu (interactables.json) : le nom du rectangle = identifiant de l'objet. */
+const interactions = [rect('porte-reserve', 'interaction', 38, 2, 1, 1), rect('armoire-reactifs', 'interaction', 40, 3, 2, 1)];
+
 /* ------------------------------ export ------------------------------ */
 const tileLayer = (id: number, name: LayerName) => ({
   id, name, type: 'tilelayer', width: W, height: H, x: 0, y: 0, opacity: 1, visible: true, data: layers[name],
@@ -281,6 +286,27 @@ const objectLayer = (id: number, name: string, objects: object[]) => ({
 });
 
 const tsRows = Math.ceil(meta.count / meta.columns);
+const tilesetJson = {
+  firstgid: 1,
+  name: 'academie',
+  image: '../tilesets/academie.png',
+  imagewidth: meta.columns * T,
+  imageheight: tsRows * T,
+  tilewidth: T,
+  tileheight: T,
+  columns: meta.columns,
+  tilecount: meta.columns * tsRows,
+  margin: 0,
+  spacing: 0,
+  tiles: Object.values(meta.tiles)
+    .filter((t) => t.collides || t.animation)
+    .map((t) => ({
+      id: t.index,
+      ...(t.collides ? { properties: [{ name: 'collides', type: 'bool', value: true }] } : {}),
+      // Animation au format Tiled : jouée par le moteur (World.animateTiles).
+      ...(t.animation ? { animation: t.animation.map((f) => ({ tileid: f.index, duration: f.duration })) } : {}),
+    })),
+};
 const map = {
   type: 'map',
   version: '1.10',
@@ -293,7 +319,7 @@ const map = {
   height: H,
   tilewidth: T,
   tileheight: T,
-  nextlayerid: 9,
+  nextlayerid: 10,
   nextobjectid: nextId,
   properties: [{ name: 'title', type: 'string', value: 'Académie Elementa' }],
   layers: [
@@ -305,31 +331,85 @@ const map = {
     objectLayer(6, 'Spawns', spawns),
     objectLayer(7, 'Lights', lights),
     objectLayer(8, 'Zones', zones),
+    objectLayer(9, 'Interactions', interactions),
   ],
-  tilesets: [
-    {
-      firstgid: 1,
-      name: 'academie',
-      image: '../tilesets/academie.png',
-      imagewidth: meta.columns * T,
-      imageheight: tsRows * T,
-      tilewidth: T,
-      tileheight: T,
-      columns: meta.columns,
-      tilecount: meta.columns * tsRows,
-      margin: 0,
-      spacing: 0,
-      tiles: Object.values(meta.tiles)
-        .filter((t) => t.collides || t.animation)
-        .map((t) => ({
-          id: t.index,
-          ...(t.collides ? { properties: [{ name: 'collides', type: 'bool', value: true }] } : {}),
-          // Animation au format Tiled : jouée par le moteur (World.animateTiles).
-          ...(t.animation ? { animation: t.animation.map((f) => ({ tileid: f.index, duration: f.duration })) } : {}),
-        })),
-    },
-  ],
+  tilesets: [tilesetJson],
 };
 
 writeFileSync(path.join(PACK, 'maps/academie.tmj'), JSON.stringify(map) + '\n');
 console.log(`✔ Carte ${W}×${H} écrite (${spawns.length} spawns, ${lights.length} lumières, ${zones.length} zones).`);
+
+/* ======================= Réserve de chimie (16×14) ======================= */
+{
+  const RW = 16;
+  const RH = 14;
+  const R = { Ground: new Array(RW * RH).fill(0), Shade: new Array(RW * RH).fill(0), Walls: new Array(RW * RH).fill(0), Decor: new Array(RW * RH).fill(0), Above: new Array(RW * RH).fill(0) };
+  const rput = (l: LayerName, x: number, y: number, name: string | 0) => {
+    if (x >= 0 && y >= 0 && x < RW && y < RH) R[l][y * RW + x] = name === 0 ? 0 : gid(name);
+  };
+  const rfill = (l: LayerName, x0: number, y0: number, x1: number, y1: number, name: string | ((x: number, y: number) => string)) => {
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) rput(l, x, y, typeof name === 'string' ? name : name(x, y));
+  };
+  rfill('Ground', 0, 0, RW - 1, RH - 1, (x, y) => ((x * 3 + y) % 5 ? 'lab-floor' : 'lab-floor-2'));
+  // Murs : pourtour, cloison (rangée 6) percée en x = 5 pour la porte du stockage.
+  rfill('Walls', 0, 0, RW - 1, 0, 'wall-top');
+  rfill('Walls', 0, RH - 1, RW - 1, RH - 1, 'wall-top');
+  rfill('Walls', 0, 0, 0, RH - 1, 'wall-top');
+  rfill('Walls', RW - 1, 0, RW - 1, RH - 1, 'wall-top');
+  rfill('Walls', 1, 6, RW - 2, 6, 'wall-top');
+  rfill('Walls', 1, 1, RW - 2, 1, 'lab-wall-upper');
+  rfill('Walls', 1, 2, RW - 2, 2, 'lab-wall-lower');
+  rfill('Walls', 1, 7, RW - 2, 7, 'plaster-upper');
+  rfill('Walls', 1, 8, RW - 2, 8, 'plaster-lower');
+  for (const y of [6, 7, 8]) rput('Walls', 5, y, 0);
+  rput('Walls', 9, 7, 'periodic-poster');
+  // Ombres
+  rfill('Shade', 1, 3, RW - 2, 3, 'shade-top');
+  rfill('Shade', 1, 9, RW - 2, 9, 'shade-top');
+  rfill('Shade', 1, 4, 1, 5, 'shade-left');
+  rfill('Shade', 1, 10, 1, 12, 'shade-left');
+  rput('Shade', 1, 3, 'shade-corner');
+  rput('Shade', 1, 9, 'shade-corner');
+  rput('Shade', 5, 9, 'shade-top');
+  // Mobilier : étagères de flacons, caisses, console, table de lecture
+  for (const x of [2, 3, 4, 9, 10, 11, 12]) rput('Decor', x, 3, 'flask-shelf');
+  rput('Decor', 14, 5, 'crate');
+  rput('Decor', 13, 5, 'crate');
+  [['station-tl', 'station-tr'], ['station-bl', 'station-br']].forEach((row, j) => row.forEach((n, i) => rput(j === 0 ? 'Above' : 'Decor', 1 + i, 9 + j, n)));
+  rput('Decor', 7, 11, 'reading-table-l');
+  rput('Decor', 8, 11, 'reading-table-r');
+  rput('Decor', 14, 12, 'plant');
+
+  nextId = 1;
+  const spawnsR = [point('entree', 'spawn', 11.5, 10.4, [{ name: 'facing', type: 'string', value: 'down' }])];
+  const lightsR = [light('plafonnier-stockage', 7.5, 4, '#eef8ff', 120, 0.8), light('plafonnier-entree', 7.5, 10.5, '#ffe9c8', 130, 0.8), light('console', 2, 9.6, '#4ee8ff', 70, 1.2)];
+  const zonesR = [zone('reserve', 'Réserve de chimie', 1, 1, 14, 12, { tint: '#eef4ff', saturation: 0, brightness: 1 })];
+  const interactionsR = [
+    rect('porte-sortie-reserve', 'interaction', 11, 8, 1, 1),
+    rect('porte-stockage', 'interaction', 5, 8, 1, 1),
+    rect('console-ventilation', 'interaction', 1, 9, 2, 2),
+    rect('fiche-securite', 'interaction', 7, 11, 2, 1),
+    rect('flacons', 'interaction', 2, 3, 3, 1),
+  ];
+  const rLayer = (id: number, name: LayerName) => ({ id, name, type: 'tilelayer', width: RW, height: RH, x: 0, y: 0, opacity: 1, visible: true, data: R[name] });
+  const reserve = {
+    ...map,
+    width: RW,
+    height: RH,
+    nextobjectid: nextId,
+    properties: [{ name: 'title', type: 'string', value: 'Réserve de chimie' }],
+    layers: [
+      rLayer(1, 'Ground'),
+      rLayer(2, 'Shade'),
+      rLayer(3, 'Walls'),
+      rLayer(4, 'Decor'),
+      rLayer(5, 'Above'),
+      objectLayer(6, 'Spawns', spawnsR),
+      objectLayer(7, 'Lights', lightsR),
+      objectLayer(8, 'Zones', zonesR),
+      objectLayer(9, 'Interactions', interactionsR),
+    ],
+  };
+  writeFileSync(path.join(PACK, 'maps/reserve.tmj'), JSON.stringify(reserve) + '\n');
+  console.log(`✔ Réserve ${RW}×${RH} écrite (${interactionsR.length} objets interactifs).`);
+}
