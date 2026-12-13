@@ -5,6 +5,7 @@
  */
 import {
   DialogueRunner,
+  dialogueSchema,
   EMPTY_ATOM,
   GameSession,
   isLabConfig,
@@ -280,6 +281,28 @@ export const store = {
     runner = new DialogueRunner(session, dialogue);
     const view = runner.start();
     set({ dialogue: view ? { ...view, npcId } : null, prompt: null });
+  },
+
+  /** Dialogue lancé par un objet interactif (affiche commentée…) : pas de PNJ, pas de portrait. */
+  startDialogueById(dialogueId: string) {
+    const session = state.session;
+    const dialogue = session?.pack.dialogues[dialogueId];
+    if (!session || !dialogue) return;
+    runner = new DialogueRunner(session, dialogue);
+    const view = runner.start();
+    set({ dialogue: view ? { ...view, npcId: '' } : null, prompt: null });
+  },
+
+  /** Message d'un objet (panneau, porte verrouillée…) affiché dans la boîte de dialogue. */
+  showNotice(title: string, text: string) {
+    const session = state.session;
+    if (!session) return;
+    const dialogue = dialogueSchema.parse({
+      id: 'objet', version: '1.0.0', title, entries: [{ node: 'texte' }], nodes: { texte: { speaker: title, text } },
+    });
+    runner = new DialogueRunner(session, dialogue);
+    const view = runner.start();
+    set({ dialogue: view ? { ...view, npcId: '' } : null, prompt: null });
   },
 
   advanceDialogue() {

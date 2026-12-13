@@ -1,11 +1,11 @@
 import Phaser from 'phaser';
-import type { Direction, GameSession, Npc } from '@elementa/core';
+import { blocks, interact, isOpen, promptFor, type Direction, type GameSession, type Interactable, type Npc } from '@elementa/core';
 import { isModalOpen, lastModalClose, store } from '../../state/store';
 import { touchInput } from '../../state/touch';
 import { classmates, live, myEmote } from '../../state/live';
 import { integerZoom } from '../main';
 import { buildLayeredMap, hasLayeredMap, DEPTH as LDEPTH, type LayeredMap } from '../LayeredMap';
-import { art, artTileSize, characterAsset } from '../../state/art';
+import { art, artTileSize, characterAsset, propAsset } from '../../state/art';
 import { setAmbience, type Ambience } from '../../state/audio';
 
 type Mode = 'attract' | 'play';
@@ -53,6 +53,14 @@ interface TileAnimation {
   tiles: Phaser.Tilemaps.Tile[];
 }
 
+/** Objet interactif posé sur la carte : rectangle Tiled + visuel éventuel + corps bloquant (porte fermée). */
+interface InteractableActor {
+  def: Interactable;
+  rect: Phaser.Geom.Rectangle;
+  sprite: Phaser.GameObjects.Sprite | null;
+  block: Phaser.GameObjects.Zone | null;
+}
+
 const NEUTRAL_GRADE: Grade = { r: 1, g: 1, b: 1, saturation: 0, brightness: 1 };
 
 const SPEED = 82;
@@ -98,14 +106,32 @@ export class World extends Phaser.Scene {
   /** Échelle des distances : 1 pour les tuiles de 16 px, 2 pour 32 px. */
   private S = 1;
   private ambientTween: Phaser.Tweens.Tween | null = null;
+  /** Carte affichée (identifiant métier) et point d'arrivée demandé par un passage. */
+  private mapId = '';
+  private arrival: string | null = null;
+  private things: InteractableActor[] = [];
+  private nearThing: InteractableActor | null = null;
+  private thingBlocks: Phaser.GameObjects.Zone[] = [];
+  private travelling = false;
 
   constructor() {
     super('World');
   }
 
-  init(data: { mode?: Mode }) {
+  init(data: { mode?: Mode; map?: string; spawn?: string }) {
     this.mode = data.mode ?? 'attract';
     this.session = this.mode === 'play' ? store.get().session : null;
+    const pack = store.get().pack!;
+    // Carte : celle demandée par un passage, sinon celle de la sauvegarde, sinon la carte de départ.
+    const saved = this.session?.state.player.map.split('@')[0];
+    const wanted = data.map ?? saved;
+    this.mapId = wanted && pack.manifest.maps.some((m) => m.id === wanted) ? wanted : pack.manifest.start.map;
+    if (this.mode === 'attract') this.mapId = pack.manifest.start.map;
+    this.arrival = data.spawn ?? null;
+    this.things = [];
+    this.nearThing = null;
+    this.thingBlocks = [];
+    this.travelling = false;
     this.npcs.clear();
     this.zones = [];
     this.currentZone = null;
@@ -128,7 +154,7 @@ export class World extends Phaser.Scene {
 
   create() {
     const pack = store.get().pack!;
-    const mapDef = pack.manifest.maps.find((m) => m.id === pack.manifest.start.map)!;
+    const mapDef = pack.manifest.maps.find((m) => m.id === this.mapId)!;
     const settings = store.get().settings;
     const effects = settings.effects;
     this.lit = effects && this.renderer.type === Phaser.WEBGL;
@@ -170,9 +196,11 @@ export class World extends Phaser.Scene {
 
     if (!this.layered) this.createLights();
     if (this.lit) this.createCameraEffects();
-    if (effects && !this.layered) this.createAmbientParticles();
+    // Particules d'ambiance de la carte classique de l'académie (positions propres à cette carte).
+    if (effects && !this.layered && this.mapId === 'academie') this.createAmbientParticles();
     this.createZones();
     this.createNpcs();
+    this.createInteractables();
 
     this.talkBubble = this.add.image(0, 0, 'talk-bubble').setDepth(DEPTH.ui).setVisible(false).setScale(this.S);
     this.tweens.add({ targets: this.talkBubble, y: '-=2', duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
@@ -482,7 +510,7 @@ export class World extends Phaser.Scene {
 
   private createNpcs() {
     const pack = store.get().pack!;
-    for (const npc of pack.npcs) {
+    for (const npc of pack.npcs.filter((n) => n.map === this.mapId)) {
       const at = this.spawnPoint(npc.spawn);
       const actor = this.makeActor(at.x, at.y, npc.sprite, npc.facing);
       const a: NpcActor = { ...actor, npc, facing: npc.facing, baseY: at.y };
@@ -522,16 +550,135 @@ export class World extends Phaser.Scene {
 
   private npcBlocks: Phaser.GameObjects.Zone[] = [];
 
+  /**
+   * Objets interactifs de la carte (interactables.json) placés par les rectangles du calque
+   * `Interactions` : visuel (porte animée ou ressource du pack d'art), corps bloquant des portes
+   * fermées, clic/toucher pour les utiliser à portée.
+   */
+  private createInteractables() {
+    const session = this.session;
+    const rects = new Map(this.objectsOf('Interactions').map((o) => [o.name, o]));
+    for (const def of store.get().pack!.interactables.filter((i) => i.map === this.mapId)) {
+      const o = rects.get(def.id);
+      if (!o) continue;
+      const rect = new Phaser.Geom.Rectangle(o.x ?? 0, o.y ?? 0, o.width ?? 0, o.height ?? 0);
+      const visual = def.asset ?? (def.kind === 'door' ? 'door-panel' : null);
+      const found = visual ? propAsset(visual) : null;
+      let sprite: Phaser.GameObjects.Sprite | null = null;
+      if (found) {
+        const a = found.asset;
+        const w = a.crop?.w ?? this.textures.getFrame(`prop-${visual}`)?.width ?? 32;
+        const h = a.crop?.h ?? this.textures.getFrame(`prop-${visual}`)?.height ?? 32;
+        const anchor = a.anchor ?? { x: w / 2, y: h };
+        const open = session ? isOpen(session, def) : false;
+        sprite = this.add
+          .sprite(rect.centerX, rect.bottom, `prop-${visual}`, open && a.frames?.length ? a.frames.length : 0)
+          .setOrigin(anchor.x / w, anchor.y / h)
+          .setScale(a.scale)
+          .setDepth(DEPTH.actors + rect.bottom - 1);
+        if (this.lit) sprite.setLighting(true);
+      }
+      let block: Phaser.GameObjects.Zone | null = null;
+      if (session && blocks(session, def)) {
+        block = this.add.zone(rect.centerX, rect.centerY, rect.width, rect.height);
+        this.physics.add.existing(block, true);
+        this.thingBlocks.push(block);
+      }
+      const thing: InteractableActor = { def, rect, sprite, block };
+      // Clic / toucher : utilisable à portée de bras, sinon une invite rappelle de s'approcher.
+      const hit = this.add.zone(rect.centerX, rect.centerY, Math.max(rect.width, 12 * this.S), Math.max(rect.height, 12 * this.S));
+      hit.setInteractive({ useHandCursor: true });
+      hit.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, () => this.clickThing(thing));
+      this.things.push(thing);
+    }
+  }
+
+  private reach(thing: InteractableActor, x: number, y: number): number {
+    const r = thing.rect;
+    const cx = Phaser.Math.Clamp(x, r.left, r.right);
+    const cy = Phaser.Math.Clamp(y, r.top, r.bottom);
+    return Phaser.Math.Distance.Between(x, y, cx, cy);
+  }
+
+  private clickThing(thing: InteractableActor) {
+    const s = store.get();
+    if (this.mode !== 'play' || !this.player || isModalOpen(s) || s.paused || this.travelling) return;
+    const p = this.player.sprite;
+    if (this.reach(thing, p.x, p.y - 6 * this.S) > 40 * this.S) {
+      this.floatText('Approche-toi', '#ffe9c8');
+      return;
+    }
+    this.useThing(thing);
+  }
+
+  /** Utilise un objet : règles du core, puis animation, message, dialogue ou passage. */
+  private useThing(thing: InteractableActor) {
+    const session = this.session;
+    if (!session || this.travelling) return;
+    this.player?.body.setVelocity(0, 0);
+    this.syncPlayer();
+    const outcome = interact(session, thing.def);
+    for (const id of outcome.opened) {
+      const t = this.things.find((x) => x.def.id === id);
+      if (t) this.openDoor(t);
+    }
+    if (outcome.go) {
+      this.travel(outcome.go.map, outcome.go.spawn, outcome.opened.length > 0 || thing.def.kind === 'door');
+      return;
+    }
+    store.save();
+    if (outcome.dialogue) store.startDialogueById(outcome.dialogue);
+    else if (outcome.text) store.showNotice(thing.def.label, outcome.text);
+  }
+
+  /** Ouvre une porte : animation des frames du battant, le passage se libère. */
+  private openDoor(thing: InteractableActor) {
+    if (thing.block?.body) (thing.block.body as Phaser.Physics.Arcade.StaticBody).enable = false;
+    const sprite = thing.sprite;
+    const frames = sprite ? (propAsset(sprite.texture.key.replace(/^prop-/, ''))?.asset.frames?.length ?? 0) : 0;
+    if (!sprite || !frames) return;
+    const reduced = store.get().settings.reducedMotion;
+    if (reduced) {
+      sprite.setFrame(frames);
+      return;
+    }
+    let k = 0;
+    this.time.addEvent({ delay: 70, repeat: frames - 1, callback: () => sprite.setFrame(++k) });
+  }
+
+  /** Passage vers une carte (ou un point) : fondu, sauvegarde, puis la scène se reconstruit. */
+  private travel(map: string, spawn: string, animate: boolean) {
+    this.travelling = true;
+    store.setPrompt(null);
+    const cam = this.cameras.main;
+    const go = () => {
+      this.session!.updatePlayer({ map: this.layoutKeyOf(map), x: -1, y: -1 });
+      store.save();
+      this.scene.restart({ mode: 'play', map, spawn });
+    };
+    this.time.delayedCall(animate ? 260 : 0, () => {
+      if (store.get().settings.reducedMotion) return go();
+      cam.fadeOut(280, 18, 14, 31);
+      cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, go);
+    });
+  }
+
+  private layoutKeyOf(mapId: string): string {
+    return hasLayeredMap(this, mapId) ? `${mapId}@${art().id}` : mapId;
+  }
+
   /** Clé de disposition enregistrée avec la position : une position n'est valable que sur sa carte. */
   private layoutKey(): string {
-    const map = store.get().pack!.manifest.start.map;
-    return this.layered ? `${map}@${art().id}` : map;
+    return this.layered ? `${this.mapId}@${art().id}` : this.mapId;
   }
 
   private createPlayer(colliders: Phaser.Types.Physics.Arcade.ArcadeColliderType[]) {
     const save = this.session!.state.player;
-    const start = this.spawnPoint(store.get().pack!.manifest.start.spawn);
-    const known = save.x >= 0 && save.map === this.layoutKey();
+    const pack = store.get().pack!;
+    // Point d'arrivée : passage emprunté, sinon départ du pack (sur sa carte), sinon premier point de la carte.
+    const spawnName = this.arrival ?? (this.mapId === pack.manifest.start.map ? pack.manifest.start.spawn : this.objectsOf('Spawns')[0]?.name ?? '');
+    const start = this.spawnPoint(spawnName);
+    const known = !this.arrival && save.x >= 0 && save.map === this.layoutKey();
     const x = known ? save.x : start.x;
     const y = known ? save.y : start.y;
     this.facing = known ? save.facing : (start.facing ?? 'up');
@@ -545,6 +692,7 @@ export class World extends Phaser.Scene {
     for (const c of colliders) this.physics.add.collider(actor.sprite, c);
     this.physics.add.collider(actor.sprite, this.npcBlocks);
     this.npcBlocks = [];
+    this.physics.add.collider(actor.sprite, this.thingBlocks);
 
     // Cartes en couches : pas de « lampe torche » sur le joueur, la lumière vient des sources réelles.
     if (this.lit && !this.layered) this.playerLight = this.lights.addLight(x, y - 8, 75, 0xffe6c4, 0.55);
@@ -705,7 +853,29 @@ export class World extends Phaser.Scene {
         best = a;
       }
     }
+    // Objet interactif visé (porte, interrupteur…) : plus proche que le PNJ, il l'emporte.
+    let thing: InteractableActor | null = null;
+    let thingD = 14 * S;
+    for (const t of this.things) {
+      if (!promptFor(this.session!, t.def)) continue;
+      const d = this.reach(t, fx, fy);
+      if (d < thingD) {
+        thingD = d;
+        thing = t;
+      }
+    }
+    if (thing && best && bestD < thingD) thing = null;
+    if (thing) best = null;
     this.nearNpc = best;
+    this.nearThing = thing;
+    if (thing && !blocked && !this.travelling) {
+      this.talkBubble.setVisible(false);
+      store.setPrompt(promptFor(this.session!, thing.def));
+      const pressed = this.interactKeys.some((k) => Phaser.Input.Keyboard.JustDown(k)) || touchInput.interact;
+      touchInput.interact = false;
+      if (pressed && performance.now() - lastModalClose > 300) this.useThing(thing);
+      return;
+    }
     if (best && !blocked) {
       this.talkBubble.setVisible(true).setX(best.sprite.x + 9 * S);
       if (!this.tweens.isTweening(this.talkBubble)) this.talkBubble.setY(this.headY(best.sprite, best.baseY) - 8 * S);
@@ -915,8 +1085,21 @@ export class World extends Phaser.Scene {
       }
     }
     const k = 1 - Math.exp(-delta / 90);
+    // Un·e camarade dont la pièce n'existe pas sur cette carte est sur une autre carte : pas d'avatar ici.
+    const here = new Set(this.zones.map((z) => z.id));
     for (const [id, mate] of classmates) {
       if (mate.tx < 0 || mate.ty < 0) continue; // pas encore entré·e sur la carte
+      if (mate.player.zone && !here.has(mate.player.zone)) {
+        const gone = this.mates.get(id);
+        if (gone) {
+          gone.sprite.destroy();
+          gone.shadow.destroy();
+          gone.tag.destroy();
+          gone.bubble?.destroy();
+          this.mates.delete(id);
+        }
+        continue;
+      }
       let a = this.mates.get(id);
       const key = `classmate-${mate.player.look}`;
       if (!a) {
@@ -976,6 +1159,18 @@ export class World extends Phaser.Scene {
       },
       zone: () => this.currentZone,
       nearNpc: () => this.nearNpc?.npc.id ?? null,
+      /** Carte affichée, objets interactifs (rectangle, porte ouverte ?) et objet visé. */
+      map: () => this.mapId,
+      interactables: () =>
+        this.things.map((t) => ({ id: t.def.id, x: t.rect.centerX, y: t.rect.centerY, bottom: t.rect.bottom, right: t.rect.right, open: this.session ? isOpen(this.session, t.def) : false, blocking: !!(t.block?.body as Phaser.Physics.Arcade.StaticBody | undefined)?.enable })),
+      nearInteractable: () => this.nearThing?.def.id ?? null,
+      /** Point du monde → coordonnées de la page (pour cliquer un objet comme un·e joueur·se). */
+      toScreen: (x: number, y: number) => {
+        const cam = this.cameras.main;
+        const box = this.game.canvas.getBoundingClientRect();
+        const k = box.width / this.scale.width;
+        return { x: box.left + (x - cam.worldView.x) * cam.zoom * k, y: box.top + (y - cam.worldView.y) * cam.zoom * k };
+      },
       state: () => store.get().session?.snapshot() ?? null,
       fps: () => this.game.loop.actualFps,
       classmates: () => [...this.mates.entries()].map(([id, a]) => ({ id, pseudo: a.tag.text, x: Math.round(a.sprite.x), y: Math.round(a.sprite.y), emote: !!a.bubble })),

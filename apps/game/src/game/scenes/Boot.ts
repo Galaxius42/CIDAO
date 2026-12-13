@@ -62,7 +62,10 @@ export class Boot extends Phaser.Scene {
         if (seen.has(a.id)) continue;
         seen.add(a.id);
         if (a.category === 'tileset') this.load.image(`art-tiles-${a.id}`, artPackUrl(p.id, a.file));
-        if (a.category === 'prop') this.load.image(`prop-${a.id}`, artPackUrl(p.id, a.file));
+        // Objet animé (porte…) : frames de la taille de la découpe, alignées dans la planche.
+        if (a.category === 'prop' && a.frames?.length && a.crop)
+          this.load.spritesheet(`prop-${a.id}`, artPackUrl(p.id, a.file), { frameWidth: a.crop.w, frameHeight: a.crop.h });
+        else if (a.category === 'prop') this.load.image(`prop-${a.id}`, artPackUrl(p.id, a.file));
       }
   }
 
