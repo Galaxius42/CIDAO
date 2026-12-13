@@ -23,6 +23,29 @@ Le contenu vit dans `content/packs/<pack>/`, jamais dans le code. Un pack est d�
      couleur, dialogue (existant ou créé vide), et place : « à droite de / à gauche de / devant /
      derrière » un repère (départ de l'élève, autre personnage). Le serveur pose le personnage à la place
      libre la plus proche (ni mur, ni meuble, ni personnage) sur **chaque** carte (classique et LPC).
+   - **Importer une apparence…** (carte « Apparence » de l'éditeur de personnage) : choisir la feuille
+     PNG du personnage et, si on en a un, son portrait PNG, puis la provenance (licence) et les
+     auteur·rices. Le studio reconnaît le format (voir ci-dessous), montre l'image de face et, sans
+     portrait, découpe le visage dans la feuille. À l'import, le serveur **écrit tout seul** :
+     - la feuille (et le portrait) dans `content/art/lpc/characters/<id>.png` (`content/art/classic/…`
+       pour une feuille classique) ;
+     - l'entrée du personnage (cadre, ancre, animations, portrait) **dans les deux registres**
+       `content/art/lpc/artpack.json` et `content/art/classic/artpack.json` (échelle ½ en classique,
+       ×2 en LPC pour une feuille 16 px) ;
+     - une source de crédits `studio-<id>` (licence, auteur·rices, lien).
+     La nouvelle vignette est sélectionnée : il reste à **Enregistrer** le personnage (ce qui écrit
+     `npcs.json`, le dialogue d'accueil et les points d'apparition des cartes). Réimporter le même
+     identifiant remplace l'image.
+
+     | Format | Dimensions | Animations reprises |
+     | --- | --- | --- |
+     | Générateur ULPC, export « universel » | 832 px de large, ≥ 1344 px de haut (frames 64 px) | marche ; attente, assis, émotion si la feuille complète (3456 px) les contient |
+     | Feuille LPC ELEMENTA (`pnpm art:lpc`) | 576 × 1024 | marche, attente, émotion, assis |
+     | Feuille classique | 64 × 96 (4 × 4 frames 16 × 24) | marche |
+
+     Licences acceptées : création personnelle, CC0, CC-BY, CC-BY-SA, OGA-BY, GPL (crédits exigés sauf
+     CC0 et création personnelle). Un pack **acheté** ne passe pas par le studio (`pnpm assets:import`,
+     dossier `vendor-*` hors Git).
    - **Nouvelle quête** : titre, personne qui la donne, résumé, notions du programme, objectifs dans
      l'ordre (validés par un dialogue, en parlant à quelqu'un, en réussissant un mini-jeu, en entrant
      dans une pièce ou par un drapeau ; repère sur la carte ; indice), récompense (XP, badge).
@@ -34,7 +57,10 @@ Le contenu vit dans `content/packs/<pack>/`, jamais dans le code. Un pack est d�
      personnage qui donne une quête, supprimer la quête principale ou une quête encore citée.
 
    Captures (test e2e `world.spec.ts`) : `docs/images/editeurs/` — nouveau personnage, quête, page Monde
-   (suppression refusée), puis la quête créée jouée dans le jeu.
+   (suppression refusée), la quête créée jouée dans le jeu, puis l'import d'une apparence ULPC (18-19)
+   et le personnage obtenu en LPC et en classique (20-21).
+
+   ![Importer une apparence](images/editeurs/18-studio-import-apparence.png)
 
 Le jeu charge le contenu à l'ouverture de la page : recharger l'onglet du jeu pour voir les modifications.
 

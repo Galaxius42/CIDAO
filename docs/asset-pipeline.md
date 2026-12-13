@@ -51,6 +51,15 @@ pnpm map:benchmark  # carte Tiled de l'Art Benchmark (placement du mobilier, lum
 - Seuls éléments calculés : dégradés d'ombre portée au pied des murs, contours de dessus de mur aplatis
   à la couleur de fond. Ce sont des traitements, pas des dessins.
 
+## Ajouter un personnage depuis le studio
+
+Pour **un** personnage (feuille faite avec le générateur ULPC, dessin personnel), pas besoin de ce
+pipeline : éditeur de personnage du studio → **Importer une apparence…** (voir `docs/content.md`). Le
+serveur (`POST /api/art/appearances`) contrôle le PNG (format reconnu d'après ses dimensions, licence
+publiable, crédits), copie les fichiers dans `content/art/lpc/characters/` (ou `classic/`) et déclare
+l'apparence dans les registres `lpc` **et** `classic`, avec une source `studio-<id>`.
+`pnpm art:lpc` conserve ces apparences (sources `studio-*`) quand il régénère le registre LPC.
+
 ## Importer un pack acheté ou téléchargé
 
 1. Déposer l'archive **telle quelle** dans `assets-inbox/`. Ce dossier est ignoré par Git ; seul son

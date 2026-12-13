@@ -50,6 +50,10 @@
   la peinture des tuiles sont les phases suivantes. Les cartes restent éditables dans Tiled.
 - Les cartes de l'académie sont produites par `pnpm map:generate` / `pnpm map:benchmark` : relancer ces
   générateurs **écrase** les personnages placés depuis le studio (à éviter une fois le studio utilisé).
+- Import d'apparence (studio) : formats reconnus d'après les dimensions seulement (ULPC universel,
+  LPC ELEMENTA, classique 64 × 96) ; une feuille ULPC à armes surdimensionnées (frames de 128/192 px)
+  n'est reprise que pour ses lignes de 64 px. Le portrait par défaut est un simple recadrage du visage.
+  Pas de suppression d'apparence depuis le studio (retirer l'entrée des deux `artpack.json`).
 - Les vignettes d'apparence montrent le portrait LPC quand il existe ; en style classique, le personnage
   utilise sa feuille 16 px (ou celle de repli).
 - Les conditions combinées (« non », « toutes », « l'une de ») s'affichent mais se modifient dans le JSON.
