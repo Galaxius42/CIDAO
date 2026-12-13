@@ -48,7 +48,7 @@ describe('API', () => {
     const onDisk = JSON.parse(await readFile(path.join(dir, 'packs/academie-elementa/dialogues/leo.json'), 'utf8'));
     expect(onDisk.nodes.avant.text).toBe('Texte modifié par le studio.');
     const manifest = JSON.parse(await readFile(path.join(dir, 'packs/academie-elementa/pack.json'), 'utf8'));
-    expect(manifest.version).toBe('1.5.1');
+    expect(manifest.version).toBe('1.6.1');
 
     leo.nodes.avant.next = 'noeud-inexistant';
     const bad = await app.inject({ method: 'PUT', url: '/api/packs/academie-elementa/dialogues/leo', payload: leo });
@@ -65,7 +65,7 @@ describe('API', () => {
     expect(r.statusCode).toBe(201);
     const pack = (await app.inject('/api/packs/academie-elementa')).json();
     expect(pack.dialogues['quiz-azote'].nodes.question.text).toBe("Combien de protons pour l'azote ?");
-    expect(pack.manifest.version).toBe('1.6.0');
+    expect(pack.manifest.version).toBe('1.7.0');
     const again = await app.inject({ method: 'POST', url: '/api/packs/academie-elementa/from-template', payload: { templateId: 'dialogue-quiz', newId: 'quiz-azote' } });
     expect(again.statusCode).toBe(422);
   });

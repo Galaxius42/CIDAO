@@ -80,7 +80,7 @@ test('mode expert : Dr Kelvin, essais, indice pénalisé, chrono, bilan et recor
     localStorage.setItem(
       'elementa:save:demo',
       JSON.stringify({
-        schemaVersion: 1, packId: 'academie-elementa', packVersion: '1.5.0', savedAt: new Date().toISOString(), playTimeSec: 900,
+        schemaVersion: 1, packId: 'academie-elementa', packVersion: '1.6.0', savedAt: new Date().toISOString(), playTimeSec: 900,
         player: { name: 'Sacha', map: 'academie', x: 352, y: 400, facing: 'up' },
         xp: 400, flags: [], badges: ['atomiste-debutant'],
         quests: { 'eveil-atome': { status: 'completed', completedObjectives: ['reviser-bibliotheque', 'rejoindre-labo', 'construire-atomes', 'rapport-ionis'] } },

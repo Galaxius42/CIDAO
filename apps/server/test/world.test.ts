@@ -42,7 +42,7 @@ describe('API monde : PNJ et quêtes', () => {
     expect((await app.inject({ method: 'PUT', url: `${P}/npcs/mme-curie`, payload: { npc: curie } })).statusCode).toBe(422); // placement requis
     const r = await app.inject({ method: 'PUT', url: `${P}/npcs/mme-curie`, payload: { npc: curie, placement: { near: 'npc-ionis', side: 'right' } } });
     expect(r.statusCode).toBe(200);
-    expect(r.json()).toMatchObject({ created: true, dialogueCreated: true, packVersion: '1.6.0' });
+    expect(r.json()).toMatchObject({ created: true, dialogueCreated: true, packVersion: '1.7.0' });
     for (const m of await maps()) {
       const p = spawnPoints(m).find((o) => o.name === 'npc-curie');
       expect(p, 'apparition posée').toBeTruthy();
