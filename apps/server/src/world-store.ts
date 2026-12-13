@@ -3,10 +3,16 @@
  * jeu, une par style graphique) et quêtes (création, modification, ordre, suppression).
  * Chaque écriture est validée (schémas + références croisées) avant d'être écrite.
  */
-import { readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
+  APPEARANCE_LICENSES,
+  appearanceAsset,
+  appearanceHome,
+  appearanceSource,
   artPackSchema,
+  detectSheet,
+  pngSize,
   besidePoint,
   ContentValidationError,
   crossReferenceIssues,
@@ -21,6 +27,7 @@ import {
   resolveArtAsset,
   spawnPoints,
   upsertSpawn,
+  type ArtLicense,
   type ArtPack,
   type ContentPack,
   type Dialogue,
@@ -58,6 +65,20 @@ export interface Preview {
   src: string;
   frame?: { w: number; h: number };
 }
+
+/** Apparence envoyée par le studio (images PNG encodées en base64). */
+export interface AppearanceUpload {
+  id: string;
+  name: string;
+  authors: string[];
+  license: string;
+  url?: string;
+  sheet: string;
+  portrait?: string;
+}
+
+const MAX_SHEET_BYTES = 8 * 1024 * 1024;
+const MAX_PORTRAIT_PX = 512;
 
 const issuesOf = (e: { issues: { path: PropertyKey[]; message: string }[] }) => e.issues.map((i) => `${i.path.map(String).join('.')} : ${i.message}`);
 
@@ -137,6 +158,86 @@ export class WorldStore {
       });
     }
     return { spawns, sprites, zones: [...zones].map(([id, title]) => ({ id, title })) };
+  }
+
+  /**
+   * Importe une apparence (feuille de personnage + portrait facultatif) : le fichier est écrit dans
+   * le pack d'art de son format (`lpc` ou `classic`) et déclaré dans LES DEUX registres, pour que
+   * le personnage existe dans les deux styles graphiques. Réimporter la même apparence la remplace.
+   */
+  async importAppearance(input: AppearanceUpload) {
+    const id = idSchema.parse(input.id);
+    const name = input.name.trim() || id;
+    const authors = input.authors.map((a) => a.trim()).filter(Boolean);
+    const issues: string[] = [];
+    if (!APPEARANCE_LICENSES.includes(input.license as ArtLicense))
+      issues.push('Licence non publiable : un pack acheté s’importe hors du dépôt avec « pnpm assets:import » (docs/asset-pipeline.md).');
+    if (input.license !== 'CC0-1.0' && input.license !== 'project-original' && authors.length === 0) issues.push('Indiquer le ou les auteur·rices (crédits exigés par la licence).');
+    const sheet = Buffer.from(input.sheet, 'base64');
+    if (sheet.length > MAX_SHEET_BYTES) issues.push('Feuille trop lourde (8 Mo au plus).');
+    const size = pngSize(sheet);
+    if (!size) issues.push('La feuille doit être une image PNG.');
+    const layout = size ? detectSheet(size.width, size.height) : null;
+    if (layout && 'error' in layout) issues.push(layout.error);
+    const portrait = input.portrait ? Buffer.from(input.portrait, 'base64') : null;
+    if (portrait) {
+      const p = pngSize(portrait);
+      if (!p) issues.push('Le portrait doit être une image PNG.');
+      else if (p.width > MAX_PORTRAIT_PX || p.height > MAX_PORTRAIT_PX) issues.push(`Portrait trop grand (${MAX_PORTRAIT_PX} px de côté au plus).`);
+    }
+    const art = await this.artPacks();
+    const lpc = art.get('lpc');
+    const classic = art.get('classic');
+    if (!lpc || !classic) issues.push('Packs d’art « lpc » et « classic » introuvables.');
+    // Un identifiant déjà pris par une ressource qui ne vient pas du studio est refusé.
+    const source = `studio-${id}`;
+    for (const p of [lpc, classic]) {
+      const taken = p?.assets.find((a) => a.id === id);
+      if (taken && taken.source !== source) issues.push(`L'apparence « ${id} » existe déjà dans le pack « ${p!.id} » : choisir un autre nom.`);
+    }
+    if (issues.length || !layout || 'error' in layout || !lpc || !classic) throw new ContentValidationError(issues);
+
+    const home = appearanceHome(layout.format);
+    const files = { sheet: `characters/${id}.png`, portrait: `characters/${id}-portrait.png` };
+    const packs = { lpc, classic };
+    const credit = appearanceSource(id, name, authors.length ? authors : ['Équipe ELEMENTA'], input.license as ArtLicense, input.url || undefined);
+    const description = name;
+    const next = (packId: 'lpc' | 'classic') => {
+      const pack = packs[packId];
+      const prefix = packId === home.native ? '' : `../${home.native}/`;
+      const asset = appearanceAsset({
+        id,
+        description,
+        layout,
+        file: prefix + files.sheet,
+        portrait: portrait ? prefix + files.portrait : undefined,
+        source,
+        scale: packId === home.native ? 1 : home.otherScale,
+      });
+      const parsed = artPackSchema.safeParse({
+        ...pack,
+        sources: [...pack.sources.filter((s) => s.id !== source), credit],
+        assets: [...pack.assets.filter((a) => a.id !== id), asset],
+      });
+      if (!parsed.success) throw new ContentValidationError(issuesOf(parsed.error));
+      return parsed.data;
+    };
+    const updated = { lpc: next('lpc'), classic: next('classic') };
+
+    // Écritures : anciens fichiers de cette apparence (autre format éventuel), nouveaux fichiers, registres.
+    const artRoot = path.join(this.root, 'art');
+    for (const p of ['lpc', 'classic'] as const) for (const f of Object.values(files)) await rm(path.join(artRoot, p, f), { force: true });
+    await mkdir(path.join(artRoot, home.native, 'characters'), { recursive: true });
+    await writeFile(path.join(artRoot, home.native, files.sheet), sheet);
+    if (portrait) await writeFile(path.join(artRoot, home.native, files.portrait), portrait);
+    for (const p of ['lpc', 'classic'] as const) await this.write(path.join(artRoot, p, 'artpack.json'), updated[p]);
+    return {
+      id,
+      format: layout.format,
+      label: layout.label,
+      animations: Object.keys(appearanceAsset({ id, description, layout, file: files.sheet, source, scale: 1 }).animations),
+      files: [`content/art/${home.native}/${files.sheet}`, ...(portrait ? [`content/art/${home.native}/${files.portrait}`] : []), 'content/art/lpc/artpack.json', 'content/art/classic/artpack.json'],
+    };
   }
 
   /** Vérifie le pack modifié en mémoire ; lève une erreur lisible sinon. */

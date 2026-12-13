@@ -375,5 +375,15 @@ const pack = artPackSchema.parse({
     },
   ],
 });
-writeFileSync(path.join(OUT, 'artpack.json'), JSON.stringify(pack, null, 2) + '\n');
+// Apparences importées depuis le studio (sources `studio-*`) : conservées d'une génération à l'autre.
+const previousFile = path.join(OUT, 'artpack.json');
+if (existsSync(previousFile)) {
+  const previous = artPackSchema.safeParse(JSON.parse(readFileSync(previousFile, 'utf8')));
+  if (previous.success) {
+    const own = (id: string) => id.startsWith('studio-');
+    pack.sources.push(...previous.data.sources.filter((s) => own(s.id)));
+    pack.assets.push(...previous.data.assets.filter((a) => own(a.source) && !pack.assets.some((b) => b.id === a.id)));
+  }
+}
+writeFileSync(previousFile, JSON.stringify(pack, null, 2) + '\n');
 console.log(`✔ tileset ${tiles.length} tuiles, ${Object.keys(PROPS).length} objets, registre ${pack.assets.length} ressources → ${path.relative(ROOT, OUT)}`);

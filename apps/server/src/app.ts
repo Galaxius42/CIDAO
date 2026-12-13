@@ -74,6 +74,20 @@ export async function buildApp({ contentDir, repo, logger = false, corsOrigins }
     world.reorderQuests(idSchema.parse(req.params.id), z.object({ order: z.array(idSchema) }).parse(req.body).order),
   );
 
+  /** Import d'une apparence (feuille + portrait PNG en base64) : écrit les fichiers et les deux registres. */
+  const appearanceBody = z.object({
+    id: idSchema,
+    name: z.string().max(80),
+    authors: z.array(z.string().max(120)).max(40).default([]),
+    license: z.string(),
+    url: z.string().url().optional().or(z.literal('')),
+    sheet: z.string().min(1),
+    portrait: z.string().optional(),
+  });
+  app.post('/api/art/appearances', { bodyLimit: 16 * 1024 * 1024 }, async (req, reply) =>
+    reply.status(201).send(await world.importAppearance(appearanceBody.parse(req.body))),
+  );
+
   /** Images des packs d'art (aperçus du studio), en lecture seule. */
   const artRoot = path.resolve(contentDir, 'art');
   app.get<{ Params: { pack: string; '*': string } }>('/api/art/:pack/*', async (req, reply) => {
