@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { artPackSchema, ContentValidationError, licenseIssues, loadPack, resolveArtAsset, type ArtPack, type ContentPack } from '@elementa/core';
+import { artPackSchema, ContentValidationError, licenseIssues, findLayer, loadPack, mapContentIssues, resolveArtAsset, type ArtPack, type ContentPack, type TiledMap } from '@elementa/core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PACKS = path.join(ROOT, 'content/packs');
@@ -27,14 +27,11 @@ for (const id of readdirSync(PACKS)) {
         issues.push(`carte manquante : ${map.file}`);
         continue;
       }
-      const tmj = JSON.parse(readFileSync(file, 'utf8')) as { layers: { name: string; objects?: { name: string }[] }[]; tilesets: { name: string }[] };
+      const tmj = JSON.parse(readFileSync(file, 'utf8')) as TiledMap;
       if (!tmj.tilesets.some((t) => t.name === map.tilesetName)) issues.push(`${map.file} : tileset « ${map.tilesetName} » absent`);
       for (const layer of ['Ground', 'Walls', 'Decor', 'Above', 'Spawns'])
         if (!tmj.layers.some((l) => l.name === layer)) issues.push(`${map.file} : calque « ${layer} » absent`);
-      const spawns = new Set(tmj.layers.find((l) => l.name === 'Spawns')?.objects?.map((o) => o.name));
-      if (pack.manifest.start.map === map.id && !spawns.has(pack.manifest.start.spawn)) issues.push(`spawn joueur « ${pack.manifest.start.spawn} » absent`);
-      for (const npc of pack.npcs.filter((n) => n.map === map.id))
-        if (!spawns.has(npc.spawn)) issues.push(`PNJ ${npc.id} : spawn « ${npc.spawn} » absent de ${map.file}`);
+      issues.push(...mapContentIssues(pack, map.id, tmj, map.file));
     }
     if (issues.length) throw new ContentValidationError(issues);
     loaded.push(pack);
@@ -89,15 +86,9 @@ for (const [id, pack] of artPacks) {
       issues.push(`carte ${mapId} manquante : ${f}`);
       continue;
     }
-    type Layer = { name: string; type: string; layers?: Layer[]; objects?: { name: string }[] };
-    const flat = (ls: Layer[]): Layer[] => ls.flatMap((l) => (l.type === 'group' ? flat(l.layers ?? []) : [l]));
-    const layers = flat((JSON.parse(readFileSync(file, 'utf8')) as { layers: Layer[] }).layers);
-    const spawns = new Set(layers.filter((l) => l.name === 'Entities' || l.name === 'Spawns').flatMap((l) => l.objects?.map((o) => o.name) ?? []));
-    for (const pack of loaded) {
-      if (pack.manifest.start.map === mapId && !spawns.has(pack.manifest.start.spawn)) issues.push(`${f} : spawn joueur « ${pack.manifest.start.spawn} » absent`);
-      for (const npc of pack.npcs.filter((n) => n.map === mapId)) if (!spawns.has(npc.spawn)) issues.push(`${f} : spawn « ${npc.spawn} » (PNJ ${npc.id}) absent`);
-    }
-    if (!layers.some((l) => l.name === 'Collisions')) issues.push(`${f} : calque « Collisions » absent`);
+    const tmj = JSON.parse(readFileSync(file, 'utf8')) as TiledMap;
+    for (const pack of loaded) issues.push(...mapContentIssues(pack, mapId, tmj, f));
+    if (!findLayer(tmj, 'Collisions')) issues.push(`${f} : calque « Collisions » absent`);
   }
   for (const c of characters) if (!resolveArtAsset(artPacks, id, c)) issues.push(`personnage « ${c} » introuvable (ni dans le pack, ni dans ses replis)`);
   issues.push(...licenseIssues(pack, !isIgnored(path.join(dir, 'artpack.json'))));
