@@ -15,3 +15,5 @@ export * from './ph';
 export * from './labs';
 export * from './art';
 export * from './expert';
+export * from './world';
+export * from './authoring';

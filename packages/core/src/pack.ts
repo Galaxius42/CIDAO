@@ -79,7 +79,10 @@ export function crossReferenceIssues(pack: ContentPack): string[] {
   if (!hasQuest(pack.manifest.mainQuest)) issues.push(`pack.json › mainQuest « ${pack.manifest.mainQuest} » introuvable`);
   if (!mapIds.has(pack.manifest.start.map)) issues.push(`pack.json › start.map « ${pack.manifest.start.map} » introuvable`);
 
+  const seenNpc = new Set<string>();
   for (const npc of pack.npcs) {
+    if (seenNpc.has(npc.id)) issues.push(`PNJ ${npc.id} › identifiant en double`);
+    seenNpc.add(npc.id);
     if (!(npc.dialogue in pack.dialogues)) issues.push(`PNJ ${npc.id} › dialogue « ${npc.dialogue} » introuvable`);
     if (!mapIds.has(npc.map)) issues.push(`PNJ ${npc.id} › carte « ${npc.map} » introuvable`);
   }
@@ -87,7 +90,11 @@ export function crossReferenceIssues(pack: ContentPack): string[] {
     if (!npcIds.has(quest.giver)) issues.push(`Quête ${quest.id} › giver « ${quest.giver} » introuvable`);
     if (quest.rewards.badge && !(quest.rewards.badge in pack.badges))
       issues.push(`Quête ${quest.id} › badge « ${quest.rewards.badge} » introuvable`);
+    const seenObj = new Set<string>();
     for (const o of quest.objectives) {
+      if (seenObj.has(o.id)) issues.push(`Quête ${quest.id} › objectif « ${o.id} » en double`);
+      seenObj.add(o.id);
+      if (o.marker?.npc && !npcIds.has(o.marker.npc)) issues.push(`Quête ${quest.id} › objectif ${o.id} › repère : PNJ « ${o.marker.npc} » introuvable`);
       if (o.trigger?.kind === 'talk' && !npcIds.has(o.trigger.npc))
         issues.push(`Quête ${quest.id} › objectif ${o.id} › PNJ « ${o.trigger.npc} » introuvable`);
       if (o.trigger?.kind === 'minigame' && !(o.trigger.minigame in pack.minigames))
@@ -110,10 +117,13 @@ export function crossReferenceIssues(pack: ContentPack): string[] {
       }
     }
   }
-  // Conditions des dialogues qui visent un mini-jeu.
+  // Conditions des dialogues : mini-jeux, quêtes et objectifs cités.
   const walk = (c: Condition | undefined, where: string) => {
     if (!c) return;
     if ((c.type === 'minigameCompleted' || c.type === 'expertPassed') && !(c.minigame in pack.minigames)) issues.push(`${where} › mini-jeu « ${c.minigame} » introuvable`);
+    if ((c.type === 'questStatus' || c.type === 'objectiveDone' || c.type === 'objectiveCurrent') && !hasQuest(c.quest)) issues.push(`${where} › quête « ${c.quest} » introuvable`);
+    if ((c.type === 'objectiveDone' || c.type === 'objectiveCurrent') && hasQuest(c.quest) && !hasObjective(c.quest, c.objective))
+      issues.push(`${where} › objectif « ${c.objective} » introuvable dans la quête ${c.quest}`);
     if (c.type === 'not') walk(c.condition, where);
     if (c.type === 'all' || c.type === 'any') c.conditions.forEach((x) => walk(x, where));
   };
