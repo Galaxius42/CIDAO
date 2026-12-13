@@ -59,6 +59,26 @@ Le contenu vit dans `content/packs/<pack>/`, jamais dans le code. Un pack est d�
    - Ordre des quêtes (flèches) et suppression. Le serveur refuse ce qui casserait le jeu : retirer un
      personnage qui donne une quête, supprimer la quête principale ou une quête encore citée.
 
+6. **Carte : placement** (menu de gauche) : la carte telle qu'en jeu, pour chaque style graphique
+   (bouton « Classique (16 px) » / « LPC (32 px) » : chaque style a sa propre carte).
+   - **Déplacer** à la souris : personnages et départ de l'élève (points), zones / pièces et objets
+     interactifs (rectangles, coin bas-droit pour redimensionner), lumières. Aimantation sur la grille
+     (maintenir Alt pour placer librement).
+   - **+ Lumière** (couleur, rayon, intensité, vacillement), **+ Zone** (nom de la pièce affiché en jeu),
+     **+ Objet** : cliquer sur la carte, puis remplir le formulaire de l'objet interactif — type (porte,
+     interrupteur, panneau, objet), invite, texte, « Utilisable si » (condition) et texte si verrouillé,
+     effets, portes ouvertes, dialogue lancé, passage vers une autre carte (point d'arrivée), usage
+     unique, visuel (meuble du pack d'art). L'objet est créé sur **toutes** les cartes de ce lieu :
+     vérifier sa position dans l'autre style.
+   - Sélectionner un rectangle existant ouvre le même formulaire (modifier, supprimer).
+   - **Enregistrer la carte** envoie les déplacements ; le serveur refuse ce qui casserait le jeu (retirer
+     le point d'un personnage, une zone utilisée par une quête, un objet hors de la carte).
+   - Murs, sols et meubles se modifient dans Tiled (peinture des tuiles : phase suivante).
+
+   Captures (test e2e `world-map.spec.ts`) : `docs/images/editeurs/22` à `25`.
+
+   ![Éditeur de carte](images/editeurs/23-studio-carte-objet.png)
+
    Captures (test e2e `world.spec.ts`) : `docs/images/editeurs/` — nouveau personnage, quête, page Monde
    (suppression refusée), la quête créée jouée dans le jeu, puis l'import d'une apparence ULPC (18-19)
    et le personnage obtenu en LPC et en classique (20-21).
@@ -124,6 +144,7 @@ Le pack d'exemple contient l'académie et la **réserve de chimie** (`reserve`),
 
 ### Objets interactifs
 
+Le plus simple : **Carte : placement → + Objet** dans le studio (voir plus haut). À la main :
 `interactables.json` décrit le **comportement** ; la carte place un **rectangle du même nom** dans le calque
 d'objets `Interactions` (sur chaque rendu : carte classique et carte du pack d'art). L'élève utilise un
 objet en s'en approchant (touche E, Espace, Entrée, bouton tactile) ou en **cliquant dessus** à portée.

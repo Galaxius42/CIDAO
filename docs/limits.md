@@ -18,9 +18,9 @@
 
 ## Limites techniques
 
-- Objets interactifs : les rectangles du calque `Interactions` se placent dans Tiled (ou par les
-  générateurs) ; leur comportement s'écrit en JSON (`interactables.json`) en attendant l'éditeur de
-  placement du studio. Une porte ouverte le reste ; pas de porte qui se referme ni d'objet à états multiples.
+- Objets interactifs : une porte ouverte le reste ; pas de porte qui se referme ni d'objet à états
+  multiples. Un objet créé dans le studio est posé automatiquement sur les autres styles de la carte, près
+  du départ : penser à le déplacer. Sans visuel choisi, un panneau ou un objet est une zone invisible.
 - Mode classe : un·e camarade dont la pièce n'existe pas sur ma carte n'est pas affiché·e ; sur une carte
   sans zones nommées, les avatars d'autres cartes pourraient apparaître (le protocole ne transmet pas la carte).
 
@@ -45,9 +45,10 @@
 - Bloom et filtres caméra : coût GPU non profilé sur matériel scolaire ; le réglage « Effets visuels »
   les désactive (au rechargement de la scène). Le shader de vignette de Phaser 4.3 assombrit
   linéairement depuis le centre, d'où une force volontairement très faible.
-- Le studio édite personnages et quêtes (formulaires) mais pas encore les cartes : le placement d'un
-  personnage se fait « à côté d'un repère » ; le placement à la souris, les portes, plusieurs cartes et
-  la peinture des tuiles sont les phases suivantes. Les cartes restent éditables dans Tiled.
+- Éditeur de carte du studio : place personnages, zones, lumières et objets interactifs, mais ne peint
+  pas encore les tuiles (murs, sols) ni ne déplace le mobilier : Tiled pour cela. Pas de création d'une
+  nouvelle carte depuis le studio. L'aperçu n'a ni éclairage ni effets ; pas d'annulation pas à pas
+  (seulement « Annuler » tout ce qui n'est pas enregistré).
 - Les cartes de l'académie sont produites par `pnpm map:generate` / `pnpm map:benchmark` : relancer ces
   générateurs **écrase** les personnages placés depuis le studio (à éviter une fois le studio utilisé).
 - Import d'apparence (studio) : formats reconnus d'après les dimensions seulement (ULPC universel,
