@@ -19,3 +19,4 @@ export * from './world';
 export * from './authoring';
 export * from './interactions';
 export * from './appearance';
+export * from './map-edit';

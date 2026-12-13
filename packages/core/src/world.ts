@@ -41,7 +41,14 @@ export interface TiledLayer {
 export interface TiledTileset {
   firstgid: number;
   name: string;
-  tiles?: { id: number; properties?: TiledProperty[] }[];
+  /** Planche unique (tileset en grille) ; absente pour une collection d'images. */
+  image?: string;
+  columns?: number;
+  tilewidth?: number;
+  tileheight?: number;
+  margin?: number;
+  spacing?: number;
+  tiles?: { id: number; image?: string; imagewidth?: number; imageheight?: number; properties?: TiledProperty[] }[];
 }
 
 export interface TiledMap {
