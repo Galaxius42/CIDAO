@@ -177,7 +177,7 @@ export function AppearanceImport({ open, defaultName, onClose, onImported }: { o
                 </Stack>
               )}
               <Typography variant="caption" color="text.secondary">
-                Formats acceptés : export « universel » du générateur ULPC (832 px de large), feuille LPC ELEMENTA (576 × 1024) ou feuille classique (64 × 96).
+                Formats acceptés : export « universel » du générateur ULPC (832 px de large), feuille LPC ELEMENTA (576 × 1024) ou feuille classique (64 × 96). Poses, ordre des lignes et gabarits : docs/personnages.md.
               </Typography>
             </Stack>
             <Stack spacing={1} sx={{ flex: '1 1 240px' }}>

@@ -20,6 +20,9 @@ describe('import d’apparence', () => {
     const base = layout(832, 1344);
     expect(base).toMatchObject({ format: 'ulpc', cols: 13, rows: 21, idle: undefined, emote: undefined });
     expect(layout(832, 3456)).toMatchObject({ idle: 22, sit: 30, emote: 34 });
+    const doubled = detectSheet(1664, 6912);
+    expect('error' in doubled && doubled.error).toMatch(/agrandie ×2.*832 × 3456/);
+    expect('error' in detectSheet(128, 192)).toBe(true);
     const bad = detectSheet(100, 100);
     expect('error' in bad && bad.error).toMatch(/non reconnue/);
   });

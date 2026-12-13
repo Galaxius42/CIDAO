@@ -48,6 +48,13 @@ export function detectSheet(width: number, height: number): SheetLayout | { erro
   if (width === 64 && height === 96) return { format: 'classic', cols: 4, rows: 4, frame: 16, walk: 0, label: 'feuille classique (4 × 4 frames de 16 × 24)' };
   if (width === 576 && height === 1024)
     return { format: 'lpc', cols: 9, rows: 16, frame: LPC, walk: 0, idle: 4, emote: 8, sit: 12, label: 'feuille LPC ELEMENTA (9 × 16 frames de 64 px)' };
+  // Feuille exportée agrandie (×2, ×3, ×4) : refusée, elle serait lue avec de mauvaises frames.
+  for (const k of [2, 3, 4]) {
+    const w = width / k;
+    const h = height / k;
+    if (Number.isInteger(w) && Number.isInteger(h) && ((w === 64 && h === 96) || (w === 576 && h === 1024) || (w === 13 * LPC && h >= ULPC_MIN_ROWS * LPC && h % LPC === 0)))
+      return { error: `Feuille de ${width} × ${height} px : elle semble agrandie ×${k}. Exporter à la taille réelle (${w} × ${h} px).` };
+  }
   if (width % LPC === 0 && height % LPC === 0 && width >= 13 * LPC && height >= ULPC_MIN_ROWS * LPC) {
     const rows = height / LPC;
     const has = (row: number) => (rows >= row + 4 ? row : undefined);
