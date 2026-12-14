@@ -36,8 +36,11 @@ const WANG: Record<string, [number, number, number, number]> = {
   'top-hl': [0, 1, 0, 0], 'top-hm': [0, 1, 0, 1], 'top-hr': [0, 0, 0, 1], 'top-o': [0, 0, 0, 0],
 };
 
-export function createLpcMap(art: string, W: number, H: number, seed: number) {
+export function createLpcMap(art: string, W: number, H: number, seed: number, opts: { exterior?: boolean } = {}) {
   const { meta, props } = loadLpcMeta(art);
+  const extMeta = opts.exterior
+    ? (JSON.parse(readFileSync(path.join(art, 'tilesets/exterior.tiles.json'), 'utf8')) as typeof meta)
+    : null;
   const gid = (name: string) => {
     const t = meta.tiles[name];
     if (!t) throw new Error(`tuile inconnue : ${name}`);
@@ -120,6 +123,13 @@ export function createLpcMap(art: string, W: number, H: number, seed: number) {
   const PROP_IDS = Object.keys(props);
   const TILES_FIRSTGID = 1;
   const PROPS_FIRSTGID = TILES_FIRSTGID + meta.count;
+  const EXT_FIRSTGID = PROPS_FIRSTGID + PROP_IDS.length;
+  /** Tuile du tileset extérieur (terrain, eau, pont) : carte créée avec `{ exterior: true }`. */
+  const egid = (name: string) => {
+    const t = extMeta?.tiles[name];
+    if (!t) throw new Error(`tuile extérieure inconnue : ${name}`);
+    return EXT_FIRSTGID + t.index;
+  };
   let nextId = 1;
 
   /** Pose un objet du registre : (cx, by) = milieu du bas en tuiles. */
@@ -249,6 +259,26 @@ export function createLpcMap(art: string, W: number, H: number, seed: number) {
           grid: { orientation: 'orthogonal', width: 1, height: 1 },
           tiles: PROP_IDS.map((id, i) => ({ id: i, image: `../${props[id]!.file}`, imagewidth: props[id]!.width, imageheight: props[id]!.height, properties: [pr('asset', id)] })),
         },
+        ...(extMeta
+          ? [
+              {
+                firstgid: EXT_FIRSTGID,
+                name: 'exterior',
+                image: '../tilesets/exterior.png',
+                imagewidth: extMeta.columns * T,
+                imageheight: Math.ceil(extMeta.count / extMeta.columns) * T,
+                tilewidth: T,
+                tileheight: T,
+                tilecount: extMeta.count,
+                columns: extMeta.columns,
+                margin: 0,
+                spacing: 0,
+                tiles: Object.entries(extMeta.tiles)
+                  .filter(([, t]) => t.collides)
+                  .map(([, t]) => ({ id: t.index, properties: [pr('collides', true)] })),
+              },
+            ]
+          : []),
       ],
     };
     map.nextlayerid = nextId;
@@ -256,5 +286,5 @@ export function createLpcMap(art: string, W: number, H: number, seed: number) {
     return map;
   }
 
-  return { W, H, gid, L, put, at, set, rect, rand, paintFloorsAndTops, faces, shadows, obj, wallCollisions, point, area, polyline, build };
+  return { W, H, gid, egid, L, put, at, set, rect, rand, paintFloorsAndTops, faces, shadows, obj, wallCollisions, point, area, polyline, build };
 }

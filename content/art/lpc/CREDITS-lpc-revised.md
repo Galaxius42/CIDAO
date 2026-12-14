@@ -386,6 +386,64 @@ Thrones
   LICENSE: OGA-BY 3.0
   DETAILS: Original front view by Lanea Zimmerman. Side and back views by Eliza Wyatt. Recolors by Eliza Wyatt.
 
+## Objects/Furniture/Smithing
+
+Anvil
+-------------------
+  ARTIST(S): BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-blacksmith
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot. Recolored by Eliza Wyatt.
+
+Bellows
+-------------------
+  ARTIST(S): BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-blacksmith
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot. Recolored by Eliza Wyatt.
+
+Coal Pile
+-------------------
+  ARTIST(S): BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-blacksmith
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot. Recolored by Eliza Wyatt.
+
+Forge
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-blacksmith
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot. Stone reworked, coal added, and recolored by Eliza Wyatt.
+
+Furnace
+-------------------
+  ARTIST(S): BlueCarrot16, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-blacksmith
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot. Stone reworked, coal added, and recolored by Eliza Wyatt.
+
+Grindstone
+-------------------
+  ARTIST(S): BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-blacksmith
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot. Recolored by Eliza Wyatt.
+
+Smelter
+-------------------
+  ARTIST(S): BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-blacksmith
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot. Stone reworked and recolored by Eliza Wyatt.
+
+Workbench, Smith
+-------------------
+  ARTIST(S): BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-blacksmith
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot. Recolored by Eliza Wyatt.
+
 ## Objects/Small Items
 
 Baskets
@@ -574,6 +632,15 @@ Tools, Smithing
   LICENSE: OGA-BY 3.0
   DETAILS: Original by BlueCarrot. Recolored by Eliza Wyatt.
 
+## Objects/Small Items/Ores & Ingots
+
+Alloys & Ores
+-------------------
+  ARTIST(S): BlueCarrot16
+  SOURCE: https://opengameart.org/content/lpc-ore-and-forge
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by BlueCarrot. Recolored by Eliza Wyatt.
+
 ## Objects/Wall Items
 
 Christmas Wall Decor
@@ -678,6 +745,29 @@ Pride Flags
   ARTIST(S): Eliza Wyatt (DeathsDarling)
   LICENSE: OGA-BY 3.0
   DETAILS: Original by Eliza Wyatt.
+
+## Structure/Bridges
+
+Drawbridge A
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Reworked for tiling by Eliza Wyatt. Recolors by Eliza Wyatt.
+
+Rope Bridge A (rails, no rails)
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Reworked for tiling by Eliza Wyatt. Recolors by Eliza Wyatt.
+
+Wood Bridge A (rails, no rails)
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Reworked for tiling by Eliza Wyatt. Recolors by Eliza Wyatt.
 
 ## Structure/Doors
 
@@ -822,6 +912,59 @@ Wood Floor B
   SOURCE: https://opengameart.org/content/lpc-modified-base-tiles
   LICENSE: OGA-BY 3.0
   DETAILS: Original by Lanea Zimmerman. Edits and recolors by Eliza Wyatt.
+
+## Structure/Misc
+
+Drain A
+--------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolors by Eliza Wyatt.
+
+Fountain A
+--------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-arabic-elements
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolors by Eliza Wyatt.
+
+Pool A
+--------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-arabic-elements
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolors by Eliza Wyatt.
+
+Prison A
+--------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-dungeon-elements
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original design by Lanea Zimmerman. Expanded and recolored by Eliza Wyatt.
+
+Trellis A
+--------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-modified-base-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original design by Lanea Zimmerman. Expanded and recolored by Eliza Wyatt.
+
+## Structure/Signs
+
+Sign Icons A
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Inn, Potion, Sword icons by Lanea Zimmerman, recolored by Eliza Wyatt. Pub and Shield icons by Eliza Wyatt
+
+Sign Backgrounds A
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Lanea Zimmerman. Recolors by Eliza Wyatt.
 
 ## Structure/Wall Borders
 
@@ -1029,3 +1172,87 @@ Window Awnings A
   SOURCE: https://opengameart.org/content/lpc-adobe-building-set
   LICENSE: OGA-BY 3.0
   DETAILS: Original by Lanea Zimmerman. Recolors by Eliza Wyatt.
+
+## Terrain
+
+Note: Hyptosis has given permission to use his CC-by 3 work under the OGA-by 3 license instead.
+
+
+Cliff (all seasons)
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling), Lanea Zimmerman (Sharm)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt. Lanea Zimmerman's dirt and grass integrated.
+
+Flowers
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Hyptosis, Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/lpc-interior-castle-tiles
+  SOURCE: https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis
+  LICENSE: OGA-BY 3.0
+  DETAILS: 
+	Row 1: Rose bush CC0 by BlueCarrot16, edited and recolored by Eliza Wyatt. Non-flowering version by Eliza Wyatt.
+	Row 2: Small rose bush, derived from the large one by Eliza Wyatt.
+	Row 3: Flowers by Sharm, recolored by Eliza Wyatt. Non-flowering version by Eliza Wyatt.
+	Row 4 & 5: Flowers by Hyptosis, edited and recolored by Eliza Wyatt.
+
+
+Ice-Shallows
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Mushrooms
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling), Hyptosis
+  SOURCE: https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original large pointed mushroom by Hyptosis, edited and recolored by Eliza Wyatt. All others are original art by Eliza Wyatt.
+
+Plants (all seasons)
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling), Hyptosis
+  SOURCE: https://opengameart.org/content/lots-of-free-2d-tiles-and-sprites-by-hyptosis
+  LICENSE: OGA-BY 3.0
+  DETAILS: Tropical bush, small tree, shrub, and first tall grasses by Hyptosis. All other plants by Eliza Wyatt. Edited, recolored, and animated by Eliza Wyatt.
+
+Rocks
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Terrain (all seasons)
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original grass, dirt, and shallows by Lanea Zimmerman. Edited, animated, and recolored by Eliza Wyatt.
+
+Tilled Soil
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Trees (all seasons)
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling)
+  SOURCE: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original trees by Lanea Zimmerman. Leafless tree and thick trunk by Eliza Wyatt. Reconfigured and recolored by Eliza Wyatt.
+
+Waterfall
+-------------------
+  ARTIST(S): Eliza Wyatt (DeathsDarling)
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original by Eliza Wyatt.
+
+Wildflowers
+-------------------
+  ARTIST(S): Lanea Zimmerman (Sharm), Eliza Wyatt (DeathsDarling), Demetrius
+  SOURCE: https://opengameart.org/content/liberated-pixel-cup-lpc-base-assets-sprites-map-tiles
+  SOURCE: https://opengameart.org/content/lpc-winter-tiles
+  LICENSE: OGA-BY 3.0
+  DETAILS: Original wildflowers by Lanea Zimmerman, as part of the grass. Original winter stems by Demetrius. Reconfigured and recolored by Eliza Wyatt.

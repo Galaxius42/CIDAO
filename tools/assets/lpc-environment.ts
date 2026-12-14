@@ -141,6 +141,40 @@ writeFileSync(
   JSON.stringify({ tileWidth: T, tileHeight: T, columns: COLS, count: tiles.length, tiles: Object.fromEntries(tiles.map((t, i) => [t.name, { index: i, collides: !!t.collides }])) }, null, 2) + '\n',
 );
 
+/* ============================ Tileset extérieur ============================ */
+// Terrain d'été de « LPC Revised » (Eliza Wyatt, Lanea Zimmerman…) : remplissages + transitions par coins
+// (« corner Wang ») — masque 4 bits : 1 = haut-gauche, 2 = haut-droite, 4 = bas-gauche, 8 = bas-droite.
+const TER = 'Terrain/terrain_summer.png';
+const BRIDGE = 'Structure/Bridges/Wood Bridge A - Rails.png';
+const ext: typeof tiles = [{ name: 'empty', draw: () => {} }];
+const etile = (name: string, rel: string, sx: number, sy: number, collides = false) =>
+  ext.push({ name, collides, draw: (d, x, y) => copy(d, sheet(rel), sx, sy, T, T, x, y) });
+// Remplissages (variantes)
+[[96, 32], [128, 32], [160, 32], [96, 64], [128, 64], [160, 64]].forEach(([sx, sy], i) => etile(`grass-${i}`, TER, sx!, sy!));
+[[96, 96], [128, 96], [160, 96], [96, 128], [128, 128], [160, 128]].forEach(([sx, sy], i) => etile(`dirt-${i}`, TER, sx!, sy!));
+etile('water-0', TER, 32, 352, true);
+// Herbe posée sur la terre (bloc « touffe » 3×3 en (0,0) = coins convexes)
+const CONVEX: [number, number, number][] = [[8, 0, 0], [12, 1, 0], [4, 2, 0], [10, 0, 1], [5, 2, 1], [2, 0, 2], [3, 1, 2], [1, 2, 2]];
+for (const [m, cx, cy] of CONVEX) etile(`grass-edge-${m}`, TER, cx * T, cy * T);
+// Coins concaves : bloc 2×2 « herbe percée » en (0,192).
+for (const [m, cx, cy] of ([[7, 0, 0], [11, 1, 0], [13, 0, 1], [14, 1, 1]] as [number, number, number][])) etile(`grass-edge-${m}`, TER, cx * T, 192 + cy * T);
+// Eau dans l'herbe (bloc « mare » en (0,320) = coins convexes de l'eau, « îlot » en (0,416) = coins concaves)
+for (const [m, cx, cy] of CONVEX) etile(`water-edge-${m}`, TER, cx * T, 320 + cy * T, true);
+for (const [m, cx, cy] of ([[7, 0, 0], [11, 1, 0], [13, 0, 1], [14, 1, 1]] as [number, number, number][])) etile(`water-edge-${m}`, TER, cx * T, 416 + cy * T, true);
+// Tablier du pont (planches) et garde-corps
+[[0, 0], [32, 0], [64, 0], [0, 32], [32, 32], [64, 32]].forEach(([sx, sy], i) => etile(`bridge-${i}`, BRIDGE, sx!, sy!));
+etile('bridge-rail-0', BRIDGE, 96, 0);
+etile('bridge-rail-1', BRIDGE, 96, 32);
+// Terre battue sombre (sol du complexe abandonné)
+[[0, 0], [32, 0], [0, 32], [32, 32]].forEach(([sx, sy], i) => etile(`grit-${i}`, 'Structure/Floor/Gritty Dirt.png', sx!, sy!));
+const extSheet = blank(COLS * T, Math.ceil(ext.length / COLS) * T);
+ext.forEach((t, i) => t.draw(extSheet, (i % COLS) * T, Math.floor(i / COLS) * T));
+writeFileSync(path.join(OUT, 'tilesets/exterior.png'), PNG.sync.write(extSheet));
+writeFileSync(
+  path.join(OUT, 'tilesets/exterior.tiles.json'),
+  JSON.stringify({ tileWidth: T, tileHeight: T, columns: COLS, count: ext.length, tiles: Object.fromEntries(ext.map((t, i) => [t.name, { index: i, collides: !!t.collides }])) }, null, 2) + '\n',
+);
+
 /* ================================ Mobilier ================================ */
 
 interface Part {
@@ -205,6 +239,39 @@ const PROPS: Record<string, PropSpec> = {
   'papers': { parts: [p(`${S}Loose Paper.png`, 72, 67, 15, 19)], occludes: false, description: 'Pile de copies' },
   'boxes': { parts: [p(`${S}Boxes.png`, 34, 4, 28, 22)], collision: 'base', description: 'Cartons' },
   'coffee-maker': { parts: [p(`${S}Coffee Maker.png`, 8, 2, 15, 30)], collision: 'base', description: 'Machine à café' },
+  // Extérieur (région de la rivière d'Argent) — Terrain/ de LPC Revised
+  'tree-oak': { parts: [p('Terrain/trees_summer.png', 128, 0, 96, 122)], collision: { x: 38, y: 98, w: 20, h: 12 }, description: 'Chêne' },
+  'tree-oak-b': { parts: [p('Terrain/trees_summer.png', 224, 0, 96, 122)], collision: { x: 38, y: 98, w: 20, h: 12 }, description: 'Chêne (variante)' },
+  'tree-pine': { parts: [p('Terrain/trees_summer.png', 128, 384, 96, 124)], collision: { x: 38, y: 100, w: 20, h: 12 }, description: 'Pin' },
+  'tree-pine-b': { parts: [p('Terrain/trees_summer.png', 224, 384, 96, 124)], collision: { x: 38, y: 100, w: 20, h: 12 }, description: 'Pin (variante)' },
+  'tree-dead': { parts: [p('Terrain/trees_summer.png', 0, 256, 96, 176)], collision: { x: 38, y: 140, w: 20, h: 12 }, description: 'Arbre mort' },
+  'bush-round': { parts: [p('Terrain/plants_summer.png', 0, 0, 32, 32)], collision: 'base', description: 'Buisson rond' },
+  'bush-leafy': { parts: [p('Terrain/plants_summer.png', 64, 0, 32, 32)], collision: 'base', description: 'Buisson feuillu' },
+  'shrub-tall': { parts: [p('Terrain/plants_summer.png', 0, 64, 32, 64)], collision: 'base', description: 'Arbuste' },
+  'fern': { parts: [p('Terrain/plants_summer.png', 96, 64, 64, 64)], occludes: false, description: 'Fougère' },
+  'reeds': { parts: [p('Terrain/plants_summer.png', 352, 0, 32, 64)], occludes: false, description: 'Roseaux' },
+  'grass-tuft': { parts: [p('Terrain/plants_summer.png', 256, 32, 32, 32)], occludes: false, description: 'Touffe d’herbes hautes' },
+  'lily-pad': { parts: [p('Terrain/plants_summer.png', 384, 64, 32, 32)], layer: 'floor', occludes: false, description: 'Nénuphar' },
+  'rock-grey-big': { parts: [p('Terrain/Rocks, Grasslands.png', 0, 0, 64, 94)], collision: 'base', description: 'Grand rocher gris' },
+  'rock-grey': { parts: [p('Terrain/Rocks, Grasslands.png', 64, 0, 64, 62)], collision: 'base', description: 'Rocher gris' },
+  'rock-flat': { parts: [p('Terrain/Rocks, Grasslands.png', 64, 64, 64, 32)], collision: 'base', description: 'Rocher plat' },
+  'rock-limestone': { parts: [p('Terrain/Rocks, Grasslands.png', 64, 128, 64, 62)], collision: 'base', description: 'Bloc de calcaire clair' },
+  'rock-limestone-small': { parts: [p('Terrain/Rocks, Grasslands.png', 128, 192, 32, 32)], occludes: false, description: 'Éclats de calcaire' },
+  'pebbles': { parts: [p('Terrain/Rocks, Grasslands.png', 160, 64, 32, 32)], occludes: false, layer: 'floor', description: 'Galets' },
+  'flowers-wild': { parts: [p('Terrain/wildflowers_summer.png', 0, 0, 48, 32)], occludes: false, layer: 'floor', description: 'Fleurs sauvages' },
+  'mushrooms': { parts: [p('Terrain/mushrooms.png', 0, 0, 32, 32)], occludes: false, description: 'Champignons' },
+  'lamp-post': { parts: [p(`${F}Lighting, Outdoors.png`, 0, 0, 32, 96)], collision: { x: 10, y: 84, w: 12, h: 8 }, light: { color: '#ffd38a', radius: 150, intensity: 0.8, offset: { x: 0, y: -80 } }, description: 'Réverbère' },
+  'outflow-pipe': { parts: [p('Structure/Misc/Drain A.png', 0, 0, 32, 96)], collision: 'base', description: 'Canalisation d’évacuation (fuite verdâtre)' },
+  'sign-board': { parts: [p('Structure/Signs/Sign Backgrounds A.png', 0, 0, 32, 32)], collision: 'base', description: 'Panneau' },
+  'barrel': { parts: [p(`${F}Barrel.png`, 0, 0, 32, 64)], collision: 'base', description: 'Tonneau' },
+  'crate': { parts: [p(`${F}Crate.png`, 0, 32, 32, 32)], collision: 'base', description: 'Caisse' },
+  'chest': { parts: [p(`${F}Chest.png`, 0, 0, 32, 32)], collision: 'base', description: 'Coffre' },
+  'bucket': { parts: [p(`${S}Buckets.png`, 0, 0, 32, 32)], occludes: false, description: 'Seau' },
+  'copper-ore': { parts: [p(`${S}Ores & Ingots/Ore, Copper.png`, 0, 0, 32, 32)], collision: 'base', description: 'Minerai de cuivre (malachite)' },
+  'cauldron-tank': { parts: [p(`${F}Cauldron.png`, 0, 0, 32, 32)], collision: 'base', light: { color: '#7dffb0', radius: 90, intensity: 0.7, offset: { x: 0, y: -16 }, flicker: true }, description: 'Cuve de réaction (liquide verdâtre)' },
+  'smelter': { parts: [p(`${F}Smithing/Smelter.png`, 0, 0, 64, 64)], collision: 'base', description: 'Ancienne installation (four à cuve)' },
+  'slime-puddle': { parts: [p(`${S}Dungeon Elements.png`, 0, 64, 32, 32)], layer: 'floor', occludes: false, description: 'Flaque verdâtre' },
+  'cobweb': { parts: [p(`${S}Dungeon Elements.png`, 0, 0, 32, 32)], layer: 'wall', occludes: false, description: 'Toile d’araignée' },
 };
 
 /** Détoure (supprime les marges transparentes). */
@@ -264,7 +331,7 @@ credits.set('Structure/Doors', 'Structure/Doors/Credits.txt');
 
 
 // Crédits détaillés (copie des fiches « Credits.txt » des dossiers utilisés)
-for (const rel of ['Structure/Walls', 'Structure/Floor', 'Structure/Windows', 'Structure/Wall Borders']) credits.set(rel, `${rel}/Credits.txt`);
+for (const rel of ['Structure/Walls', 'Structure/Floor', 'Structure/Windows', 'Structure/Wall Borders', 'Terrain', 'Structure/Bridges']) credits.set(rel, `${rel}/Credits.txt`);
 let creditText = `# Crédits — ressources « LPC Revised » utilisées par le pack d'art lpc\n\nSource : ${REPO} (révision ${revision}).\nLicence : OGA-BY 3.0 (https://static.opengameart.org/OGA-BY-3.0.txt) — usage libre, y compris commercial, avec attribution.\nLes fichiers de content/art/lpc/tilesets et content/art/lpc/props sont des découpes et assemblages de ces planches.\n`;
 for (const [dir, rel] of [...credits.entries()].sort()) {
   const file = path.join(SRC, rel);
@@ -297,7 +364,7 @@ const pack = artPackSchema.parse({
   version: '0.1.0',
   tileSize: 32,
   fallback: 'classic',
-  maps: { academie: 'maps/academie.tmj', reserve: 'maps/reserve.tmj' },
+  maps: { academie: 'maps/academie.tmj', reserve: 'maps/reserve.tmj', 'riviere-argent': 'maps/riviere-argent.tmj', complexe: 'maps/complexe.tmj' },
   sources: [
     {
       id: 'ulpc',
@@ -320,6 +387,7 @@ const pack = artPackSchema.parse({
   ],
   assets: [
     { id: 'interior', category: 'tileset', source: 'lpc-revised', file: 'tilesets/interior.png', tileWidth: T, tileHeight: T },
+    { id: 'exterior', category: 'tileset', source: 'lpc-revised', file: 'tilesets/exterior.png', tileWidth: T, tileHeight: T },
     ...CHAR_IDS.map((id) => ({
       id,
       category: 'character',

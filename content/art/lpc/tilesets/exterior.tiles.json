@@ -1,0 +1,208 @@
+{
+  "tileWidth": 32,
+  "tileHeight": 32,
+  "columns": 8,
+  "count": 50,
+  "tiles": {
+    "empty": {
+      "index": 0,
+      "collides": false
+    },
+    "grass-0": {
+      "index": 1,
+      "collides": false
+    },
+    "grass-1": {
+      "index": 2,
+      "collides": false
+    },
+    "grass-2": {
+      "index": 3,
+      "collides": false
+    },
+    "grass-3": {
+      "index": 4,
+      "collides": false
+    },
+    "grass-4": {
+      "index": 5,
+      "collides": false
+    },
+    "grass-5": {
+      "index": 6,
+      "collides": false
+    },
+    "dirt-0": {
+      "index": 7,
+      "collides": false
+    },
+    "dirt-1": {
+      "index": 8,
+      "collides": false
+    },
+    "dirt-2": {
+      "index": 9,
+      "collides": false
+    },
+    "dirt-3": {
+      "index": 10,
+      "collides": false
+    },
+    "dirt-4": {
+      "index": 11,
+      "collides": false
+    },
+    "dirt-5": {
+      "index": 12,
+      "collides": false
+    },
+    "water-0": {
+      "index": 13,
+      "collides": true
+    },
+    "grass-edge-8": {
+      "index": 14,
+      "collides": false
+    },
+    "grass-edge-12": {
+      "index": 15,
+      "collides": false
+    },
+    "grass-edge-4": {
+      "index": 16,
+      "collides": false
+    },
+    "grass-edge-10": {
+      "index": 17,
+      "collides": false
+    },
+    "grass-edge-5": {
+      "index": 18,
+      "collides": false
+    },
+    "grass-edge-2": {
+      "index": 19,
+      "collides": false
+    },
+    "grass-edge-3": {
+      "index": 20,
+      "collides": false
+    },
+    "grass-edge-1": {
+      "index": 21,
+      "collides": false
+    },
+    "grass-edge-7": {
+      "index": 22,
+      "collides": false
+    },
+    "grass-edge-11": {
+      "index": 23,
+      "collides": false
+    },
+    "grass-edge-13": {
+      "index": 24,
+      "collides": false
+    },
+    "grass-edge-14": {
+      "index": 25,
+      "collides": false
+    },
+    "water-edge-8": {
+      "index": 26,
+      "collides": true
+    },
+    "water-edge-12": {
+      "index": 27,
+      "collides": true
+    },
+    "water-edge-4": {
+      "index": 28,
+      "collides": true
+    },
+    "water-edge-10": {
+      "index": 29,
+      "collides": true
+    },
+    "water-edge-5": {
+      "index": 30,
+      "collides": true
+    },
+    "water-edge-2": {
+      "index": 31,
+      "collides": true
+    },
+    "water-edge-3": {
+      "index": 32,
+      "collides": true
+    },
+    "water-edge-1": {
+      "index": 33,
+      "collides": true
+    },
+    "water-edge-7": {
+      "index": 34,
+      "collides": true
+    },
+    "water-edge-11": {
+      "index": 35,
+      "collides": true
+    },
+    "water-edge-13": {
+      "index": 36,
+      "collides": true
+    },
+    "water-edge-14": {
+      "index": 37,
+      "collides": true
+    },
+    "bridge-0": {
+      "index": 38,
+      "collides": false
+    },
+    "bridge-1": {
+      "index": 39,
+      "collides": false
+    },
+    "bridge-2": {
+      "index": 40,
+      "collides": false
+    },
+    "bridge-3": {
+      "index": 41,
+      "collides": false
+    },
+    "bridge-4": {
+      "index": 42,
+      "collides": false
+    },
+    "bridge-5": {
+      "index": 43,
+      "collides": false
+    },
+    "bridge-rail-0": {
+      "index": 44,
+      "collides": false
+    },
+    "bridge-rail-1": {
+      "index": 45,
+      "collides": false
+    },
+    "grit-0": {
+      "index": 46,
+      "collides": false
+    },
+    "grit-1": {
+      "index": 47,
+      "collides": false
+    },
+    "grit-2": {
+      "index": 48,
+      "collides": false
+    },
+    "grit-3": {
+      "index": 49,
+      "collides": false
+    }
+  }
+}

@@ -6,7 +6,9 @@
   "fallback": "classic",
   "maps": {
     "academie": "maps/academie.tmj",
-    "reserve": "maps/reserve.tmj"
+    "reserve": "maps/reserve.tmj",
+    "riviere-argent": "maps/riviere-argent.tmj",
+    "complexe": "maps/complexe.tmj"
   },
   "sources": [
     {
@@ -85,6 +87,14 @@
       "id": "interior",
       "source": "lpc-revised",
       "file": "tilesets/interior.png",
+      "category": "tileset",
+      "tileWidth": 32,
+      "tileHeight": 32
+    },
+    {
+      "id": "exterior",
+      "source": "lpc-revised",
+      "file": "tilesets/exterior.png",
       "category": "tileset",
       "tileWidth": 32,
       "tileHeight": 32
@@ -2558,7 +2568,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "bookshelf-b",
@@ -2579,7 +2590,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "bookshelf-c",
@@ -2600,7 +2612,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "reading-table",
@@ -2621,7 +2634,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "armchair",
@@ -2642,7 +2656,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "rug-vine",
@@ -2657,7 +2672,8 @@
       },
       "sortOffset": 0,
       "layer": "floor",
-      "occludes": false
+      "occludes": false,
+      "scale": 1
     },
     {
       "id": "rug-diamond",
@@ -2672,7 +2688,8 @@
       },
       "sortOffset": 0,
       "layer": "floor",
-      "occludes": false
+      "occludes": false,
+      "scale": 1
     },
     {
       "id": "floor-lamp",
@@ -2703,7 +2720,8 @@
           "y": -44
         },
         "flicker": false
-      }
+      },
+      "scale": 1
     },
     {
       "id": "table-lamp",
@@ -2728,7 +2746,8 @@
           "y": -20
         },
         "flicker": false
-      }
+      },
+      "scale": 1
     },
     {
       "id": "grandfather-clock",
@@ -2749,7 +2768,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "sofa",
@@ -2770,7 +2790,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "sofa-front",
@@ -2791,7 +2812,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "planter-tree",
@@ -2812,7 +2834,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "planter-palm",
@@ -2833,7 +2856,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "planter-box",
@@ -2854,7 +2878,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "water-cooler",
@@ -2875,7 +2900,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "vending-machine",
@@ -2906,7 +2932,8 @@
           "y": -30
         },
         "flicker": false
-      }
+      },
+      "scale": 1
     },
     {
       "id": "wall-sconce",
@@ -2931,7 +2958,8 @@
           "y": -6
         },
         "flicker": false
-      }
+      },
+      "scale": 1
     },
     {
       "id": "painting-landscape",
@@ -2946,7 +2974,8 @@
       },
       "sortOffset": 0,
       "layer": "wall",
-      "occludes": false
+      "occludes": false,
+      "scale": 1
     },
     {
       "id": "painting-abstract",
@@ -2961,7 +2990,8 @@
       },
       "sortOffset": 0,
       "layer": "wall",
-      "occludes": false
+      "occludes": false,
+      "scale": 1
     },
     {
       "id": "bin",
@@ -2982,7 +3012,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "lab-bench",
@@ -3003,7 +3034,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "lab-bench-sink",
@@ -3024,7 +3056,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "glass-cabinet",
@@ -3045,7 +3078,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "glassware-cabinet",
@@ -3066,7 +3100,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "workbench",
@@ -3087,7 +3122,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "desk-lamp",
@@ -3112,7 +3148,8 @@
           "y": -16
         },
         "flicker": false
-      }
+      },
+      "scale": 1
     },
     {
       "id": "laptop",
@@ -3137,7 +3174,8 @@
           "y": -12
         },
         "flicker": false
-      }
+      },
+      "scale": 1
     },
     {
       "id": "fridge",
@@ -3158,7 +3196,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "copy-machine",
@@ -3179,7 +3218,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "office-desk",
@@ -3200,7 +3240,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "office-chair",
@@ -3215,7 +3256,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": false
+      "occludes": false,
+      "scale": 1
     },
     {
       "id": "papers",
@@ -3230,7 +3272,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": false
+      "occludes": false,
+      "scale": 1
     },
     {
       "id": "boxes",
@@ -3251,7 +3294,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
     },
     {
       "id": "coffee-maker",
@@ -3272,7 +3316,666 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": true
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "tree-oak",
+      "source": "lpc-revised",
+      "file": "props/tree-oak.png",
+      "description": "Chêne",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 47,
+        "y": 93
+      },
+      "collision": {
+        "x": 38,
+        "y": 98,
+        "w": 20,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "tree-oak-b",
+      "source": "lpc-revised",
+      "file": "props/tree-oak-b.png",
+      "description": "Chêne (variante)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 47,
+        "y": 100
+      },
+      "collision": {
+        "x": 38,
+        "y": 98,
+        "w": 20,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "tree-pine",
+      "source": "lpc-revised",
+      "file": "props/tree-pine.png",
+      "description": "Pin",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 43,
+        "y": 104
+      },
+      "collision": {
+        "x": 38,
+        "y": 100,
+        "w": 20,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "tree-pine-b",
+      "source": "lpc-revised",
+      "file": "props/tree-pine-b.png",
+      "description": "Pin (variante)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 43,
+        "y": 111
+      },
+      "collision": {
+        "x": 38,
+        "y": 100,
+        "w": 20,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "tree-dead",
+      "source": "lpc-revised",
+      "file": "props/tree-dead.png",
+      "description": "Arbre mort",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 45,
+        "y": 123
+      },
+      "collision": {
+        "x": 38,
+        "y": 140,
+        "w": 20,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "bush-round",
+      "source": "lpc-revised",
+      "file": "props/bush-round.png",
+      "description": "Buisson rond",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 32
+      },
+      "collision": {
+        "x": 2,
+        "y": 19,
+        "w": 28,
+        "h": 11
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "bush-leafy",
+      "source": "lpc-revised",
+      "file": "props/bush-leafy.png",
+      "description": "Buisson feuillu",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "collision": {
+        "x": 2,
+        "y": 19,
+        "w": 28,
+        "h": 10
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "shrub-tall",
+      "source": "lpc-revised",
+      "file": "props/shrub-tall.png",
+      "description": "Arbuste",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 15,
+        "y": 57
+      },
+      "collision": {
+        "x": 2,
+        "y": 39,
+        "w": 25,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "fern",
+      "source": "lpc-revised",
+      "file": "props/fern.png",
+      "description": "Fougère",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 28,
+        "y": 51
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "reeds",
+      "source": "lpc-revised",
+      "file": "props/reeds.png",
+      "description": "Roseaux",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 13,
+        "y": 53
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "grass-tuft",
+      "source": "lpc-revised",
+      "file": "props/grass-tuft.png",
+      "description": "Touffe d’herbes hautes",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 11,
+        "y": 32
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "lily-pad",
+      "source": "lpc-revised",
+      "file": "props/lily-pad.png",
+      "description": "Nénuphar",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 13,
+        "y": 16
+      },
+      "sortOffset": 0,
+      "layer": "floor",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "rock-grey-big",
+      "source": "lpc-revised",
+      "file": "props/rock-grey-big.png",
+      "description": "Grand rocher gris",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 32,
+        "y": 91
+      },
+      "collision": {
+        "x": 2,
+        "y": 73,
+        "w": 60,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "rock-grey",
+      "source": "lpc-revised",
+      "file": "props/rock-grey.png",
+      "description": "Rocher gris",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 25,
+        "y": 62
+      },
+      "collision": {
+        "x": 2,
+        "y": 44,
+        "w": 46,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "rock-flat",
+      "source": "lpc-revised",
+      "file": "props/rock-flat.png",
+      "description": "Rocher plat",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 29,
+        "y": 30
+      },
+      "collision": {
+        "x": 2,
+        "y": 18,
+        "w": 54,
+        "h": 10
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "rock-limestone",
+      "source": "lpc-revised",
+      "file": "props/rock-limestone.png",
+      "description": "Bloc de calcaire clair",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 25,
+        "y": 62
+      },
+      "collision": {
+        "x": 2,
+        "y": 44,
+        "w": 46,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "rock-limestone-small",
+      "source": "lpc-revised",
+      "file": "props/rock-limestone-small.png",
+      "description": "Éclats de calcaire",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 15,
+        "y": 24
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "pebbles",
+      "source": "lpc-revised",
+      "file": "props/pebbles.png",
+      "description": "Galets",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 14,
+        "y": 14
+      },
+      "sortOffset": 0,
+      "layer": "floor",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "flowers-wild",
+      "source": "lpc-revised",
+      "file": "props/flowers-wild.png",
+      "description": "Fleurs sauvages",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 20,
+        "y": 27
+      },
+      "sortOffset": 0,
+      "layer": "floor",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "mushrooms",
+      "source": "lpc-revised",
+      "file": "props/mushrooms.png",
+      "description": "Champignons",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 4,
+        "y": 18
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "lamp-post",
+      "source": "lpc-revised",
+      "file": "props/lamp-post.png",
+      "description": "Réverbère",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 9,
+        "y": 80
+      },
+      "collision": {
+        "x": 10,
+        "y": 84,
+        "w": 12,
+        "h": 8
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "light": {
+        "color": "#ffd38a",
+        "radius": 150,
+        "intensity": 0.8,
+        "offset": {
+          "x": 0,
+          "y": -80
+        },
+        "flicker": false
+      },
+      "scale": 1
+    },
+    {
+      "id": "outflow-pipe",
+      "source": "lpc-revised",
+      "file": "props/outflow-pipe.png",
+      "description": "Canalisation d’évacuation (fuite verdâtre)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 13,
+        "y": 66
+      },
+      "collision": {
+        "x": 2,
+        "y": 48,
+        "w": 22,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "sign-board",
+      "source": "lpc-revised",
+      "file": "props/sign-board.png",
+      "description": "Panneau",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 12,
+        "y": 24
+      },
+      "collision": {
+        "x": 2,
+        "y": 14,
+        "w": 20,
+        "h": 8
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "barrel",
+      "source": "lpc-revised",
+      "file": "props/barrel.png",
+      "description": "Tonneau",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 14,
+        "y": 37
+      },
+      "collision": {
+        "x": 2,
+        "y": 22,
+        "w": 24,
+        "h": 13
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "crate",
+      "source": "lpc-revised",
+      "file": "props/crate.png",
+      "description": "Caisse",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 32
+      },
+      "collision": {
+        "x": 2,
+        "y": 19,
+        "w": 28,
+        "h": 11
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "chest",
+      "source": "lpc-revised",
+      "file": "props/chest.png",
+      "description": "Coffre",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 32
+      },
+      "collision": {
+        "x": 2,
+        "y": 19,
+        "w": 28,
+        "h": 11
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "bucket",
+      "source": "lpc-revised",
+      "file": "props/bucket.png",
+      "description": "Seau",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 11,
+        "y": 24
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "copper-ore",
+      "source": "lpc-revised",
+      "file": "props/copper-ore.png",
+      "description": "Minerai de cuivre (malachite)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 15,
+        "y": 28
+      },
+      "collision": {
+        "x": 2,
+        "y": 17,
+        "w": 25,
+        "h": 9
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "cauldron-tank",
+      "source": "lpc-revised",
+      "file": "props/cauldron-tank.png",
+      "description": "Cuve de réaction (liquide verdâtre)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 14,
+        "y": 30
+      },
+      "collision": {
+        "x": 2,
+        "y": 18,
+        "w": 23,
+        "h": 10
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "light": {
+        "color": "#7dffb0",
+        "radius": 90,
+        "intensity": 0.7,
+        "offset": {
+          "x": 0,
+          "y": -16
+        },
+        "flicker": true
+      },
+      "scale": 1
+    },
+    {
+      "id": "smelter",
+      "source": "lpc-revised",
+      "file": "props/smelter.png",
+      "description": "Ancienne installation (four à cuve)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 32,
+        "y": 40
+      },
+      "collision": {
+        "x": 2,
+        "y": 24,
+        "w": 60,
+        "h": 14
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "slime-puddle",
+      "source": "lpc-revised",
+      "file": "props/slime-puddle.png",
+      "description": "Flaque verdâtre",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 15,
+        "y": 22
+      },
+      "sortOffset": 0,
+      "layer": "floor",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "cobweb",
+      "source": "lpc-revised",
+      "file": "props/cobweb.png",
+      "description": "Toile d’araignée",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 12,
+        "y": 23
+      },
+      "sortOffset": 0,
+      "layer": "wall",
+      "occludes": false,
+      "scale": 1
     },
     {
       "id": "door-panel",
@@ -3307,7 +4010,8 @@
       },
       "sortOffset": 0,
       "layer": "object",
-      "occludes": false
+      "occludes": false,
+      "scale": 1
     }
   ]
 }
