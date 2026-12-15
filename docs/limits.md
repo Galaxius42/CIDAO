@@ -97,8 +97,9 @@
 - **Un seul chapitre jouable** (« Le mystère de la rivière d'Argent ») de la campagne « L'équilibre
   brisé » ; les chapitres suivants sont annoncés mais pas écrits.
 - **Pas d'éditeur studio** pour objets, recettes, carnet, rencontres, campagne et tenues : édition du
-  JSON (validé). Les objets `resource`, `station`, `encounter` se placent dans l'éditeur de carte mais
-  leurs réglages propres (`gather`, `station`, `encounter`) se renseignent dans le JSON.
+  JSON (validé). Le studio sait en revanche les **utiliser** : effets (donner / retirer un objet, carnet,
+  tenue, station, rencontre), conditions (possède un objet, fiche, recette, rencontre), déclencheurs
+  d'objectifs et objets interactifs de récolte, de station et de rencontre.
 - Fiches scientifiques du carnet au statut « à vérifier » : relecture enseignante à faire.
 - Recettes à ingrédients fixes (pas d'artisanat libre ni d'expérimentation ouverte), pas de commerce,
   pas d'objets équipables autres que les tenues, pas d'aventure à plusieurs.

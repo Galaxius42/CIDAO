@@ -10,6 +10,7 @@ import LinkIcon from '@mui/icons-material/AltRouteRounded';
 import { questSchema, wireQuestIntoDialogue, type ContentPack, type Objective, type Quest } from '@elementa/core';
 import { api, ApiError, PACK_ID, type WorldInfo } from '../api';
 import { slugify } from './ContentLibrary';
+import { codexItems, encounterItems, itemItems, recipeItems } from './RuleEditors';
 import { flash, takeFlash } from './flash';
 
 type TriggerKind = 'dialogue' | NonNullable<Objective['trigger']>['kind'];
@@ -19,6 +20,10 @@ const TRIGGERS: Record<TriggerKind, string> = {
   minigame: 'Réussir un mini-jeu',
   zone: 'Entrer dans une pièce',
   flag: 'Obtenir un drapeau',
+  item: 'Posséder un objet',
+  craft: 'Réaliser une recette',
+  discover: 'Découvrir une fiche du carnet',
+  encounter: 'Réussir une rencontre',
 };
 
 /** Création / modification d'une quête : objectifs séquentiels, déclencheurs, repères, récompenses. */
@@ -37,7 +42,7 @@ export function QuestEditor({ questId, onBack, onOpen }: { questId: string; onBa
       setWorld(w);
       if (p.quests[questId]) setQ(structuredClone(p.quests[questId]));
       else if (isNew)
-        setQ({ id: '', version: '1.0.0', title: '', summary: '', giver: p.npcs[0]?.id ?? '', curriculum: [], objectives: [{ id: 'etape-1', description: '' }], rewards: { xp: 50 } });
+        setQ({ id: '', version: '1.0.0', title: '', summary: '', giver: p.npcs[0]?.id ?? '', category: 'main', curriculum: [], objectives: [{ id: 'etape-1', description: '' }], rewards: { xp: 50, items: [] } });
       else setIssues([`Quête « ${questId} » introuvable`]);
     });
   }, [questId, isNew]);
@@ -57,6 +62,10 @@ export function QuestEditor({ questId, onBack, onOpen }: { questId: string; onBa
       else if (kind === 'talk') o.trigger = { kind, npc: pack.npcs[0]?.id ?? '' };
       else if (kind === 'minigame') o.trigger = { kind, minigame: Object.keys(pack.minigames)[0] ?? '' };
       else if (kind === 'zone') o.trigger = { kind, zone: world.zones[0]?.id ?? '' };
+      else if (kind === 'item') o.trigger = { kind, item: Object.keys(pack.items)[0] ?? '', count: 1 };
+      else if (kind === 'craft') o.trigger = { kind, recipe: Object.keys(pack.recipes)[0] ?? '' };
+      else if (kind === 'discover') o.trigger = { kind, entry: Object.keys(pack.codex)[0] ?? '' };
+      else if (kind === 'encounter') o.trigger = { kind, encounter: Object.keys(pack.encounters)[0] ?? '' };
       else o.trigger = { kind, flag: 'nouveau-drapeau' };
     });
 
@@ -199,6 +208,21 @@ export function QuestEditor({ questId, onBack, onOpen }: { questId: string; onBa
                     )}
                     {o.trigger?.kind === 'flag' && (
                       <TextField size="small" label="Drapeau" value={o.trigger.flag} onChange={(e) => setObj(i, (x) => void (x.trigger = { kind: 'flag', flag: e.target.value }))} sx={{ width: 220 }} />
+                    )}
+                    {o.trigger?.kind === 'item' && (
+                      <>
+                        <TextField size="small" select label="Objet" value={o.trigger.item} onChange={(e) => setObj(i, (x) => void (x.trigger = { kind: 'item', item: e.target.value, count: o.trigger?.kind === 'item' ? o.trigger.count : 1 }))} sx={{ width: 220 }}>{itemItems(pack)}</TextField>
+                        <TextField size="small" type="number" label="Nombre" value={o.trigger.count} onChange={(e) => setObj(i, (x) => void (x.trigger = { kind: 'item', item: o.trigger?.kind === 'item' ? o.trigger.item : '', count: Math.max(1, Math.round(Number(e.target.value))) }))} sx={{ width: 100 }} />
+                      </>
+                    )}
+                    {o.trigger?.kind === 'craft' && (
+                      <TextField size="small" select label="Recette" value={o.trigger.recipe} onChange={(e) => setObj(i, (x) => void (x.trigger = { kind: 'craft', recipe: e.target.value }))} sx={{ width: 220 }}>{recipeItems(pack)}</TextField>
+                    )}
+                    {o.trigger?.kind === 'discover' && (
+                      <TextField size="small" select label="Fiche du carnet" value={o.trigger.entry} onChange={(e) => setObj(i, (x) => void (x.trigger = { kind: 'discover', entry: e.target.value }))} sx={{ width: 220 }}>{codexItems(pack)}</TextField>
+                    )}
+                    {o.trigger?.kind === 'encounter' && (
+                      <TextField size="small" select label="Rencontre" value={o.trigger.encounter} onChange={(e) => setObj(i, (x) => void (x.trigger = { kind: 'encounter', encounter: e.target.value }))} sx={{ width: 220 }}>{encounterItems(pack)}</TextField>
                     )}
                     <TextField size="small" select label="Repère sur la carte" value={o.marker?.npc ?? ''} onChange={(e) => setObj(i, (x) => { if (e.target.value) x.marker = { npc: e.target.value }; else delete x.marker; })} sx={{ width: 220 }}>
                       <MenuItem value="">Aucun</MenuItem>

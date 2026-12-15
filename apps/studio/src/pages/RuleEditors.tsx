@@ -13,6 +13,12 @@ const EFFECT_LABEL: Record<Effect['type'], string> = {
   setFlag: 'Poser un drapeau',
   openMinigame: 'Ouvrir un mini-jeu',
   giveBadge: 'Donner un badge',
+  giveItem: 'Donner un objet',
+  takeItem: 'Retirer un objet',
+  discover: 'Ajouter une fiche au carnet',
+  unlockCosmetic: 'Débloquer une tenue',
+  openStation: 'Ouvrir une station',
+  startEncounter: 'Lancer une rencontre',
 };
 
 function defaultEffect(type: Effect['type'], pack: ContentPack): Effect {
@@ -25,8 +31,25 @@ function defaultEffect(type: Effect['type'], pack: ContentPack): Effect {
     case 'setFlag': return { type, flag: 'nouveau-drapeau' };
     case 'openMinigame': return { type, minigame };
     case 'giveBadge': return { type, badge: Object.keys(pack.badges)[0] ?? '' };
+    case 'giveItem':
+    case 'takeItem': return { type, item: Object.keys(pack.items)[0] ?? '', count: 1 };
+    case 'discover': return { type, entry: Object.keys(pack.codex)[0] ?? '' };
+    case 'unlockCosmetic': return { type, cosmetic: Object.keys(pack.cosmetics)[0] ?? '' };
+    case 'openStation': return { type, station: stationIds(pack)[0] ?? '' };
+    case 'startEncounter': return { type, encounter: Object.keys(pack.encounters)[0] ?? '' };
   }
 }
+
+/** Listes du mode Aventure (objets, fiches, recettes, rencontres, tenues, stations). */
+export const itemItems = (pack: ContentPack) => Object.values(pack.items).map((x) => <MenuItem key={x.id} value={x.id}>{x.icon} {x.name}</MenuItem>);
+export const codexItems = (pack: ContentPack) => Object.values(pack.codex).map((x) => <MenuItem key={x.id} value={x.id}>{x.icon} {x.title}</MenuItem>);
+export const recipeItems = (pack: ContentPack) => Object.values(pack.recipes).map((x) => <MenuItem key={x.id} value={x.id}>{x.name}</MenuItem>);
+export const encounterItems = (pack: ContentPack) => Object.values(pack.encounters).map((x) => <MenuItem key={x.id} value={x.id}>{x.title}</MenuItem>);
+const cosmeticItems = (pack: ContentPack) => Object.values(pack.cosmetics).map((x) => <MenuItem key={x.id} value={x.id}>{x.name}</MenuItem>);
+const stationIds = (pack: ContentPack) => [...new Set(Object.values(pack.recipes).map((r) => r.station))];
+const countField = (count: number, onChange: (n: number) => void) => (
+  <TextField size="small" type="number" label="Nombre" value={count} onChange={(ev) => onChange(Math.max(1, Math.round(Number(ev.target.value))))} />
+);
 
 const questItems = (pack: ContentPack) => Object.values(pack.quests).map((q) => <MenuItem key={q.id} value={q.id}>{q.title}</MenuItem>);
 const objectiveItems = (pack: ContentPack, quest: string) =>
@@ -64,6 +87,20 @@ export function EffectsEditor({ effects, onChange, pack, testId }: { effects: Ef
                 </TextField>
               </>
             )}
+            {(e.type === 'giveItem' || e.type === 'takeItem') && (
+              <>
+                <TextField size="small" select label="Objet" value={e.item} onChange={(ev) => set(i, { ...e, item: ev.target.value })}>{itemItems(pack)}</TextField>
+                {countField(e.count, (count) => set(i, { ...e, count }))}
+              </>
+            )}
+            {e.type === 'discover' && <TextField size="small" select label="Fiche du carnet" value={e.entry} onChange={(ev) => set(i, { ...e, entry: ev.target.value })}>{codexItems(pack)}</TextField>}
+            {e.type === 'unlockCosmetic' && <TextField size="small" select label="Tenue" value={e.cosmetic} onChange={(ev) => set(i, { ...e, cosmetic: ev.target.value })}>{cosmeticItems(pack)}</TextField>}
+            {e.type === 'openStation' && (
+              <TextField size="small" select label="Station" value={e.station} onChange={(ev) => set(i, { ...e, station: ev.target.value })}>
+                {stationIds(pack).map((id) => <MenuItem key={id} value={id}>{id}</MenuItem>)}
+              </TextField>
+            )}
+            {e.type === 'startEncounter' && <TextField size="small" select label="Rencontre" value={e.encounter} onChange={(ev) => set(i, { ...e, encounter: ev.target.value })}>{encounterItems(pack)}</TextField>}
             {e.type === 'giveBadge' && (
               <TextField size="small" select label="Badge" value={e.badge} onChange={(ev) => set(i, { ...e, badge: ev.target.value })}>
                 {Object.values(pack.badges).map((b) => <MenuItem key={b.id} value={b.id}>{b.name}</MenuItem>)}
@@ -80,7 +117,7 @@ export function EffectsEditor({ effects, onChange, pack, testId }: { effects: Ef
   );
 }
 
-type SimpleType = 'none' | 'questStatus' | 'objectiveCurrent' | 'objectiveDone' | 'flag' | 'minigameCompleted' | 'expertPassed';
+type SimpleType = 'none' | 'questStatus' | 'objectiveCurrent' | 'objectiveDone' | 'flag' | 'minigameCompleted' | 'expertPassed' | 'hasItem' | 'discovered' | 'recipeDone' | 'encounterDone';
 const CONDITION_LABEL: Record<SimpleType, string> = {
   none: 'Toujours',
   questStatus: 'État d’une quête',
@@ -89,6 +126,10 @@ const CONDITION_LABEL: Record<SimpleType, string> = {
   flag: 'Drapeau posé',
   minigameCompleted: 'Mini-jeu réussi',
   expertPassed: 'Épreuve expert réussie',
+  hasItem: 'Possède un objet',
+  discovered: 'Fiche du carnet découverte',
+  recipeDone: 'Recette réalisée',
+  encounterDone: 'Rencontre réussie',
 };
 
 function defaultCondition(type: SimpleType, pack: ContentPack): Condition | undefined {
@@ -102,6 +143,10 @@ function defaultCondition(type: SimpleType, pack: ContentPack): Condition | unde
     case 'flag': return { type, flag: 'nouveau-drapeau' };
     case 'minigameCompleted':
     case 'expertPassed': return { type, minigame };
+    case 'hasItem': return { type, item: Object.keys(pack.items)[0] ?? '' };
+    case 'discovered': return { type, entry: Object.keys(pack.codex)[0] ?? '' };
+    case 'recipeDone': return { type, recipe: Object.keys(pack.recipes)[0] ?? '' };
+    case 'encounterDone': return { type, encounter: Object.keys(pack.encounters)[0] ?? '' };
   }
 }
 
@@ -142,6 +187,15 @@ export function ConditionEditor({ value, onChange, pack, label = 'Condition', te
       {value && (value.type === 'minigameCompleted' || value.type === 'expertPassed') && (
         <TextField size="small" select label="Mini-jeu" value={value.minigame} onChange={(e) => onChange({ ...value, minigame: e.target.value })}>{minigameItems(pack)}</TextField>
       )}
+      {value?.type === 'hasItem' && (
+        <>
+          <TextField size="small" select label="Objet" value={value.item} onChange={(e) => onChange({ ...value, item: e.target.value })}>{itemItems(pack)}</TextField>
+          {countField(value.count ?? 1, (count) => onChange({ ...value, count: count > 1 ? count : undefined }))}
+        </>
+      )}
+      {value?.type === 'discovered' && <TextField size="small" select label="Fiche" value={value.entry} onChange={(e) => onChange({ ...value, entry: e.target.value })}>{codexItems(pack)}</TextField>}
+      {value?.type === 'recipeDone' && <TextField size="small" select label="Recette" value={value.recipe} onChange={(e) => onChange({ ...value, recipe: e.target.value })}>{recipeItems(pack)}</TextField>}
+      {value?.type === 'encounterDone' && <TextField size="small" select label="Rencontre" value={value.encounter} onChange={(e) => onChange({ ...value, encounter: e.target.value })}>{encounterItems(pack)}</TextField>}
     </Stack>
   );
 }
@@ -158,6 +212,10 @@ export function describeCondition(c: Condition | undefined, pack: ContentPack | 
     case 'flag': return `drapeau ${c.flag}`;
     case 'minigameCompleted': return `« ${pack?.minigames[c.minigame]?.title ?? c.minigame} » réussi`;
     case 'expertPassed': return `épreuve expert « ${pack?.minigames[c.minigame]?.title ?? c.minigame} » réussie`;
+    case 'hasItem': return `possède ${c.count && c.count > 1 ? `${c.count} × ` : ''}${pack?.items[c.item]?.name ?? c.item}`;
+    case 'discovered': return `fiche « ${pack?.codex[c.entry]?.title ?? c.entry} » découverte`;
+    case 'recipeDone': return `recette « ${pack?.recipes[c.recipe]?.name ?? c.recipe} » réalisée`;
+    case 'encounterDone': return `rencontre « ${pack?.encounters[c.encounter]?.title ?? c.encounter} » réussie`;
     case 'not': return `non (${describeCondition(c.condition, pack)})`;
     case 'all': return c.conditions.map((x) => describeCondition(x, pack)).join(' et ');
     case 'any': return c.conditions.map((x) => describeCondition(x, pack)).join(' ou ');

@@ -28,6 +28,12 @@ export function describeEffect(e: Effect, pack: ContentPack | null): string {
     case 'setFlag': return `⚑ Drapeau ${e.flag}`;
     case 'openMinigame': return `⚛ Ouvre « ${pack?.minigames[e.minigame]?.title ?? e.minigame} »`;
     case 'giveBadge': return `🏅 Badge ${e.badge}`;
+    case 'giveItem': return `🎒 +${e.count} ${pack?.items[e.item]?.name ?? e.item}`;
+    case 'takeItem': return `🎒 −${e.count} ${pack?.items[e.item]?.name ?? e.item}`;
+    case 'discover': return `📖 Carnet : ${pack?.codex[e.entry]?.title ?? e.entry}`;
+    case 'unlockCosmetic': return `👕 Tenue ${pack?.cosmetics[e.cosmetic]?.name ?? e.cosmetic}`;
+    case 'openStation': return `🧪 Station ${e.station}`;
+    case 'startEncounter': return `⚠ Rencontre « ${pack?.encounters[e.encounter]?.title ?? e.encounter} »`;
   }
 }
 

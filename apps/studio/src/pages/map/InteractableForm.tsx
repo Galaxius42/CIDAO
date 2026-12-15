@@ -5,7 +5,7 @@ import DeleteIcon from '@mui/icons-material/DeleteOutlineRounded';
 import { interactableSchema, type ContentPack, type Interactable } from '@elementa/core';
 import { Stack, Typography } from '../../components/layout';
 import { api, PACK_ID, type MapSummary, type WorldInfo } from '../../api';
-import { ConditionEditor, EffectsEditor } from '../RuleEditors';
+import { ConditionEditor, EffectsEditor, encounterItems, itemItems } from '../RuleEditors';
 import { slugify } from '../ContentLibrary';
 
 export const KINDS: Record<Interactable['kind'], { label: string; verb: string; hint: string }> = {
@@ -13,6 +13,9 @@ export const KINDS: Record<Interactable['kind'], { label: string; verb: string; 
   switch: { label: 'Interrupteur / levier', verb: 'Actionner', hint: 'Ouvre une ou plusieurs portes, pose un drapeau…' },
   sign: { label: 'Panneau / affiche', verb: 'Lire', hint: 'Affiche un texte (consigne, fiche de sécurité).' },
   object: { label: 'Objet', verb: 'Examiner', hint: 'Armoire, flacon… : texte, effets, dialogue.' },
+  resource: { label: 'Point de récolte', verb: 'Récolter', hint: 'Donne un objet (outil éventuel) ; épuisé après usage sauf s’il se renouvelle.' },
+  station: { label: 'Station de travail', verb: 'Utiliser la station', hint: 'Ouvre les recettes (analyses, fabrication) de cette station.' },
+  encounter: { label: 'Rencontre', verb: 'Examiner', hint: 'Lance une rencontre-énigme (phases, indices, reprise).' },
 };
 
 /**
@@ -43,7 +46,9 @@ export function InteractableForm({
   useEffect(() => setIt(initial), [initial]);
   useEffect(() => {
     if (!it.go) return setTargetSpawns([]);
-    api.mapView(PACK_ID, it.go.map, 'classic').then((v) => setTargetSpawns(v.objects.filter((o) => o.role === 'spawn').map((o) => o.name))).catch(() => setTargetSpawns([]));
+    // Carte classique, ou (région réservée au style LPC) celle du pack d'art.
+    const spawns = (art: string) => api.mapView(PACK_ID, it.go!.map, art).then((v) => v.objects.filter((o) => o.role === 'spawn').map((o) => o.name));
+    spawns('classic').catch(() => spawns('lpc')).then(setTargetSpawns).catch(() => setTargetSpawns([]));
   }, [it.go?.map]);
 
   const set = (patch: Partial<Interactable>) => setIt({ ...it, ...patch });
@@ -69,6 +74,24 @@ export function InteractableForm({
       <TextField size="small" label="Invite (verbe affiché après « E : »)" value={it.label} onChange={(e) => setLabel(e.target.value)} placeholder={KINDS[it.kind].verb} slotProps={{ htmlInput: { 'data-testid': 'it-label', maxLength: 40 } }} />
       <TextField size="small" label="Identifiant" value={it.id} disabled={!isNew} onChange={(e) => (setIdEdited(true), set({ id: e.target.value }))} helperText={isNew ? 'kebab-case, définitif (nom du rectangle sur la carte)' : undefined} />
       <TextField size="small" label="Texte affiché à l'utilisation" value={it.text ?? ''} onChange={(e) => set({ text: e.target.value || undefined })} multiline minRows={2} slotProps={{ htmlInput: { 'data-testid': 'it-text', maxLength: 400 } }} />
+
+      {it.kind === 'resource' && (
+        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap data-testid="it-gather">
+          <TextField size="small" select label="Objet récolté" value={it.gather?.item ?? ''} onChange={(e) => set({ gather: { count: 1, renew: false, ...it.gather, item: e.target.value } })} sx={{ minWidth: 200 }}>{itemItems(pack)}</TextField>
+          <TextField size="small" type="number" label="Nombre" value={it.gather?.count ?? 1} onChange={(e) => it.gather && set({ gather: { ...it.gather, count: Math.max(1, Math.round(Number(e.target.value))) } })} sx={{ width: 90 }} />
+          <TextField size="small" select label="Outil nécessaire" value={it.gather?.tool ?? ''} onChange={(e) => it.gather && set({ gather: { ...it.gather, tool: e.target.value || undefined } })} sx={{ minWidth: 180 }}>
+            <MenuItem value="">Aucun</MenuItem>
+            {itemItems(pack)}
+          </TextField>
+          <FormControlLabel control={<Switch checked={!!it.gather?.renew} onChange={(e) => it.gather && set({ gather: { ...it.gather, renew: e.target.checked } })} />} label="Se renouvelle" />
+        </Stack>
+      )}
+      {it.kind === 'station' && (
+        <TextField size="small" label="Identifiant de station (cité par les recettes)" value={it.station ?? ''} onChange={(e) => set({ station: e.target.value || undefined })} helperText={`Recettes : ${Object.values(pack.recipes).filter((r) => r.station === it.station).map((r) => r.name).join(', ') || 'aucune'}`} />
+      )}
+      {it.kind === 'encounter' && (
+        <TextField size="small" select label="Rencontre lancée" value={it.encounter ?? ''} onChange={(e) => set({ encounter: e.target.value || undefined })}>{encounterItems(pack)}</TextField>
+      )}
 
       <Typography variant="body2" fontWeight={600}>Quand peut-on l'utiliser ?</Typography>
       <ConditionEditor label="Utilisable si" value={it.when} onChange={(when) => set({ when })} pack={pack} />

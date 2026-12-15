@@ -178,8 +178,9 @@ porte du stockage ouverte, fiche lue, réserve en rendu classique.
 
 Fichiers du dossier `aventure/` du pack, déclarés dans `pack.json` (`items`, `recipes`, `codex`,
 `campaign`, `encounters`, `cosmetics`). Conception : [`game-design.md`](game-design.md) ; univers :
-[`lore.md`](lore.md) ; décision : ADR 0016. Pas encore d'éditeur dans le studio : JSON validé par
-`pnpm content:validate` et par le serveur.
+[`lore.md`](lore.md) ; décision : ADR 0016. Ces fichiers s'écrivent en JSON (validé par
+`pnpm content:validate` et par le serveur) ; le studio propose ensuite objets, fiches, recettes et
+rencontres dans les listes des effets, conditions, objectifs et objets interactifs.
 
 | Fichier | Contenu | Champs principaux |
 | --- | --- | --- |
