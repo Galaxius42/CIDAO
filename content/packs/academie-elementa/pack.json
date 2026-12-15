@@ -1,8 +1,8 @@
 {
   "id": "academie-elementa",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "title": "L'Académie Elementa — L'Éveil de l'Atome",
-  "description": "Pack d'introduction : découverte de l'académie, de la structure de l'atome (protons, neutrons, électrons, couches électroniques) et de la conservation des atomes lors d'une transformation chimique, puis ateliers sur les changements d'état, le tableau périodique, les tests d'ions et le pH. Épreuves expertes rejouables auprès du Dr Kelvin.",
+  "description": "Pack d'introduction : découverte de l'académie, de la structure de l'atome (protons, neutrons, électrons, couches électroniques) et de la conservation des atomes lors d'une transformation chimique, puis ateliers sur les changements d'état, le tableau périodique, les tests d'ions et le pH. Épreuves expertes rejouables auprès du Dr Kelvin. Mode Aventure : « Le mystère de la rivière d'Argent » (enquête de terrain, prélèvements, analyses, fabrication, complexe abandonné).",
   "level": "college",
   "author": "Équipe ELEMENTA",
   "start": {
@@ -25,6 +25,18 @@
       "tileset": "tilesets/academie.png",
       "tilesetNormal": "tilesets/academie_n.png",
       "tilesetName": "academie"
+    },
+    {
+      "id": "riviere-argent",
+      "title": "Rivière d'Argent",
+      "art": "lpc",
+      "region": "riviere"
+    },
+    {
+      "id": "complexe",
+      "title": "Complexe abandonné",
+      "art": "lpc",
+      "region": "riviere"
     }
   ],
   "npcs": "npcs.json",
@@ -35,12 +47,18 @@
     "dialogues/professeure-ionis.json",
     "dialogues/leo.json",
     "dialogues/becher.json",
-    "dialogues/dr-kelvin.json"
+    "dialogues/dr-kelvin.json",
+    "dialogues/maelle.json",
+    "dialogues/sacha.json",
+    "dialogues/avis-mission.json"
   ],
   "quests": [
     "quests/eveil-atome.json",
     "quests/equilibre-reactions.json",
-    "quests/ateliers-becher.json"
+    "quests/ateliers-becher.json",
+    "quests/mystere-riviere-argent.json",
+    "quests/couleurs-rive.json",
+    "quests/pierres-riviere.json"
   ],
   "minigames": [
     "minigames/atomes-fondamentaux.json",
@@ -48,7 +66,15 @@
     "minigames/etats-matiere.json",
     "minigames/tableau-periodique.json",
     "minigames/tests-ions.json",
-    "minigames/echelle-ph.json"
+    "minigames/echelle-ph.json",
+    "minigames/analyse-riviere-ph.json",
+    "minigames/analyse-riviere-ions.json"
   ],
-  "mainQuest": "eveil-atome"
+  "mainQuest": "eveil-atome",
+  "items": "aventure/items.json",
+  "recipes": "aventure/recipes.json",
+  "codex": "aventure/codex.json",
+  "campaign": "aventure/campaign.json",
+  "encounters": "aventure/encounters.json",
+  "cosmetics": "aventure/cosmetics.json"
 }

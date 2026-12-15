@@ -1,0 +1,107 @@
+{
+  "id": "sacha",
+  "version": "1.0.0",
+  "title": "Sacha — géologue amateur",
+  "entries": [
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "pierres-riviere",
+        "objective": "conclure"
+      },
+      "node": "conclusion"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "pierres-riviere",
+        "status": "completed"
+      },
+      "node": "merci"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "pierres-riviere",
+        "status": "active"
+      },
+      "node": "rappel"
+    },
+    {
+      "node": "presentation"
+    }
+  ],
+  "nodes": {
+    "presentation": {
+      "speaker": "Sacha",
+      "mood": "happy",
+      "text": "Salut ! Moi, c'est Sacha. Je collectionne les roches de la rivière. Tu savais qu'une simple goutte d'acide peut révéler la nature d'une roche ?",
+      "choices": [
+        {
+          "text": "Montre-moi !",
+          "next": "mission",
+          "effects": [
+            {
+              "type": "startQuest",
+              "quest": "pierres-riviere"
+            }
+          ]
+        },
+        {
+          "text": "Une autre fois.",
+          "next": null
+        }
+      ]
+    },
+    "mission": {
+      "speaker": "Sacha",
+      "text": "Rapporte-moi de la malachite (rive nord, près des galeries), du gravier de la berge et du calcaire. Puis fais le test à l'acide au kit de terrain du camp."
+    },
+    "rappel": {
+      "speaker": "Sacha",
+      "text": "Malachite, gravier, calcaire… puis une goutte de vinaigre sur chacun, au kit de terrain. Observe bien !"
+    },
+    "conclusion": {
+      "speaker": "Sacha",
+      "mood": "thinking",
+      "text": "Alors, lesquelles de ces roches sont des carbonates ?",
+      "choices": [
+        {
+          "text": "Le calcaire et la malachite : elles font effervescence.",
+          "next": "bon"
+        },
+        {
+          "text": "Les trois : toutes les roches font des bulles.",
+          "next": "faux"
+        },
+        {
+          "text": "Seulement le gravier.",
+          "next": "faux"
+        }
+      ]
+    },
+    "faux": {
+      "speaker": "Sacha",
+      "mood": "thinking",
+      "text": "Regarde ton carnet : laquelle n'a rien fait sous la goutte d'acide ?",
+      "next": "conclusion"
+    },
+    "bon": {
+      "speaker": "Sacha",
+      "mood": "happy",
+      "text": "Exactement ! Les bulles, c'est du dioxyde de carbone : la signature des carbonates. Et la malachite contient du cuivre… comme l'eau de l'aval. Intéressant, non ?",
+      "effects": [
+        {
+          "type": "completeObjective",
+          "quest": "pierres-riviere",
+          "objective": "conclure"
+        }
+      ]
+    },
+    "merci": {
+      "speaker": "Sacha",
+      "mood": "happy",
+      "text": "Ma collection n'a jamais été aussi belle. Reviens quand tu veux !"
+    }
+  }
+}

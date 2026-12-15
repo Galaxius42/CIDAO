@@ -1,8 +1,16 @@
 {
   "id": "professeure-ionis",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "title": "Pr Ionis — Mission d'accueil",
   "entries": [
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "mystere-riviere-argent",
+        "objective": "rapport-ionis"
+      },
+      "node": "riviere-rapport"
+    },
     {
       "when": {
         "type": "questStatus",
@@ -391,6 +399,42 @@
       "editor": {
         "x": 1408,
         "y": 2160
+      }
+    },
+    "riviere-rapport": {
+      "speaker": "Pr Ionis",
+      "mood": "surprised",
+      "text": "Maëlle m'a prévenue : la rivière est sauvée ! Une cuve d'affinage qui fuyait… et tu l'as prouvé par des mesures, pas par des suppositions. Bravo.",
+      "next": "riviere-cristal",
+      "editor": {
+        "x": 2112,
+        "y": 0
+      }
+    },
+    "riviere-cristal": {
+      "speaker": "Pr Ionis",
+      "mood": "thinking",
+      "text": "Et ce cristal… Il vibre près des flacons. Les anciens chercheurs appelaient ça la Résonance. Ce n'est pas de la chimie, c'est une énigme de notre monde. Garde-le précieusement : je crains qu'il ne soit pas le seul.",
+      "effects": [
+        {
+          "type": "completeObjective",
+          "quest": "mystere-riviere-argent",
+          "objective": "rapport-ionis"
+        }
+      ],
+      "next": "riviere-fin",
+      "editor": {
+        "x": 2112,
+        "y": 240
+      }
+    },
+    "riviere-fin": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "En attendant, tu as bien mérité ta tenue d'hydrologue. Tu peux la porter depuis ton menu, onglet « Apparence ».",
+      "editor": {
+        "x": 2112,
+        "y": 480
       }
     }
   }

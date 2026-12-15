@@ -1,0 +1,175 @@
+[
+  {
+    "id": "kit-prelevement",
+    "name": "Kit de prélèvement",
+    "description": "Flacons stériles, étiquettes et gants : de quoi prélever de l'eau sans la contaminer.",
+    "category": "outil",
+    "icon": "🧪",
+    "rarity": "commun",
+    "stack": 1,
+    "key": true,
+    "science": ["Un prélèvement se fait dans un flacon propre, fermé et étiqueté (lieu, date) pour pouvoir comparer les résultats."],
+    "origin": "Confié par la Pr Ionis"
+  },
+  {
+    "id": "echantillon-amont",
+    "name": "Eau de l'amont",
+    "description": "Eau prélevée en amont de la rivière, loin du complexe. Claire et sans odeur.",
+    "category": "echantillon",
+    "icon": "💧",
+    "stack": 1,
+    "key": true,
+    "science": ["Échantillon témoin : il sert de référence pour comparer les autres prélèvements."],
+    "origin": "Rivière d'Argent, amont (est)"
+  },
+  {
+    "id": "echantillon-pont",
+    "name": "Eau du pont",
+    "description": "Eau prélevée sous le pont, au milieu du cours de la rivière.",
+    "category": "echantillon",
+    "icon": "💧",
+    "stack": 1,
+    "key": true,
+    "origin": "Rivière d'Argent, sous le pont"
+  },
+  {
+    "id": "echantillon-aval",
+    "name": "Eau de l'aval",
+    "description": "Eau prélevée en aval, près du déversoir. Une teinte légèrement bleutée, des poissons absents.",
+    "category": "echantillon",
+    "icon": "💧",
+    "stack": 1,
+    "key": true,
+    "origin": "Rivière d'Argent, aval (ouest)"
+  },
+  {
+    "id": "calcaire",
+    "name": "Calcaire",
+    "description": "Roche blanche et tendre, fréquente dans la région.",
+    "category": "mineral",
+    "icon": "🪨",
+    "science": ["Le calcaire est surtout formé de carbonate de calcium (CaCO₃).", "Avec un acide, il fait effervescence : il se dégage du dioxyde de carbone."],
+    "origin": "Rochers des rives"
+  },
+  {
+    "id": "malachite",
+    "name": "Malachite",
+    "description": "Minéral vert veiné, trouvé près des anciennes galeries.",
+    "category": "mineral",
+    "icon": "💚",
+    "rarity": "rare",
+    "stack": 9,
+    "science": ["La malachite est un carbonate de cuivre : on l'utilisait autrefois comme minerai de cuivre et comme pigment vert."],
+    "origin": "Rive nord, près des galeries"
+  },
+  {
+    "id": "gravier",
+    "name": "Gravier siliceux",
+    "description": "Petits cailloux gris et durs ramassés sur la berge.",
+    "category": "ressource",
+    "icon": "⚪",
+    "science": ["Le gravier siliceux (silice, SiO₂) ne réagit pas avec les acides courants : pas d'effervescence."],
+    "origin": "Berge de la rivière"
+  },
+  {
+    "id": "racine-garance",
+    "name": "Racine de garance",
+    "description": "Racine rougeâtre d'une plante des talus.",
+    "category": "vegetal",
+    "icon": "🥕",
+    "science": ["La racine de garance contient un pigment rouge (l'alizarine) utilisé autrefois pour teindre les tissus."],
+    "origin": "Talus de la rive sud"
+  },
+  {
+    "id": "petales-bleuet",
+    "name": "Pétales de bleuet",
+    "description": "Pétales d'un bleu intense.",
+    "category": "vegetal",
+    "icon": "💠",
+    "science": ["Les pigments du bleuet (des anthocyanes) changent de couleur selon l'acidité du milieu."],
+    "origin": "Prairie de l'est"
+  },
+  {
+    "id": "fleurs-souci",
+    "name": "Fleurs de souci",
+    "description": "Fleurs orangées au parfum fort.",
+    "category": "vegetal",
+    "icon": "🌼",
+    "science": ["Les fleurs de souci contiennent des pigments jaune-orangé (des caroténoïdes)."],
+    "origin": "Près du pont"
+  },
+  {
+    "id": "mortier-pilon",
+    "name": "Mortier et pilon",
+    "description": "Pour broyer finement les roches et les plantes.",
+    "category": "outil",
+    "icon": "🥣",
+    "stack": 1,
+    "key": true,
+    "science": ["Broyer augmente la surface de contact d'un solide : il réagit plus vite."],
+    "origin": "Prêté par Maëlle"
+  },
+  {
+    "id": "poudre-calcaire",
+    "name": "Poudre de calcaire",
+    "description": "Calcaire finement broyé, prêt à être dispersé dans une eau trop acide.",
+    "category": "substance",
+    "icon": "🧂",
+    "stack": 9,
+    "science": ["Le carbonate de calcium réagit avec les acides : il fait remonter le pH d'une eau acide. C'est le principe du chaulage des lacs acidifiés."],
+    "origin": "Fabriquée au kit de terrain"
+  },
+  {
+    "id": "encres-vegetales",
+    "name": "Encres végétales",
+    "description": "Trois petits flacons d'encre : rouge, bleue et orangée.",
+    "category": "substance",
+    "icon": "🎨",
+    "stack": 1,
+    "science": ["Une macération dans l'eau chaude extrait (dissout) une partie des pigments des plantes : c'est une extraction par un solvant."],
+    "origin": "Préparées au kit de terrain"
+  },
+  {
+    "id": "gants-protection",
+    "name": "Gants et lunettes de protection",
+    "description": "Équipement de sécurité trouvé dans une caisse du complexe.",
+    "category": "materiel",
+    "icon": "🥽",
+    "stack": 1,
+    "key": true,
+    "science": ["Face à une solution corrosive, on porte toujours gants et lunettes."],
+    "origin": "Complexe abandonné"
+  },
+  {
+    "id": "cle-cuve",
+    "name": "Clé de la salle de la cuve",
+    "description": "Une lourde clé étiquetée « Cuve d'affinage n° 2 ».",
+    "category": "quete",
+    "icon": "🗝️",
+    "stack": 1,
+    "key": true,
+    "origin": "Coffre des archives du complexe"
+  },
+  {
+    "id": "journal-complexe",
+    "name": "Journal de bord du complexe",
+    "description": "Cahier couvert de poussière : relevés, schémas de cuves et notes de plus en plus étranges.",
+    "category": "document",
+    "icon": "📓",
+    "stack": 1,
+    "key": true,
+    "origin": "Salle des machines du complexe"
+  },
+  {
+    "id": "cristal-resonance",
+    "name": "Cristal de Résonance",
+    "description": "Un éclat de cristal tiède qui vibre faiblement près des substances chimiques.",
+    "category": "collection",
+    "icon": "🔷",
+    "rarity": "unique",
+    "stack": 1,
+    "key": true,
+    "fiction": "Élément de l'univers d'ELEMENTA : la Résonance n'existe pas dans la réalité.",
+    "origin": "Bureau du chercheur, complexe abandonné"
+  }
+]

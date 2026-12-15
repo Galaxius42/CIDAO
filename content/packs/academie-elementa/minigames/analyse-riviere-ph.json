@@ -1,0 +1,48 @@
+{
+  "id": "analyse-riviere-ph",
+  "type": "ph-scale",
+  "version": "1.0.0",
+  "title": "Analyse de terrain : pH de la rivière",
+  "intro": "Mesure le pH des échantillons prélevés dans la rivière d'Argent : trempe le papier pH, compare sa couleur au nuancier, puis indique si l'eau est acide, neutre ou basique.",
+  "level": "college",
+  "tolerance": 1,
+  "targets": [
+    {
+      "id": "eau-amont",
+      "solution": "Eau de l'amont",
+      "ph": 7,
+      "question": "nature",
+      "hint": "C'est l'échantillon témoin, loin du complexe : une eau de rivière en bonne santé.",
+      "fact": "Une eau de rivière en bonne santé a souvent un pH compris entre 6,5 et 8.",
+      "xp": 15
+    },
+    {
+      "id": "eau-pont",
+      "solution": "Eau du pont",
+      "ph": 7,
+      "question": "nature",
+      "hint": "Compare avec l'échantillon de l'amont.",
+      "fact": "Sous le pont, l'eau ressemble encore à celle de l'amont : le problème se situe plus en aval.",
+      "xp": 15
+    },
+    {
+      "id": "eau-aval",
+      "solution": "Eau de l'aval",
+      "ph": 4,
+      "question": "nature",
+      "hint": "Le papier vire à l'orange : on est du côté des petites valeurs de pH.",
+      "fact": "Une eau trop acide fait fuir ou meurt la plupart des poissons et des insectes aquatiques.",
+      "xp": 20
+    },
+    {
+      "id": "bassin-traite",
+      "solution": "Bassin après traitement",
+      "ph": 7,
+      "question": "nature",
+      "hint": "La poudre de calcaire a réagi avec l'acide : vérifie que le pH est revenu près de la neutralité.",
+      "fact": "Le carbonate de calcium consomme l'acide : le pH remonte et l'effervescence s'arrête quand l'acide est neutralisé.",
+      "xp": 20
+    }
+  ],
+  "completionXp": 0
+}

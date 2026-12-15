@@ -1,0 +1,119 @@
+[
+  {
+    "id": "riviere-argent",
+    "category": "region",
+    "title": "La rivière d'Argent",
+    "icon": "🏞️",
+    "summary": "Rivière au sud de l'académie, longtemps réputée pour la clarté de son eau.",
+    "body": "La rivière d'Argent coule d'est (amont) en ouest (aval). Au nord-ouest se dressent les ruines d'un ancien complexe d'affinage du cuivre, fermé depuis des années. Depuis quelques semaines, les poissons ont disparu de l'aval et la baignade est suspendue.",
+    "status": "fiction"
+  },
+  {
+    "id": "maelle",
+    "category": "personnage",
+    "title": "Maëlle, garde-rivière",
+    "icon": "🧭",
+    "summary": "Elle surveille la rivière et ses rives depuis son camp, près du pont.",
+    "body": "Maëlle connaît chaque rocher de la rivière d'Argent. Méthodique, elle répète volontiers qu'une observation n'est pas une preuve : « D'abord on mesure, ensuite on conclut. »",
+    "status": "fiction"
+  },
+  {
+    "id": "echantillon-temoin",
+    "category": "technique",
+    "title": "L'échantillon témoin",
+    "icon": "🧪",
+    "summary": "Une référence prélevée là où l'on pense que l'eau est normale.",
+    "body": "Pour savoir si une eau est anormale, on la compare à un témoin : un prélèvement fait dans les mêmes conditions, mais loin de la source suspectée. Ici, l'eau de l'amont sert de témoin. On analyse ensuite les prélèvements dans l'ordre du courant, de l'amont vers l'aval, pour repérer où la qualité de l'eau change.",
+    "status": "a-verifier"
+  },
+  {
+    "id": "eau-acide",
+    "category": "observation",
+    "title": "Une eau acide en aval",
+    "icon": "📉",
+    "summary": "pH ≈ 7 en amont et sous le pont, pH ≈ 4 en aval.",
+    "body": "Le pH mesure l'acidité d'une solution, de 0 à 14. Une solution est acide si son pH est inférieur à 7, neutre s'il vaut 7, basique s'il est supérieur à 7. Les mesures montrent que l'eau devient acide entre le pont et l'aval : c'est entre ces deux points qu'il faut chercher l'origine de la pollution.",
+    "status": "a-verifier"
+  },
+  {
+    "id": "ion-cuivre",
+    "category": "ion",
+    "title": "L'ion cuivre II (Cu²⁺)",
+    "icon": "🔵",
+    "summary": "Ion qui colore les solutions en bleu ; précipité bleu avec la soude.",
+    "body": "L'ion cuivre II, de formule Cu²⁺, est un atome de cuivre qui a perdu deux électrons. Ses solutions sont bleues. On le met en évidence avec quelques gouttes de soude : il se forme un précipité bleu d'hydroxyde de cuivre. En excès dans une rivière, les ions cuivre sont toxiques pour les poissons et les invertébrés aquatiques.",
+    "status": "a-verifier"
+  },
+  {
+    "id": "canalisation-deversoir",
+    "category": "observation",
+    "title": "La canalisation du déversoir",
+    "icon": "🚰",
+    "summary": "Une vieille canalisation relie le complexe à la rivière, entre le pont et l'aval.",
+    "body": "Un filet d'eau bleutée s'écoule de la canalisation, et des dépôts verdâtres tapissent les pierres autour. C'est un indice, pas une preuve : il faut encore savoir ce qui s'écoule et d'où.",
+    "status": "a-verifier"
+  },
+  {
+    "id": "calcaire-chaulage",
+    "category": "technique",
+    "title": "Le calcaire contre l'acidité",
+    "icon": "🧂",
+    "summary": "Le carbonate de calcium neutralise les acides en dégageant du dioxyde de carbone.",
+    "body": "Le calcaire est surtout formé de carbonate de calcium (CaCO₃). Avec un acide, il réagit : on observe une effervescence, car il se forme du dioxyde de carbone, et l'acidité diminue (le pH remonte). On utilise ce principe pour traiter des lacs et des sols acidifiés : c'est le chaulage. Neutraliser l'acidité ne fait pas disparaître les métaux : il faut d'abord arrêter la source de pollution.",
+    "status": "a-verifier"
+  },
+  {
+    "id": "pigments-vegetaux",
+    "category": "substance",
+    "title": "Les pigments végétaux",
+    "icon": "🎨",
+    "summary": "Des molécules colorées que l'on peut extraire des plantes.",
+    "body": "Les couleurs des plantes viennent de pigments. On peut en extraire une partie par macération dans un solvant (ici, de l'eau chaude) : les pigments s'y dissolvent. La racine de garance donne un rouge, le bleuet un bleu, le souci un jaune-orangé. Certains pigments, comme ceux du bleuet, changent de couleur selon le pH : ce sont des indicateurs colorés naturels.",
+    "status": "a-verifier"
+  },
+  {
+    "id": "carbonates",
+    "category": "materiau",
+    "title": "Reconnaître un carbonate",
+    "icon": "🫧",
+    "summary": "Une goutte d'acide fait mousser les carbonates.",
+    "body": "Les carbonates (calcaire, craie, marbre, malachite…) réagissent avec les acides en libérant du dioxyde de carbone : de petites bulles apparaissent, c'est l'effervescence. Le géologue de terrain utilise ce test avec une goutte d'acide dilué. Une roche siliceuse, comme le gravier de la berge, ne réagit pas.",
+    "status": "a-verifier"
+  },
+  {
+    "id": "securite-terrain",
+    "category": "technique",
+    "title": "Sécurité sur le terrain",
+    "icon": "🥽",
+    "summary": "Gants, lunettes, et jamais seul·e près d'un produit inconnu.",
+    "body": "Face à une solution inconnue ou corrosive, on porte des gants et des lunettes, on ne sent pas directement le produit, on ne le goûte jamais et on prévient un adulte. Dans ELEMENTA, toutes les manipulations sont des simulations virtuelles.",
+    "status": "a-verifier"
+  },
+  {
+    "id": "journal-complexe",
+    "category": "archive",
+    "title": "Le journal de bord du complexe",
+    "icon": "📓",
+    "summary": "Relevés de l'ancien complexe d'affinage du cuivre.",
+    "body": "« Cuve n° 2 : solution d'affinage (sulfate de cuivre en milieu acide). Le trop-plein est relié au déversoir par la vanne de secours. » Plus loin, d'une autre écriture : « Les cristaux chantent quand la cuve bouillonne. La Résonance est plus forte ici. Code du coffre : le numéro atomique du cuivre. »",
+    "status": "fiction"
+  },
+  {
+    "id": "affinage-cuivre",
+    "category": "technique",
+    "title": "L'affinage du cuivre",
+    "icon": "⚙️",
+    "summary": "Purifier le cuivre dans une solution de sulfate de cuivre acidifiée.",
+    "body": "Dans l'industrie, on purifie le cuivre par électrolyse dans une solution de sulfate de cuivre acidifiée : cette solution est bleue (ions Cu²⁺) et acide. Si elle fuit dans une rivière, l'eau devient à la fois acide et chargée d'ions cuivre — exactement ce que tes analyses ont montré.",
+    "status": "a-verifier"
+  },
+  {
+    "id": "resonance",
+    "category": "archive",
+    "title": "La Résonance",
+    "icon": "🔷",
+    "summary": "Une énergie mystérieuse de l'univers d'ELEMENTA (fiction).",
+    "body": "FICTION — Dans l'univers d'ELEMENTA, certains cristaux vibrent au contact des substances chimiques : c'est la Résonance. Le chercheur du complexe l'étudiait en secret. Elle n'existe pas dans la réalité : seules les analyses et les mesures du jeu correspondent à de vraies connaissances scientifiques.",
+    "status": "fiction"
+  }
+]

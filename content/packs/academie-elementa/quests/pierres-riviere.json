@@ -1,0 +1,61 @@
+{
+  "id": "pierres-riviere",
+  "version": "1.0.0",
+  "title": "Les pierres de la rivière",
+  "category": "collection",
+  "summary": "Sacha, géologue amateur, collectionne les roches de la rivière. Rassemble trois échantillons et trouve lesquels sont des carbonates.",
+  "giver": "sacha",
+  "context": "« Une goutte d'acide, et la roche te dit ce qu'elle est ! »",
+  "curriculum": [
+    "Cycle 4 — Réaction d'un acide avec le calcaire (dégagement de dioxyde de carbone)"
+  ],
+  "objectives": [
+    {
+      "id": "malachite",
+      "description": "Trouver de la malachite (rive nord, près des galeries).",
+      "trigger": {
+        "kind": "item",
+        "item": "malachite",
+        "count": 1
+      }
+    },
+    {
+      "id": "gravier",
+      "description": "Ramasser du gravier sur la berge.",
+      "trigger": {
+        "kind": "item",
+        "item": "gravier",
+        "count": 1
+      }
+    },
+    {
+      "id": "calcaire",
+      "description": "Ramasser du calcaire.",
+      "trigger": {
+        "kind": "item",
+        "item": "calcaire",
+        "count": 1
+      }
+    },
+    {
+      "id": "tester",
+      "description": "Faire le test à l'acide des trois roches au kit de terrain.",
+      "trigger": {
+        "kind": "craft",
+        "recipe": "test-carbonates"
+      }
+    },
+    {
+      "id": "conclure",
+      "description": "Dire à Sacha quelles roches sont des carbonates.",
+      "marker": {
+        "npc": "sacha"
+      }
+    }
+  ],
+  "rewards": {
+    "xp": 80,
+    "badge": "geologue-amateur",
+    "items": []
+  }
+}

@@ -46,5 +46,29 @@
     "dialogue": "dr-kelvin",
     "idle": "breathe",
     "accent": "#7cd5c4"
+  },
+  {
+    "id": "maelle",
+    "name": "Maëlle",
+    "role": "Garde-rivière",
+    "sprite": "npc-maelle",
+    "map": "riviere-argent",
+    "spawn": "npc-maelle",
+    "facing": "down",
+    "dialogue": "maelle",
+    "idle": "look-around",
+    "accent": "#4ade80"
+  },
+  {
+    "id": "sacha",
+    "name": "Sacha",
+    "role": "Géologue amateur",
+    "sprite": "npc-sacha",
+    "map": "riviere-argent",
+    "spawn": "npc-sacha",
+    "facing": "down",
+    "dialogue": "sacha",
+    "idle": "breathe",
+    "accent": "#f59e0b"
   }
 ]

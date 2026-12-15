@@ -1,0 +1,21 @@
+{
+  "id": "analyse-riviere-ions",
+  "type": "ion-tests",
+  "version": "1.0.0",
+  "title": "Analyse de terrain : ions de la rivière",
+  "intro": "Une teinte bleutée dans l'eau de l'aval… Verse quelques gouttes de réactif sur l'échantillon, observe le précipité et identifie l'ion responsable.",
+  "level": "college",
+  "reagents": ["soude", "nitrate-argent", "chlorure-baryum"],
+  "targets": [
+    {
+      "id": "eau-aval",
+      "label": "Eau de l'aval",
+      "ion": "cuivre-ii",
+      "choices": ["cuivre-ii", "fer-ii", "fer-iii", "zinc"],
+      "hint": "Les ions métalliques se testent à la soude : la couleur du précipité trahit le métal.",
+      "fact": "Des ions cuivre II en excès sont toxiques pour les êtres vivants aquatiques, même à faible concentration.",
+      "xp": 25
+    }
+  ],
+  "completionXp": 0
+}

@@ -5,7 +5,12 @@
     "kind": "object",
     "label": "Fouiller l’armoire à réactifs",
     "text": "Rangée à côté des réactifs, une clé étiquetée « Réserve ». Tu peux maintenant ouvrir la porte de la réserve, au fond du laboratoire.",
-    "effects": [{ "type": "setFlag", "flag": "cle-reserve" }],
+    "effects": [
+      {
+        "type": "setFlag",
+        "flag": "cle-reserve"
+      }
+    ],
     "once": true,
     "doneText": "Il ne reste que des flacons de réactifs, bien étiquetés."
   },
@@ -14,16 +19,25 @@
     "map": "academie",
     "kind": "door",
     "label": "Entrer dans la réserve",
-    "when": { "type": "flag", "flag": "cle-reserve" },
+    "when": {
+      "type": "flag",
+      "flag": "cle-reserve"
+    },
     "lockedText": "La porte de la réserve est fermée à clé. La clé est sûrement rangée dans une armoire du laboratoire.",
-    "go": { "map": "reserve", "spawn": "entree" }
+    "go": {
+      "map": "reserve",
+      "spawn": "entree"
+    }
   },
   {
     "id": "porte-sortie-reserve",
     "map": "reserve",
     "kind": "door",
     "label": "Retourner au laboratoire",
-    "go": { "map": "academie", "spawn": "retour-reserve" }
+    "go": {
+      "map": "academie",
+      "spawn": "retour-reserve"
+    }
   },
   {
     "id": "console-ventilation",
@@ -31,7 +45,12 @@
     "kind": "switch",
     "label": "Allumer la ventilation",
     "text": "La hotte se met en marche : l’air de la zone de stockage est renouvelé. La porte peut s’ouvrir.",
-    "effects": [{ "type": "setFlag", "flag": "ventilation-allumee" }],
+    "effects": [
+      {
+        "type": "setFlag",
+        "flag": "ventilation-allumee"
+      }
+    ],
     "once": true,
     "doneText": "La ventilation ronronne."
   },
@@ -40,7 +59,10 @@
     "map": "reserve",
     "kind": "door",
     "label": "Ouvrir la porte du stockage",
-    "when": { "type": "flag", "flag": "ventilation-allumee" },
+    "when": {
+      "type": "flag",
+      "flag": "ventilation-allumee"
+    },
     "lockedText": "Consigne de sécurité : allume la ventilation (console à gauche) avant d’entrer dans la zone de stockage.",
     "text": "La porte s’ouvre sur la zone de stockage des produits chimiques."
   },
@@ -50,7 +72,13 @@
     "kind": "sign",
     "label": "Lire la fiche de sécurité",
     "text": "Pictogrammes de danger : la flamme signale un produit inflammable, la tête de mort un produit toxique, la corrosion un produit qui attaque la peau et les métaux, le point d’exclamation un produit irritant ou nocif.",
-    "effects": [{ "type": "giveXp", "amount": 15, "reason": "Pictogrammes de danger" }]
+    "effects": [
+      {
+        "type": "giveXp",
+        "amount": 15,
+        "reason": "Pictogrammes de danger"
+      }
+    ]
   },
   {
     "id": "flacons",
@@ -58,8 +86,360 @@
     "kind": "object",
     "label": "Examiner les flacons",
     "text": "Les produits incompatibles sont rangés séparément : les acides loin des bases, les oxydants loin des produits inflammables. Chaque flacon porte son étiquette et ses pictogrammes.",
-    "effects": [{ "type": "giveXp", "amount": 20, "reason": "Stockage des produits chimiques" }],
+    "effects": [
+      {
+        "type": "giveXp",
+        "amount": 20,
+        "reason": "Stockage des produits chimiques"
+      }
+    ],
     "once": true,
     "doneText": "Acides d’un côté, bases de l’autre : tout est bien rangé."
+  },
+  {
+    "id": "tableau-missions",
+    "map": "academie",
+    "kind": "sign",
+    "label": "Lire le tableau des missions",
+    "dialogue": "avis-mission",
+    "asset": "sign-board"
+  },
+  {
+    "id": "chemin-riviere",
+    "map": "academie",
+    "kind": "door",
+    "label": "Prendre le chemin de la rivière",
+    "when": {
+      "type": "not",
+      "condition": {
+        "type": "questStatus",
+        "quest": "mystere-riviere-argent",
+        "status": "inactive"
+      }
+    },
+    "lockedText": "Le chemin mène à la rivière d'Argent. Rien ne t'y appelle pour l'instant… Le tableau des missions, à côté, a peut-être du nouveau.",
+    "go": {
+      "map": "riviere-argent",
+      "spawn": "depuis-academie"
+    }
+  },
+  {
+    "id": "chemin-academie",
+    "map": "riviere-argent",
+    "kind": "door",
+    "label": "Retourner à l'académie",
+    "go": {
+      "map": "academie",
+      "spawn": "depuis-riviere"
+    },
+    "asset": "sign-board"
+  },
+  {
+    "id": "porte-complexe",
+    "map": "riviere-argent",
+    "kind": "door",
+    "label": "Entrer dans le complexe",
+    "when": {
+      "type": "flag",
+      "flag": "acces-complexe"
+    },
+    "lockedText": "Le portail des ruines est cadenassé. Maëlle, la garde-rivière, en a sûrement la clé.",
+    "go": {
+      "map": "complexe",
+      "spawn": "entree"
+    }
+  },
+  {
+    "id": "prelevement-amont",
+    "map": "riviere-argent",
+    "kind": "resource",
+    "label": "Prélever l'eau (amont)",
+    "text": "Tu remplis un flacon d'eau claire et tu l'étiquettes : « Amont ».",
+    "gather": {
+      "item": "echantillon-amont",
+      "count": 1,
+      "renew": false,
+      "tool": "kit-prelevement"
+    }
+  },
+  {
+    "id": "prelevement-pont",
+    "map": "riviere-argent",
+    "kind": "resource",
+    "label": "Prélever l'eau (pont)",
+    "text": "Tu remplis un flacon sous le pont et tu l'étiquettes : « Pont ».",
+    "gather": {
+      "item": "echantillon-pont",
+      "count": 1,
+      "renew": false,
+      "tool": "kit-prelevement"
+    }
+  },
+  {
+    "id": "prelevement-aval",
+    "map": "riviere-argent",
+    "kind": "resource",
+    "label": "Prélever l'eau (aval)",
+    "text": "L'eau a une légère teinte bleutée. Tu remplis un flacon et tu l'étiquettes : « Aval ».",
+    "gather": {
+      "item": "echantillon-aval",
+      "count": 1,
+      "renew": false,
+      "tool": "kit-prelevement"
+    }
+  },
+  {
+    "id": "gravier-berge",
+    "map": "riviere-argent",
+    "kind": "resource",
+    "label": "Ramasser du gravier",
+    "text": "Une poignée de petits cailloux gris et durs.",
+    "gather": {
+      "item": "gravier",
+      "count": 1,
+      "renew": true
+    }
+  },
+  {
+    "id": "calcaire-est",
+    "map": "riviere-argent",
+    "kind": "resource",
+    "label": "Détacher du calcaire",
+    "text": "Un éclat de roche blanche et tendre se détache facilement.",
+    "gather": {
+      "item": "calcaire",
+      "count": 1,
+      "renew": true
+    }
+  },
+  {
+    "id": "calcaire-nord",
+    "map": "riviere-argent",
+    "kind": "resource",
+    "label": "Détacher du calcaire",
+    "text": "Deux morceaux de calcaire blanc se détachent du rocher.",
+    "gather": {
+      "item": "calcaire",
+      "count": 2,
+      "renew": false
+    }
+  },
+  {
+    "id": "fleurs-garance",
+    "map": "riviere-argent",
+    "kind": "resource",
+    "label": "Déterrer une racine de garance",
+    "text": "Sous les feuilles rêches, une racine rougeâtre.",
+    "gather": {
+      "item": "racine-garance",
+      "count": 1,
+      "renew": true
+    }
+  },
+  {
+    "id": "fleurs-bleuet",
+    "map": "riviere-argent",
+    "kind": "resource",
+    "label": "Cueillir des bleuets",
+    "text": "Quelques pétales d'un bleu intense.",
+    "gather": {
+      "item": "petales-bleuet",
+      "count": 1,
+      "renew": true
+    }
+  },
+  {
+    "id": "fleurs-souci",
+    "map": "riviere-argent",
+    "kind": "resource",
+    "label": "Cueillir des soucis",
+    "text": "Des fleurs orangées au parfum fort.",
+    "gather": {
+      "item": "fleurs-souci",
+      "count": 1,
+      "renew": true
+    }
+  },
+  {
+    "id": "malachite-nord",
+    "map": "riviere-argent",
+    "kind": "resource",
+    "label": "Ramasser de la malachite",
+    "text": "Un minéral vert veiné, tombé d'une ancienne galerie.",
+    "gather": {
+      "item": "malachite",
+      "count": 1,
+      "renew": false
+    }
+  },
+  {
+    "id": "kit-terrain",
+    "map": "riviere-argent",
+    "kind": "station",
+    "label": "Utiliser le kit de terrain",
+    "station": "kit-terrain"
+  },
+  {
+    "id": "canalisation",
+    "map": "riviere-argent",
+    "kind": "sign",
+    "label": "Examiner la canalisation",
+    "text": "Une vieille canalisation sort des ruines du complexe et se jette dans la rivière, entre le pont et l'aval. Un filet d'eau bleutée s'en écoule ; des dépôts verdâtres tapissent les pierres.",
+    "effects": [
+      {
+        "type": "discover",
+        "entry": "canalisation-deversoir"
+      }
+    ],
+    "once": true,
+    "doneText": "La canalisation relie le complexe à la rivière, entre le pont et l'aval."
+  },
+  {
+    "id": "panneau-riviere",
+    "map": "riviere-argent",
+    "kind": "sign",
+    "label": "Lire le panneau",
+    "text": "« Rivière d'Argent — Baignade et pêche suspendues jusqu'à nouvel ordre. La garde-rivière. »",
+    "effects": [
+      {
+        "type": "discover",
+        "entry": "riviere-argent"
+      }
+    ]
+  },
+  {
+    "id": "porte-sortie-complexe",
+    "map": "complexe",
+    "kind": "door",
+    "label": "Sortir du complexe",
+    "go": {
+      "map": "riviere-argent",
+      "spawn": "devant-complexe"
+    }
+  },
+  {
+    "id": "journal-de-bord",
+    "map": "complexe",
+    "kind": "object",
+    "label": "Lire le journal de bord",
+    "text": "« Cuve n° 2 : solution d'affinage (sulfate de cuivre en milieu acide). Trop-plein relié au déversoir par la vanne de secours. » Plus loin : « Code du coffre : le numéro atomique du cuivre. » Tu emportes le journal.",
+    "effects": [
+      {
+        "type": "giveItem",
+        "item": "journal-complexe",
+        "count": 1
+      },
+      {
+        "type": "discover",
+        "entry": "journal-complexe"
+      },
+      {
+        "type": "discover",
+        "entry": "affinage-cuivre"
+      }
+    ],
+    "once": true,
+    "doneText": "Le pupitre est vide : le journal est dans ton sac."
+  },
+  {
+    "id": "caisse-outils",
+    "map": "complexe",
+    "kind": "object",
+    "label": "Fouiller la caisse",
+    "text": "Sous des outils rouillés : une paire de gants et des lunettes de protection, encore emballés. Tu les enfiles.",
+    "effects": [
+      {
+        "type": "giveItem",
+        "item": "gants-protection",
+        "count": 1
+      },
+      {
+        "type": "discover",
+        "entry": "securite-terrain"
+      }
+    ],
+    "once": true,
+    "doneText": "Il ne reste que des outils rouillés."
+  },
+  {
+    "id": "coffre-archives",
+    "map": "complexe",
+    "kind": "object",
+    "label": "Ouvrir le coffre des archives",
+    "when": {
+      "type": "discovered",
+      "entry": "journal-complexe"
+    },
+    "lockedText": "Un coffre fermé par un cadenas à code à deux chiffres. Le code est peut-être noté quelque part dans la salle…",
+    "text": "Tu composes 29, le numéro atomique du cuivre : le cadenas s'ouvre ! Dedans, une lourde clé étiquetée « Cuve d'affinage n° 2 ».",
+    "effects": [
+      {
+        "type": "giveItem",
+        "item": "cle-cuve",
+        "count": 1
+      },
+      {
+        "type": "giveXp",
+        "amount": 20,
+        "reason": "Code du coffre : Z = 29"
+      }
+    ],
+    "once": true,
+    "doneText": "Le coffre est vide."
+  },
+  {
+    "id": "vanne-secours",
+    "map": "complexe",
+    "kind": "sign",
+    "label": "Examiner la vanne",
+    "text": "Le volant de la vanne de secours. Une étiquette délavée : « Cuve n° 2 — fermer en cas de fuite vers le déversoir »."
+  },
+  {
+    "id": "porte-cuve",
+    "map": "complexe",
+    "kind": "door",
+    "label": "Ouvrir la salle de la cuve",
+    "when": {
+      "type": "hasItem",
+      "item": "cle-cuve"
+    },
+    "lockedText": "Une porte blindée : « Salle de la cuve — accès réservé ». Elle est fermée à clé."
+  },
+  {
+    "id": "cuve-instable",
+    "map": "complexe",
+    "kind": "encounter",
+    "label": "Examiner la cuve",
+    "encounter": "cuve-instable",
+    "when": {
+      "type": "hasItem",
+      "item": "gants-protection"
+    },
+    "lockedText": "Une odeur piquante, un liquide bleu-vert qui bouillonne… Pas sans gants ni lunettes ! Une caisse de la salle des machines en contient peut-être."
+  },
+  {
+    "id": "bureau-chercheur",
+    "map": "complexe",
+    "kind": "object",
+    "label": "Fouiller le bureau",
+    "when": {
+      "type": "encounterDone",
+      "encounter": "cuve-instable"
+    },
+    "lockedText": "Un bureau couvert de notes. La cuve d'abord : elle fuit toujours !",
+    "text": "Parmi les notes du chercheur, le cristal pâle tombé de la cuve. Il est tiède et vibre doucement près des flacons… « Résonance », dit la dernière page.",
+    "effects": [
+      {
+        "type": "giveItem",
+        "item": "cristal-resonance",
+        "count": 1
+      },
+      {
+        "type": "discover",
+        "entry": "resonance"
+      }
+    ],
+    "once": true,
+    "doneText": "Des notes illisibles, rongées par l'humidité."
   }
 ]

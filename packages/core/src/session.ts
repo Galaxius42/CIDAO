@@ -344,6 +344,22 @@ export class GameSession extends Emitter<SessionEvents> {
     return p;
   }
 
+  /**
+   * Phase « objet » d'une rencontre : vérifie que le joueur possède l'objet demandé, le consomme
+   * si la phase le prévoit, puis valide la phase. Sans l'objet, rien ne change (renvoie `false`).
+   */
+  encounterUseItem(id: string): boolean {
+    const enc = this.pack.encounters[id];
+    const p = this.encounterProgress(id);
+    const phase = enc?.phases[p.phase];
+    if (!enc || p.done || phase?.solve.type !== 'item') return false;
+    const { item, consume } = phase.solve;
+    if (this.count(item) < 1) return false;
+    if (consume) this.removeItem(item, 1);
+    this.encounterAnswer(id, true);
+    return true;
+  }
+
   /* --------------------------- XP, drapeaux, badges ------------------------ */
 
   giveXp(amount: number, reason?: string): void {

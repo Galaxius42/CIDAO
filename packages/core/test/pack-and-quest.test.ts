@@ -21,7 +21,7 @@ function run(runner: DialogueRunner, picks: string[] = []): string[] {
 describe('pack académie', () => {
   it('se charge et se valide sans erreur', async () => {
     const pack = await readPack();
-    expect(pack.npcs).toHaveLength(4);
+    expect(pack.npcs).toHaveLength(6);
     expect(crossReferenceIssues(pack)).toEqual([]);
   });
 

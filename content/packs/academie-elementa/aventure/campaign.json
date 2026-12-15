@@ -1,0 +1,41 @@
+{
+  "id": "equilibre-brise",
+  "title": "L'équilibre brisé",
+  "level": "3e",
+  "summary": "Quelque chose dérègle les eaux et les terres autour de l'académie. Enquête, mesure et rétablis l'équilibre… et découvre ce que cache la Résonance.",
+  "chapters": [
+    {
+      "id": "prologue",
+      "title": "Prologue — L'Académie Elementa",
+      "summary": "Premiers pas à l'académie : l'atome, les réactions et les ateliers de Bécher.",
+      "quests": [
+        "eveil-atome",
+        "equilibre-reactions",
+        "ateliers-becher"
+      ],
+      "regions": [
+        "academie",
+        "reserve"
+      ]
+    },
+    {
+      "id": "riviere-argent",
+      "title": "Chapitre 1 — Le mystère de la rivière d'Argent",
+      "summary": "Les poissons ont disparu de la rivière d'Argent. Prélève, analyse, remonte jusqu'à la source.",
+      "quests": [
+        "mystere-riviere-argent",
+        "couleurs-rive",
+        "pierres-riviere"
+      ],
+      "unlock": {
+        "type": "all",
+        "conditions": []
+      },
+      "regions": [
+        "riviere-argent",
+        "complexe"
+      ]
+    }
+  ],
+  "ending": "Suite de la campagne en préparation : d'autres cristaux de Résonance attendent d'être découverts."
+}

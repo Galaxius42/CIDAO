@@ -1,0 +1,57 @@
+{
+  "id": "avis-mission",
+  "version": "1.0.0",
+  "title": "Tableau des missions",
+  "entries": [
+    {
+      "when": {
+        "type": "not",
+        "condition": {
+          "type": "questStatus",
+          "quest": "mystere-riviere-argent",
+          "status": "inactive"
+        }
+      },
+      "node": "deja"
+    },
+    {
+      "node": "avis"
+    }
+  ],
+  "nodes": {
+    "avis": {
+      "speaker": "Avis de mission",
+      "text": "« Recherche élève de l'académie pour enquête sur le terrain. Les poissons ont disparu de l'aval de la rivière d'Argent. Matériel de prélèvement fourni. — Maëlle, garde-rivière »",
+      "choices": [
+        {
+          "text": "Accepter la mission",
+          "next": "accepte",
+          "effects": [
+            {
+              "type": "startQuest",
+              "quest": "mystere-riviere-argent"
+            },
+            {
+              "type": "giveItem",
+              "item": "kit-prelevement",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "text": "Laisser l'avis pour l'instant",
+          "next": null
+        }
+      ]
+    },
+    "accepte": {
+      "speaker": "Avis de mission",
+      "mood": "happy",
+      "text": "Un kit de prélèvement est accroché sous l'avis : tu le prends. Le chemin de la rivière part juste là, en bas du couloir."
+    },
+    "deja": {
+      "speaker": "Avis de mission",
+      "text": "L'avis de Maëlle est toujours épinglé : « Rivière d'Argent — enquête sur le terrain ». D'autres missions arriveront bientôt."
+    }
+  }
+}

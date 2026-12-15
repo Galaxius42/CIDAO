@@ -1,0 +1,60 @@
+{
+  "id": "couleurs-rive",
+  "version": "1.0.0",
+  "title": "Les couleurs de la rive",
+  "category": "character",
+  "summary": "Maëlle veut repeindre les panneaux de la rivière avec des encres naturelles. Récolte trois plantes et extrais leurs pigments.",
+  "giver": "maelle",
+  "context": "« Les panneaux de mise en garde sont délavés. Autrefois, on faisait des encres avec les plantes des talus… »",
+  "curriculum": [
+    "Cycle 4 — Mélanges et corps purs : extraction, dissolution d'un soluté dans un solvant"
+  ],
+  "objectives": [
+    {
+      "id": "garance",
+      "description": "Déterrer une racine de garance (talus de la rive sud).",
+      "trigger": {
+        "kind": "item",
+        "item": "racine-garance",
+        "count": 1
+      }
+    },
+    {
+      "id": "bleuet",
+      "description": "Cueillir des pétales de bleuet (prairie de l'est).",
+      "trigger": {
+        "kind": "item",
+        "item": "petales-bleuet",
+        "count": 1
+      }
+    },
+    {
+      "id": "souci",
+      "description": "Cueillir des fleurs de souci (près du pont).",
+      "trigger": {
+        "kind": "item",
+        "item": "fleurs-souci",
+        "count": 1
+      }
+    },
+    {
+      "id": "extraire",
+      "description": "Extraire les pigments au kit de terrain.",
+      "trigger": {
+        "kind": "craft",
+        "recipe": "extraction-pigments"
+      }
+    },
+    {
+      "id": "offrir-encres",
+      "description": "Apporter les encres à Maëlle.",
+      "marker": {
+        "npc": "maelle"
+      }
+    }
+  ],
+  "rewards": {
+    "xp": 80,
+    "items": []
+  }
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "analyse-ph-amont",
+    "name": "Mesurer le pH : eau de l'amont",
+    "kind": "analyse",
+    "station": "kit-terrain",
+    "description": "Commence par l'échantillon témoin, prélevé loin du complexe.",
+    "inputs": [
+      {
+        "item": "echantillon-amont",
+        "count": 1,
+        "keep": true
+      }
+    ],
+    "activity": {
+      "minigame": "analyse-riviere-ph",
+      "target": "eau-amont"
+    },
+    "discover": [
+      "echantillon-temoin"
+    ],
+    "science": "L'eau de l'amont est neutre (pH ≈ 7) : c'est la référence. On comparera les autres prélèvements à ce témoin.",
+    "safety": "Simulation virtuelle : ne pas reproduire sans encadrement. Sur le terrain, on porte gants et lunettes et on ne goûte jamais un échantillon.",
+    "once": true
+  },
+  {
+    "id": "analyse-ph-pont",
+    "name": "Mesurer le pH : eau du pont",
+    "kind": "analyse",
+    "station": "kit-terrain",
+    "description": "Deuxième point de mesure, au milieu de la rivière.",
+    "inputs": [
+      {
+        "item": "echantillon-pont",
+        "count": 1,
+        "keep": true
+      }
+    ],
+    "requires": {
+      "type": "recipeDone",
+      "recipe": "analyse-ph-amont"
+    },
+    "activity": {
+      "minigame": "analyse-riviere-ph",
+      "target": "eau-pont"
+    },
+    "science": "Sous le pont, le pH est encore proche de 7, comme en amont : la pollution n'arrive pas par l'amont.",
+    "safety": "Simulation virtuelle : ne pas reproduire sans encadrement. Sur le terrain, on porte gants et lunettes et on ne goûte jamais un échantillon.",
+    "once": true
+  },
+  {
+    "id": "analyse-ph-aval",
+    "name": "Mesurer le pH : eau de l'aval",
+    "kind": "analyse",
+    "station": "kit-terrain",
+    "description": "Dernier point de mesure, près du déversoir. On analyse de l'amont vers l'aval.",
+    "inputs": [
+      {
+        "item": "echantillon-aval",
+        "count": 1,
+        "keep": true
+      }
+    ],
+    "requires": {
+      "type": "recipeDone",
+      "recipe": "analyse-ph-pont"
+    },
+    "activity": {
+      "minigame": "analyse-riviere-ph",
+      "target": "eau-aval"
+    },
+    "discover": [
+      "eau-acide"
+    ],
+    "science": "En aval, le pH tombe vers 4 : l'eau est acide. Le changement se produit donc entre le pont et l'aval.",
+    "safety": "Simulation virtuelle : ne pas reproduire sans encadrement. Sur le terrain, on porte gants et lunettes et on ne goûte jamais un échantillon.",
+    "once": true
+  },
+  {
+    "id": "analyse-ions-aval",
+    "name": "Tester les ions : eau de l'aval",
+    "kind": "analyse",
+    "station": "kit-terrain",
+    "description": "La teinte bleutée de l'eau de l'aval intrigue : quel ion métallique contient-elle ?",
+    "inputs": [
+      {
+        "item": "echantillon-aval",
+        "count": 1,
+        "keep": true
+      }
+    ],
+    "requires": {
+      "type": "recipeDone",
+      "recipe": "analyse-ph-aval"
+    },
+    "activity": {
+      "minigame": "analyse-riviere-ions",
+      "target": "eau-aval"
+    },
+    "discover": [
+      "ion-cuivre"
+    ],
+    "science": "Avec la soude, l'eau de l'aval donne un précipité bleu : elle contient des ions cuivre II (Cu²⁺). Une observation ne suffit pas à désigner un coupable : il faudra trouver d'où ils viennent.",
+    "safety": "Simulation virtuelle : ne pas reproduire sans encadrement. Sur le terrain, on porte gants et lunettes et on ne goûte jamais un échantillon.",
+    "once": true
+  },
+  {
+    "id": "poudre-calcaire",
+    "name": "Broyer du calcaire",
+    "kind": "fabrication",
+    "station": "kit-terrain",
+    "description": "Réduire deux morceaux de calcaire en poudre fine, pour qu'elle réagisse vite avec l'acide.",
+    "inputs": [
+      {
+        "item": "calcaire",
+        "count": 2,
+        "keep": false
+      }
+    ],
+    "tools": [
+      "mortier-pilon"
+    ],
+    "outputs": [
+      {
+        "item": "poudre-calcaire",
+        "count": 1
+      }
+    ],
+    "discover": [
+      "calcaire-chaulage"
+    ],
+    "science": "Le calcaire (carbonate de calcium, CaCO₃) réagit avec les acides en dégageant du dioxyde de carbone : il fait remonter le pH. Broyé, il offre une plus grande surface de contact et réagit plus vite.",
+    "safety": "Simulation virtuelle : la poussière de roche irrite les yeux, on porte des lunettes."
+  },
+  {
+    "id": "extraction-pigments",
+    "name": "Extraire des pigments végétaux",
+    "kind": "preparation",
+    "station": "kit-terrain",
+    "description": "Broyer les plantes puis les laisser macérer dans de l'eau chaude pour en extraire les couleurs.",
+    "inputs": [
+      {
+        "item": "racine-garance",
+        "count": 1
+      },
+      {
+        "item": "petales-bleuet",
+        "count": 1
+      },
+      {
+        "item": "fleurs-souci",
+        "count": 1
+      }
+    ],
+    "tools": [
+      "mortier-pilon"
+    ],
+    "outputs": [
+      {
+        "item": "encres-vegetales",
+        "count": 1
+      }
+    ],
+    "discover": [
+      "pigments-vegetaux"
+    ],
+    "science": "Une partie des pigments se dissout dans l'eau chaude : c'est une extraction par un solvant. On obtient trois solutions colorées (rouge de garance, bleu de bleuet, orangé de souci).",
+    "safety": "Simulation virtuelle : certaines plantes sont toxiques, on ne goûte jamais une préparation."
+  },
+  {
+    "id": "test-carbonates",
+    "name": "Test à l'acide des roches",
+    "kind": "analyse",
+    "station": "kit-terrain",
+    "description": "Déposer une goutte de vinaigre (acide faible) sur chaque roche et observer.",
+    "inputs": [
+      {
+        "item": "calcaire",
+        "count": 1,
+        "keep": true
+      },
+      {
+        "item": "malachite",
+        "count": 1,
+        "keep": true
+      },
+      {
+        "item": "gravier",
+        "count": 1,
+        "keep": true
+      }
+    ],
+    "discover": [
+      "carbonates"
+    ],
+    "science": "Le calcaire et la malachite font effervescence : il se dégage du dioxyde de carbone, signe que ce sont des carbonates. Le gravier siliceux ne réagit pas.",
+    "safety": "Simulation virtuelle : un acide se manipule avec gants et lunettes.",
+    "once": true
+  }
+]

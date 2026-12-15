@@ -1,0 +1,132 @@
+{
+  "id": "mystere-riviere-argent",
+  "version": "1.0.0",
+  "title": "Le mystère de la rivière d'Argent",
+  "summary": "Les poissons ont disparu de l'aval de la rivière d'Argent. Prélève l'eau, analyse-la et remonte jusqu'à la source de la pollution.",
+  "giver": "professeure-ionis",
+  "category": "main",
+  "context": "Un avis de mission signé de la garde-rivière Maëlle demande l'aide d'un·e élève de l'académie. On dit que l'ancien complexe d'affinage du cuivre, au nord-ouest de la rivière, est abandonné depuis longtemps…",
+  "curriculum": [
+    "Cycle 4 — Solutions acides, neutres, basiques : mesure du pH",
+    "Cycle 4 — Identifier des ions par des tests caractéristiques (Cu²⁺)",
+    "Cycle 4 — Démarche d'investigation : formuler une hypothèse, la tester, conclure à partir de mesures",
+    "Cycle 4 — Réaction d'un acide avec le calcaire (dégagement de dioxyde de carbone)",
+    "Cycle 4 — Impact des activités humaines sur l'environnement"
+  ],
+  "objectives": [
+    {
+      "id": "rencontrer-maelle",
+      "description": "Rejoindre Maëlle, la garde-rivière, à son camp près du pont.",
+      "hint": "Prends le chemin de la rivière, en bas du couloir de l'académie.",
+      "marker": {
+        "npc": "maelle"
+      }
+    },
+    {
+      "id": "prelever-amont",
+      "description": "Prélever l'eau de l'amont (berge est, loin du complexe).",
+      "hint": "Suis la berge sud vers l'est.",
+      "trigger": {
+        "kind": "item",
+        "item": "echantillon-amont",
+        "count": 1
+      }
+    },
+    {
+      "id": "prelever-pont",
+      "description": "Prélever l'eau sous le pont.",
+      "hint": "Le point de prélèvement est au bord de l'eau, à droite du pont.",
+      "trigger": {
+        "kind": "item",
+        "item": "echantillon-pont",
+        "count": 1
+      }
+    },
+    {
+      "id": "prelever-aval",
+      "description": "Prélever l'eau de l'aval (près du déversoir, à l'ouest).",
+      "hint": "Suis la berge sud vers l'ouest.",
+      "trigger": {
+        "kind": "item",
+        "item": "echantillon-aval",
+        "count": 1
+      }
+    },
+    {
+      "id": "analyser-ph",
+      "description": "Mesurer le pH des trois échantillons au kit de terrain, de l'amont vers l'aval.",
+      "hint": "Le kit de terrain est installé au camp de Maëlle.",
+      "trigger": {
+        "kind": "craft",
+        "recipe": "analyse-ph-aval"
+      }
+    },
+    {
+      "id": "identifier-ion",
+      "description": "Identifier l'ion présent dans l'eau de l'aval.",
+      "hint": "Toujours au kit de terrain : la soude révèle les ions métalliques.",
+      "trigger": {
+        "kind": "craft",
+        "recipe": "analyse-ions-aval"
+      }
+    },
+    {
+      "id": "rapport-maelle",
+      "description": "Présenter tes résultats à Maëlle.",
+      "marker": {
+        "npc": "maelle"
+      }
+    },
+    {
+      "id": "preparer-calcaire",
+      "description": "Ramasser du calcaire et le broyer en poudre au kit de terrain.",
+      "hint": "Des rochers blancs de calcaire affleurent à l'est et au nord de la rivière. Il en faut deux morceaux.",
+      "trigger": {
+        "kind": "item",
+        "item": "poudre-calcaire",
+        "count": 1
+      }
+    },
+    {
+      "id": "explorer-complexe",
+      "description": "Explorer le complexe abandonné et trouver son journal de bord.",
+      "hint": "Le portail des ruines se trouve au nord-ouest, de l'autre côté du pont.",
+      "trigger": {
+        "kind": "discover",
+        "entry": "journal-complexe"
+      }
+    },
+    {
+      "id": "stabiliser-cuve",
+      "description": "Stabiliser la cuve d'affinage n° 2.",
+      "hint": "La salle de la cuve est fermée à clé : le journal donne le code du coffre des archives. Et protège-toi avant d'approcher !",
+      "trigger": {
+        "kind": "encounter",
+        "encounter": "cuve-instable"
+      }
+    },
+    {
+      "id": "cristal",
+      "description": "Fouiller le bureau du chercheur.",
+      "hint": "Le bureau est dans la salle de la cuve.",
+      "trigger": {
+        "kind": "item",
+        "item": "cristal-resonance",
+        "count": 1
+      }
+    },
+    {
+      "id": "rapport-ionis",
+      "description": "Faire ton rapport à la Pr Ionis, à l'académie.",
+      "marker": {
+        "npc": "professeure-ionis"
+      }
+    }
+  ],
+  "rewards": {
+    "xp": 300,
+    "badge": "gardien-riviere",
+    "cosmetic": "tenue-hydrologue",
+    "items": []
+  }
+}

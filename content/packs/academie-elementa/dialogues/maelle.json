@@ -1,0 +1,224 @@
+{
+  "id": "maelle",
+  "version": "1.0.0",
+  "title": "Maëlle — garde-rivière",
+  "entries": [
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "couleurs-rive",
+        "objective": "offrir-encres"
+      },
+      "node": "encres"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "mystere-riviere-argent",
+        "objective": "rapport-maelle"
+      },
+      "node": "rapport"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "mystere-riviere-argent",
+        "objective": "rencontrer-maelle"
+      },
+      "node": "accueil"
+    },
+    {
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "hasItem",
+            "item": "mortier-pilon"
+          },
+          {
+            "type": "questStatus",
+            "quest": "couleurs-rive",
+            "status": "inactive"
+          }
+        ]
+      },
+      "node": "proposer-couleurs"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "mystere-riviere-argent",
+        "status": "completed"
+      },
+      "node": "fin"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "mystere-riviere-argent",
+        "status": "active"
+      },
+      "node": "rappel"
+    },
+    {
+      "node": "inconnue"
+    }
+  ],
+  "nodes": {
+    "inconnue": {
+      "speaker": "Maëlle",
+      "text": "Bonjour ! Je suis Maëlle, la garde-rivière. Si tu viens de l'académie, jette un œil au tableau des missions : j'y ai laissé un avis."
+    },
+    "accueil": {
+      "speaker": "Maëlle",
+      "mood": "happy",
+      "text": "Te voilà ! Merci d'être venu·e. Depuis trois semaines, plus un poisson en aval, et l'eau a pris une drôle de teinte près du déversoir.",
+      "next": "accueil-2"
+    },
+    "accueil-2": {
+      "speaker": "Maëlle",
+      "mood": "thinking",
+      "text": "Avant d'accuser qui que ce soit, il faut des mesures. Prélève l'eau à trois endroits : en amont à l'est, sous le pont, et en aval à l'ouest.",
+      "choices": [
+        {
+          "text": "Pourquoi trois prélèvements ?",
+          "next": "pourquoi"
+        },
+        {
+          "text": "J'y vais !",
+          "next": "accueil-3"
+        }
+      ]
+    },
+    "pourquoi": {
+      "speaker": "Maëlle",
+      "text": "L'amont, loin du complexe, nous sert de témoin. En comparant les trois, on saura entre quels points l'eau change. C'est là qu'il faudra chercher.",
+      "next": "accueil-3"
+    },
+    "accueil-3": {
+      "speaker": "Maëlle",
+      "text": "Quand tu auras tes trois flacons, analyse-les au kit de terrain, juste là, près de ma tente. De l'amont vers l'aval, toujours !",
+      "effects": [
+        {
+          "type": "completeObjective",
+          "quest": "mystere-riviere-argent",
+          "objective": "rencontrer-maelle"
+        }
+      ]
+    },
+    "rappel": {
+      "speaker": "Maëlle",
+      "text": "Les analyses se font au kit de terrain, près de ma tente. Et souviens-toi : on mesure d'abord, on conclut ensuite."
+    },
+    "rapport": {
+      "speaker": "Maëlle",
+      "mood": "thinking",
+      "text": "Alors, qu'ont montré tes analyses ?",
+      "choices": [
+        {
+          "text": "L'eau est neutre en amont et sous le pont, mais acide et chargée d'ions cuivre II en aval.",
+          "next": "rapport-bon"
+        },
+        {
+          "text": "Toute la rivière est acide, de l'amont à l'aval.",
+          "next": "rapport-faux"
+        },
+        {
+          "text": "L'eau de l'aval contient des ions fer III.",
+          "next": "rapport-faux"
+        }
+      ]
+    },
+    "rapport-faux": {
+      "speaker": "Maëlle",
+      "mood": "thinking",
+      "text": "Hmm, ce n'est pas ce que dit ton carnet. Relis tes résultats : quel pH en amont, sous le pont, en aval ? Et quelle couleur de précipité avec la soude ?",
+      "next": "rapport"
+    },
+    "rapport-bon": {
+      "speaker": "Maëlle",
+      "mood": "surprised",
+      "text": "Donc la pollution entre dans la rivière entre le pont et l'aval… exactement là où débouche la vieille canalisation du complexe !",
+      "effects": [
+        {
+          "type": "completeObjective",
+          "quest": "mystere-riviere-argent",
+          "objective": "rapport-maelle"
+        },
+        {
+          "type": "setFlag",
+          "flag": "acces-complexe"
+        },
+        {
+          "type": "giveItem",
+          "item": "mortier-pilon",
+          "count": 1
+        }
+      ],
+      "next": "rapport-2"
+    },
+    "rapport-2": {
+      "speaker": "Maëlle",
+      "text": "Voici la clé du portail des ruines, et mon mortier. Broie deux morceaux de calcaire au kit de terrain : la poudre réagit avec les acides, elle pourrait servir là-bas.",
+      "next": "rapport-3"
+    },
+    "rapport-3": {
+      "speaker": "Maëlle",
+      "mood": "thinking",
+      "text": "Une dernière chose : dans le complexe, ne touche à aucun liquide sans gants ni lunettes. Promis ?",
+      "choices": [
+        {
+          "text": "Promis.",
+          "next": null
+        }
+      ]
+    },
+    "proposer-couleurs": {
+      "speaker": "Maëlle",
+      "text": "Au fait… nos panneaux de mise en garde sont tout délavés. Autrefois, on fabriquait des encres avec les plantes des talus. Tu m'aiderais ?",
+      "choices": [
+        {
+          "text": "Avec plaisir !",
+          "next": "couleurs-mission",
+          "effects": [
+            {
+              "type": "startQuest",
+              "quest": "couleurs-rive"
+            }
+          ]
+        },
+        {
+          "text": "Plus tard, peut-être.",
+          "next": null
+        }
+      ]
+    },
+    "couleurs-mission": {
+      "speaker": "Maëlle",
+      "mood": "happy",
+      "text": "Il me faudrait une racine de garance (talus de la rive sud), des pétales de bleuet (prairie de l'est) et des fleurs de souci (près du pont). Mon mortier te servira à les broyer."
+    },
+    "encres": {
+      "speaker": "Maëlle",
+      "mood": "happy",
+      "text": "Rouge, bleu, orangé… magnifique ! Tu sais que le bleu du bleuet change de couleur avec l'acidité ? Un vrai petit indicateur de pH.",
+      "effects": [
+        {
+          "type": "takeItem",
+          "item": "encres-vegetales",
+          "count": 1
+        },
+        {
+          "type": "completeObjective",
+          "quest": "couleurs-rive",
+          "objective": "offrir-encres"
+        }
+      ]
+    },
+    "fin": {
+      "speaker": "Maëlle",
+      "mood": "happy",
+      "text": "La vanne est fermée, le bac neutralisé… Les poissons vont pouvoir revenir. Merci, gardien·ne de la rivière !"
+    }
+  }
+}

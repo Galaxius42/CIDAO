@@ -22,5 +22,17 @@
     "name": "Esprit d'expert·e",
     "description": "A validé une épreuve expert : réussir sous contrainte, sans se précipiter, en réfléchissant.",
     "icon": "star"
+  },
+  {
+    "id": "gardien-riviere",
+    "name": "Gardien·ne de la rivière",
+    "description": "A remonté la pollution de la rivière d'Argent jusqu'à sa source, par des mesures, et stabilisé la cuve du complexe.",
+    "icon": "drop"
+  },
+  {
+    "id": "geologue-amateur",
+    "name": "Géologue amateur",
+    "description": "A reconnu les carbonates grâce au test à l'acide.",
+    "icon": "rock"
   }
 ]

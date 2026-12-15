@@ -75,7 +75,12 @@ const artFile = (dir: string, f: string) => {
   return abs.startsWith(path.join(ROOT, 'content') + path.sep) ? abs : path.join(ROOT, 'apps/game/public', path.relative(ROOT, abs));
 };
 const pack_maps = (artId: string) => Object.keys(artPacks.get(artId)?.maps ?? {});
-const characters = new Set(['player', ...loaded.flatMap((p) => p.npcs.map((n) => n.sprite))]);
+/** Une carte est jouable avec un pack d'art si elle a une version classique ou une version propre à ce pack. */
+const playable = (artId: string, mapId: string) =>
+  loaded.some((p) => p.manifest.maps.some((m) => m.id === mapId && !!m.file)) || pack_maps(artId).includes(mapId);
+/** Personnages requis par un pack d'art : le joueur et les PNJ des cartes jouables avec ce pack. */
+const charactersFor = (artId: string) =>
+  new Set(['player', ...loaded.flatMap((p) => p.npcs.filter((n) => playable(artId, n.map)).map((n) => n.sprite))]);
 for (const [id, pack] of artPacks) {
   const dir = artDirs.get(id)!;
   const issues: string[] = [];
@@ -95,7 +100,7 @@ for (const [id, pack] of artPacks) {
   }
   for (const pack of loaded)
     for (const m of pack.manifest.maps) if (!m.file && m.art === id && !pack_maps(id).includes(m.id)) issues.push(`carte « ${m.id} » du pack ${pack.manifest.id} absente du pack d’art`);
-  for (const c of characters) if (!resolveArtAsset(artPacks, id, c)) issues.push(`personnage « ${c} » introuvable (ni dans le pack, ni dans ses replis)`);
+  for (const c of charactersFor(id)) if (!resolveArtAsset(artPacks, id, c)) issues.push(`personnage « ${c} » introuvable (ni dans le pack, ni dans ses replis)`);
   issues.push(...licenseIssues(pack, !isIgnored(path.join(dir, 'artpack.json'))));
   if (issues.length) {
     failed = true;

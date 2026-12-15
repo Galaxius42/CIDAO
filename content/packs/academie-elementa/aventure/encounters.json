@@ -1,0 +1,102 @@
+[
+  {
+    "id": "cuve-instable",
+    "title": "La cuve d'affinage n° 2",
+    "intro": "La vieille cuve est fissurée. Un liquide bleu-vert suinte, ruisselle jusqu'au bac de rétention et s'échappe vers le déversoir. Ça bouillonne et ça pique le nez. Un cristal pâle, incrusté sur le couvercle, vibre doucement…",
+    "gauge": "Fuite de la cuve",
+    "phases": [
+      {
+        "id": "origine",
+        "title": "Relier les indices",
+        "text": "Tes mesures : pH 7 en amont et sous le pont, pH 4 en aval, et des ions cuivre II dans l'eau de l'aval. Le journal parle d'une solution de sulfate de cuivre acidifiée, reliée au déversoir. Quelle conclusion peux-tu tirer ?",
+        "hint": "Où l'eau change-t-elle ? Et que contient la cuve, d'après le journal ?",
+        "solve": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "La fuite de cette cuve rejoint la rivière par la canalisation du déversoir, entre le pont et l'aval.",
+              "correct": true,
+              "feedback": "Les mesures, la canalisation et le journal concordent : plusieurs indices indépendants désignent la même source."
+            },
+            {
+              "text": "La pollution vient de l'amont et descend toute la rivière.",
+              "correct": false,
+              "feedback": "L'eau de l'amont et celle du pont ont un pH de 7 : la pollution apparaît seulement après le pont."
+            },
+            {
+              "text": "C'est naturel : la malachite de la rive nord colore l'eau.",
+              "correct": false,
+              "feedback": "La malachite se dissout très peu dans l'eau de la rivière, et elle n'explique pas une eau aussi acide. Relis le journal."
+            }
+          ]
+        },
+        "success": "Tu tiens la source : la cuve n° 2. Il faut maintenant arrêter la fuite."
+      },
+      {
+        "id": "fuite",
+        "title": "Arrêter la fuite",
+        "text": "La solution continue de s'écouler vers le déversoir. Que faire en premier ?",
+        "hint": "Avant de traiter l'eau, on supprime la cause.",
+        "solve": {
+          "type": "choice",
+          "options": [
+            {
+              "text": "Fermer la vanne de secours qui alimente la canalisation, pour garder la solution dans le bac de rétention.",
+              "correct": true,
+              "feedback": "On commence toujours par supprimer la source de la pollution."
+            },
+            {
+              "text": "Verser beaucoup d'eau dans la cuve pour diluer la solution.",
+              "correct": false,
+              "feedback": "Diluer ne fait pas disparaître les ions cuivre : on en rejetterait autant, dans plus d'eau."
+            },
+            {
+              "text": "Poser un filtre à sable à la sortie de la canalisation.",
+              "correct": false,
+              "feedback": "Un filtre retient les particules solides, pas les ions dissous dans l'eau."
+            }
+          ]
+        },
+        "success": "La vanne grince… puis se ferme. Plus rien ne s'écoule vers la rivière."
+      },
+      {
+        "id": "neutraliser",
+        "title": "Neutraliser le bac",
+        "text": "La solution retenue dans le bac de rétention est très acide. Il faut la neutraliser avant que les techniciens ne viennent la récupérer.",
+        "hint": "Une substance fabriquée au kit de terrain réagit avec les acides.",
+        "solve": {
+          "type": "item",
+          "item": "poudre-calcaire",
+          "consume": true,
+          "prompt": "Disperser la poudre de calcaire"
+        },
+        "success": "Effervescence ! Le calcaire réagit avec l'acide et du dioxyde de carbone se dégage. Les bulles diminuent peu à peu."
+      },
+      {
+        "id": "verifier",
+        "title": "Vérifier",
+        "text": "Une scientifique ne s'arrête pas à une impression : mesure le pH du bac après traitement.",
+        "hint": "Utilise le papier pH et compare au nuancier.",
+        "solve": {
+          "type": "minigame",
+          "minigame": "analyse-riviere-ph",
+          "target": "bassin-traite",
+          "prompt": "Mesurer le pH du bac"
+        },
+        "success": "pH proche de 7 : le bac est neutralisé. La cuve est stabilisée."
+      }
+    ],
+    "outro": "Le calme revient dans la salle. Sous la croûte bleue du couvercle, le cristal pâle s'est détaché et brille faiblement… Sur le bureau du chercheur, des notes attendent.",
+    "rewards": [
+      {
+        "type": "giveXp",
+        "amount": 80,
+        "reason": "Cuve stabilisée"
+      },
+      {
+        "type": "setFlag",
+        "flag": "cuve-stabilisee"
+      }
+    ]
+  }
+]

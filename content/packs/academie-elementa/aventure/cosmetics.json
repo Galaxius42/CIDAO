@@ -1,0 +1,8 @@
+[
+  {
+    "id": "tenue-hydrologue",
+    "name": "Tenue d'hydrologue",
+    "description": "Salopette de terrain et bottes : la tenue des gardien·nes de rivière.",
+    "sprite": "player-hydrologue"
+  }
+]
