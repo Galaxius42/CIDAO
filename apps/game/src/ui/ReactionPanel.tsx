@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from 'react';
 import { analyzeEquation, checkEquation, formatFormula, type EquationSpecies } from '@elementa/core';
-import { store } from '../state/store';
+import { store, challengeDoneLabel } from '../state/store';
 import { HintToggle, expertNextLabel } from './expert/HintToggle';
 import { useStore } from '../state/useStore';
 import { reportChallengeAttempt } from '../state/live';
@@ -141,7 +141,7 @@ export function ReactionPanel() {
           <footer className="atom-actions">
             {status === 'success' || expert?.questionOver ? (
               <button className="btn primary" autoFocus onClick={next} data-testid="reaction-next">
-                {expertNextLabel() ?? (reaction.challenge ? 'Défi réussi : retour à la classe' : targetIndex + 1 < config.targets.length ? 'Équation suivante →' : 'Terminer')}
+                {expertNextLabel() ?? (reaction.challenge ? challengeDoneLabel(reaction.challenge) : targetIndex + 1 < config.targets.length ? 'Équation suivante →' : 'Terminer')}
               </button>
             ) : (
               <button className="btn primary" onClick={validate} data-testid="reaction-validate">

@@ -261,7 +261,11 @@ export class GameSession extends Emitter<SessionEvents> {
     if (recipe.once && (this.save.recipes[recipe.id] ?? 0) > 0) missing.push('déjà réalisé');
     for (const i of recipe.inputs) if (this.count(i.item) < i.count) missing.push(`${name(i.item)} ×${i.count} (tu en as ${this.count(i.item)})`);
     for (const t of recipe.tools) if (this.count(t) < 1) missing.push(`outil : ${name(t)}`);
-    if (!this.evaluate(recipe.requires)) missing.push('condition non remplie');
+    if (!this.evaluate(recipe.requires)) {
+      const r = recipe.requires;
+      const before = r?.type === 'recipeDone' ? this.pack.recipes[r.recipe]?.name : undefined;
+      missing.push(before ? `d'abord : ${before}` : 'une étape précédente');
+    }
     return { ok: missing.length === 0, missing };
   }
 

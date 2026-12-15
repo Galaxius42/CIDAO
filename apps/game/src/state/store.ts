@@ -36,16 +36,39 @@ export type Screen = 'loading' | 'menu' | 'playing';
 
 export interface Toast {
   id: number;
-  kind: 'quest' | 'objective' | 'xp' | 'level' | 'badge' | 'info' | 'save';
+  kind: 'quest' | 'objective' | 'xp' | 'level' | 'badge' | 'info' | 'save' | 'item' | 'codex';
   title: string;
   body?: string;
 }
 
-/** Mini-jeu ouvert pour un défi de la classe : on compte les essais. */
+/**
+ * Mini-jeu ouvert sur une seule cible : défi de la classe (on compte les essais), ou activité
+ * d'aventure (`purpose`) — analyse d'une recette, phase d'une rencontre.
+ */
 export interface ChallengeRun {
   id: string;
   attempts: number;
+  purpose?: Purpose;
 }
+
+/** Ce qu'une réussite du mini-jeu déclenche en mode Aventure. */
+export type Purpose = { kind: 'recipe'; recipe: string } | { kind: 'encounter'; encounter: string };
+
+/** Libellé du bouton de fin d'un mini-jeu ouvert sur une seule cible. */
+export function challengeDoneLabel(ch: ChallengeRun): string {
+  if (ch.purpose?.kind === 'recipe') return 'Analyse réussie : retour au kit';
+  if (ch.purpose?.kind === 'encounter') return 'Réussi : retour à la rencontre';
+  return 'Défi réussi : retour à la classe';
+}
+
+/** Onglets du menu du joueur. */
+export type MenuTab = 'sac' | 'journal' | 'carnet' | 'apparence';
+
+/** Fenêtres de l'aventure : menu du joueur, station de travail, rencontre. */
+export type Panel =
+  | { kind: 'menu'; tab: MenuTab }
+  | { kind: 'station'; station: string; result?: { recipe: string; ok: boolean; text: string } }
+  | { kind: 'encounter'; encounter: string; feedback?: { ok: boolean; text: string } };
 
 export interface MinigameState {
   challenge?: ChallengeRun;
@@ -109,7 +132,7 @@ export interface Settings {
   /** Effets visuels actifs (dérivé de `quality` : faux en « économie »). */
   effects: boolean;
   textSpeed: 'slow' | 'normal' | 'fast';
-  /** Pack d'art (registre graphique) : « classic » ou « lpc » (Art Benchmark). */
+  /** Pack d'art (registre graphique) choisi par le joueur ; vide : pack par défaut. */
   artPack: string;
   /** Profil de rendu : économie (aucun effet), standard (lumières), élevé (lumières + post-traitement). */
   quality: Quality;
@@ -118,12 +141,14 @@ export interface Settings {
   /** Taille du texte de l'interface (1 = normale). */
   textScale: number;
   volumes: { music: number; ambience: number; sfx: number; ui: number };
+  /** Version du format des réglages (2 : `artPack` vide = pack par défaut). */
+  v?: number;
 }
 
 const DEFAULT_SETTINGS: Settings = {
   effects: true,
   textSpeed: 'normal',
-  artPack: 'classic',
+  artPack: '',
   quality: 'standard',
   reducedMotion: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches,
   textScale: 1,
@@ -149,6 +174,8 @@ export interface AppState {
   settings: Settings;
   /** Mode classe en direct (null = partie solo). */
   live: LiveState | null;
+  /** Menu du joueur, station ou rencontre ouverte. */
+  panel: Panel | null;
 }
 
 type Listener = () => void;
@@ -170,6 +197,7 @@ let state: AppState = {
   prompt: null,
   settings: loadSettings(),
   live: null,
+  panel: null,
 };
 
 const listeners = new Set<Listener>();
@@ -182,7 +210,9 @@ function loadSettings(): Settings {
     const saved = JSON.parse(localStorage.getItem('elementa:settings') ?? '{}') as Partial<Settings>;
     // Anciennes sauvegardes de réglages : « effets » désactivés = profil économie.
     const quality = saved.quality ?? (saved.effects === false ? 'economy' : DEFAULT_SETTINGS.quality);
-    return { ...DEFAULT_SETTINGS, ...saved, quality, effects: quality !== 'economy', volumes: { ...DEFAULT_SETTINGS.volumes, ...saved.volumes } };
+    // Réglages d'avant le pack par défaut « lpc » : le style « classic » y était enregistré d'office.
+    const artPack = saved.v === 2 ? (saved.artPack ?? '') : '';
+    return { ...DEFAULT_SETTINGS, ...saved, artPack, v: 2, quality, effects: quality !== 'economy', volumes: { ...DEFAULT_SETTINGS.volumes, ...saved.volumes } };
   } catch {
     return { ...DEFAULT_SETTINGS };
   }
@@ -221,7 +251,7 @@ export const store = {
     const data = save ?? newSave(pack.manifest.id, pack.manifest.version, pack.manifest.start.map, -1, -1, playerName);
     const session = new GameSession(pack, data);
     unbindSession = bindSessionToasts(session);
-    set({ session, screen: 'playing', dialogue: null, minigame: null, reaction: null, lab: null, expert: null, paused: false, toasts: [], revision: state.revision + 1 });
+    set({ session, screen: 'playing', dialogue: null, minigame: null, reaction: null, lab: null, expert: null, panel: null, paused: false, toasts: [], revision: state.revision + 1 });
     if (fresh) {
       store.toast('info', `Bienvenue, ${data.player.name} !`, 'Explore l\'académie et parle à la Pr Ionis, au nord du grand hall.');
     }
@@ -232,7 +262,7 @@ export const store = {
     unbindSession?.();
     unbindSession = null;
     runner = null;
-    set({ session: null, screen: 'menu', dialogue: null, minigame: null, reaction: null, lab: null, expert: null, paused: false, toasts: [], area: null, prompt: null });
+    set({ session: null, screen: 'menu', dialogue: null, minigame: null, reaction: null, lab: null, expert: null, panel: null, paused: false, toasts: [], area: null, prompt: null });
   },
 
   save(silent = true) {
@@ -340,7 +370,7 @@ export const store = {
    * Ouvre un mini-jeu ; avec `challenge`, directement sur la cible du défi de la classe ;
    * avec `expert`, l'épreuve expert (seulement si le mini-jeu est réussi et en possède une).
    */
-  openMinigame(minigameId: string, challenge?: { id: string; target: string }, expert = false) {
+  openMinigame(minigameId: string, challenge?: { id: string; target: string; purpose?: Purpose }, expert = false) {
     const config = state.session?.pack.minigames[minigameId];
     if (!config) return;
     if (expert) {
@@ -355,7 +385,7 @@ export const store = {
       return;
     }
     const progress = state.session!.minigameProgress(minigameId);
-    const run = challenge ? { id: challenge.id, attempts: 0 } : undefined;
+    const run = challenge ? { id: challenge.id, attempts: 0, ...(challenge.purpose ? { purpose: challenge.purpose } : {}) } : undefined;
     if (isLabConfig(config)) {
       const keys = minigameTargets(config).map((t) => t.key);
       const todo = challenge ? targetIndexOf(config, challenge.target) : keys.findIndex((k) => !progress.completedTargets.includes(k));
@@ -455,7 +485,106 @@ export const store = {
 
   closeMinigame() {
     lastModalClose = performance.now();
-    set({ minigame: null, reaction: null, lab: null, expert: null });
+    // Activité d'aventure : on revient à la station ou à la rencontre qui l'a lancée.
+    const back = returnPanel;
+    returnPanel = null;
+    set({ minigame: null, reaction: null, lab: null, expert: null, ...(back ? { panel: back } : {}) });
+    store.save();
+  },
+
+  /* ----------------------------- aventure ----------------------------- */
+
+  openPanel(panel: Panel) {
+    if (!state.session || state.dialogue || state.minigame || state.reaction || state.lab || state.expert) return;
+    set({ panel, prompt: null });
+  },
+
+  closePanel() {
+    if (!state.panel) return;
+    lastModalClose = performance.now();
+    set({ panel: null });
+    store.save();
+  },
+
+  /**
+   * Lance une recette à la station ouverte : vérifie les ingrédients ; une analyse ouvre d'abord le
+   * mini-jeu sur sa cible (la recette n'est réalisée qu'en cas de réussite), sinon on la réalise.
+   */
+  craftRecipe(recipeId: string) {
+    const session = state.session;
+    const panel = state.panel;
+    const recipe = session?.pack.recipes[recipeId];
+    if (!session || !recipe || panel?.kind !== 'station') return;
+    const check = session.canCraft(recipe);
+    if (!check.ok) return set({ panel: { ...panel, result: { recipe: recipeId, ok: false, text: `Il manque : ${check.missing.join(' ; ')}.` } } });
+    if (recipe.activity) {
+      returnPanel = { kind: 'station', station: panel.station };
+      set({ panel: null });
+      store.openMinigame(recipe.activity.minigame, { id: `recette:${recipe.id}`, target: recipe.activity.target, purpose: { kind: 'recipe', recipe: recipe.id } });
+      return;
+    }
+    const done = session.craft(recipe);
+    set({ panel: { ...panel, result: { recipe: recipeId, ok: done.ok, text: done.ok ? recipe.science : `Il manque : ${done.missing.join(' ; ')}.` } } });
+    store.save();
+  },
+
+  /** Phase « choix » d'une rencontre : une erreur fait monter la jauge, rien n'est perdu. */
+  encounterChoose(optionIndex: number) {
+    const session = state.session;
+    const panel = state.panel;
+    if (!session || panel?.kind !== 'encounter') return;
+    const enc = session.pack.encounters[panel.encounter]!;
+    const phase = enc.phases[session.encounterProgress(enc.id).phase];
+    if (phase?.solve.type !== 'choice') return;
+    const option = phase.solve.options[optionIndex];
+    if (!option) return;
+    session.encounterAnswer(enc.id, option.correct);
+    set({ panel: { ...panel, feedback: { ok: option.correct, text: option.correct ? `${option.feedback} ${phase.success}` : option.feedback } } });
+    store.save();
+  },
+
+  /** Phase « objet » : utilise l'objet demandé s'il est dans le sac. */
+  encounterUseItem() {
+    const session = state.session;
+    const panel = state.panel;
+    if (!session || panel?.kind !== 'encounter') return;
+    const enc = session.pack.encounters[panel.encounter]!;
+    const phase = enc.phases[session.encounterProgress(enc.id).phase];
+    if (phase?.solve.type !== 'item') return;
+    const ok = session.encounterUseItem(enc.id);
+    const name = session.pack.items[phase.solve.item]?.name ?? phase.solve.item;
+    set({ panel: { ...panel, feedback: { ok, text: ok ? phase.success : `Il te faut : ${name}. ${phase.hint}` } } });
+    store.save();
+  },
+
+  /** Phase « atelier » : ouvre le mini-jeu sur sa cible ; la réussite valide la phase. */
+  encounterMinigame() {
+    const session = state.session;
+    const panel = state.panel;
+    if (!session || panel?.kind !== 'encounter') return;
+    const enc = session.pack.encounters[panel.encounter]!;
+    const phase = enc.phases[session.encounterProgress(enc.id).phase];
+    if (phase?.solve.type !== 'minigame') return;
+    returnPanel = { kind: 'encounter', encounter: enc.id };
+    set({ panel: null });
+    store.openMinigame(phase.solve.minigame, { id: `rencontre:${enc.id}`, target: phase.solve.target, purpose: { kind: 'encounter', encounter: enc.id } });
+  },
+
+  /** Résultat d'un mini-jeu lancé par une activité d'aventure (recette ou rencontre). */
+  activityResult(purpose: Purpose, success: boolean) {
+    const session = state.session;
+    if (!session) return;
+    if (purpose.kind === 'recipe') {
+      if (!success) return;
+      const recipe = session.pack.recipes[purpose.recipe]!;
+      const done = session.craft(recipe);
+      if (returnPanel?.kind === 'station') returnPanel = { ...returnPanel, result: { recipe: recipe.id, ok: done.ok, text: done.ok ? recipe.science : `Il manque : ${done.missing.join(' ; ')}.` } };
+    } else {
+      const enc = session.pack.encounters[purpose.encounter]!;
+      const phase = enc.phases[session.encounterProgress(enc.id).phase];
+      session.encounterAnswer(enc.id, success);
+      if (success && returnPanel?.kind === 'encounter') returnPanel = { ...returnPanel, feedback: { ok: true, text: phase?.success ?? '' } };
+    }
     store.save();
   },
 
@@ -563,11 +692,13 @@ function freshCoefficients(config: EquationBalancerConfig, index: number): numbe
 
 /** Une fenêtre (dialogue ou mini-jeu) bloque-t-elle l'exploration ? */
 export function isModalOpen(s: AppState): boolean {
-  return !!(s.dialogue || s.minigame || s.reaction || s.lab || s.expert);
+  return !!(s.dialogue || s.minigame || s.reaction || s.lab || s.expert || s.panel);
 }
 
 /** Un mini-jeu demandé pendant un dialogue s'ouvre à la fin de celui-ci. */
 let pendingMinigame: { id: string; expert: boolean } | null = null;
+/** Fenêtre d'aventure à rouvrir quand le mini-jeu qu'elle a lancé se ferme. */
+let returnPanel: Panel | null = null;
 
 function bindSessionToasts(session: GameSession): () => void {
   const offs = [
@@ -580,6 +711,11 @@ function bindSessionToasts(session: GameSession): () => void {
     session.on('xp', ({ amount, reason }) => store.toast('xp', `+${amount} XP`, reason)),
     session.on('levelUp', ({ level, title }) => store.toast('level', `Niveau ${level} !`, title)),
     session.on('badge', ({ badge }) => store.toast('badge', 'Badge obtenu', session.pack.badges[badge]?.name ?? badge)),
+    session.on('itemAdded', ({ item, count }) => store.toast('item', `+${count} ${session.pack.items[item]?.name ?? item}`, session.pack.items[item]?.icon)),
+    session.on('discovered', ({ entry }) => store.toast('codex', 'Nouvelle fiche dans le carnet', session.pack.codex[entry]?.title)),
+    session.on('cosmetic', ({ cosmetic }) => store.toast('badge', 'Nouvelle tenue', session.pack.cosmetics[cosmetic]?.name)),
+    session.on('openStation', ({ station }) => store.openPanel({ kind: 'station', station })),
+    session.on('startEncounter', ({ encounter }) => store.openPanel({ kind: 'encounter', encounter })),
     session.on('openMinigame', ({ minigame, expert }) => {
       if (state.dialogue) pendingMinigame = { id: minigame, expert: !!expert };
       else store.openMinigame(minigame, undefined, !!expert);

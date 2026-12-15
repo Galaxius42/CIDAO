@@ -252,6 +252,8 @@ export function reportChallengeAttempt(success: boolean) {
   const ch = s.minigame?.challenge ?? s.reaction?.challenge ?? s.lab?.challenge;
   if (!ch) return;
   ch.attempts++;
+  // Activité d'aventure (analyse, rencontre) : résultat traité localement, rien n'est envoyé à la classe.
+  if (ch.purpose) return store.activityResult(ch.purpose, success);
   live.sendResult(ch.id, success, ch.attempts);
 }
 

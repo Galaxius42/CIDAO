@@ -1,11 +1,11 @@
 import Phaser from 'phaser';
-import { blocks, interact, isOpen, promptFor, type Direction, type GameSession, type Interactable, type Npc } from '@elementa/core';
+import { blocks, interact, isDepleted, isOpen, promptFor, type Direction, type GameSession, type Interactable, type Npc } from '@elementa/core';
 import { isModalOpen, lastModalClose, store } from '../../state/store';
 import { touchInput } from '../../state/touch';
 import { classmates, live, myEmote } from '../../state/live';
 import { integerZoom } from '../main';
 import { buildLayeredMap, hasLayeredMap, DEPTH as LDEPTH, type LayeredMap } from '../LayeredMap';
-import { art, artTileSize, characterAsset, propAsset } from '../../state/art';
+import { art, artTileSize, characterAsset, mapPlayable, propAsset } from '../../state/art';
 import { setAmbience, type Ambience } from '../../state/audio';
 
 type Mode = 'attract' | 'play';
@@ -59,6 +59,8 @@ interface InteractableActor {
   rect: Phaser.Geom.Rectangle;
   sprite: Phaser.GameObjects.Sprite | null;
   block: Phaser.GameObjects.Zone | null;
+  /** Repère discret des points de récolte, stations et rencontres encore actifs. */
+  marker: Phaser.GameObjects.Image | null;
 }
 
 const NEUTRAL_GRADE: Grade = { r: 1, g: 1, b: 1, saturation: 0, brightness: 1 };
@@ -113,6 +115,8 @@ export class World extends Phaser.Scene {
   private nearThing: InteractableActor | null = null;
   private thingBlocks: Phaser.GameObjects.Zone[] = [];
   private travelling = false;
+  /** Feuille de sprites du joueur (tenue portée). */
+  private playerKey = 'player';
 
   constructor() {
     super('World');
@@ -125,7 +129,10 @@ export class World extends Phaser.Scene {
     // Carte : celle demandée par un passage, sinon celle de la sauvegarde, sinon la carte de départ.
     const saved = this.session?.state.player.map.split('@')[0];
     const wanted = data.map ?? saved;
-    this.mapId = wanted && pack.manifest.maps.some((m) => m.id === wanted) ? wanted : pack.manifest.start.map;
+    const known = pack.manifest.maps.find((m) => m.id === wanted);
+    // Une carte propre à un autre style graphique (région LPC en « classic ») renvoie au départ.
+    this.mapId = known && mapPlayable(known) ? known.id : pack.manifest.start.map;
+    if (this.mapId !== wanted) data.spawn = undefined;
     if (this.mode === 'attract') this.mapId = pack.manifest.start.map;
     this.arrival = data.spawn ?? null;
     this.things = [];
@@ -168,7 +175,7 @@ export class World extends Phaser.Scene {
       colliders = [this.layered.blockers];
     } else {
       this.map = this.make.tilemap({ key: `map-${mapDef.id}` });
-      const tileset = this.map.addTilesetImage(mapDef.tilesetName, `tiles-${mapDef.id}`)!;
+      const tileset = this.map.addTilesetImage(mapDef.tilesetName ?? mapDef.id, `tiles-${mapDef.id}`)!;
       const layer = (name: string, depth: number) => {
         const l = this.map.createLayer(name, tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer;
         l.setDepth(depth);
@@ -201,6 +208,7 @@ export class World extends Phaser.Scene {
     this.createZones();
     this.createNpcs();
     this.createInteractables();
+    this.refreshMarkers();
 
     this.talkBubble = this.add.image(0, 0, 'talk-bubble').setDepth(DEPTH.ui).setVisible(false).setScale(this.S);
     this.tweens.add({ targets: this.talkBubble, y: '-=2', duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
@@ -584,12 +592,32 @@ export class World extends Phaser.Scene {
         this.physics.add.existing(block, true);
         this.thingBlocks.push(block);
       }
-      const thing: InteractableActor = { def, rect, sprite, block };
+      let marker: Phaser.GameObjects.Image | null = null;
+      if (def.kind === 'resource' || def.kind === 'station' || def.kind === 'encounter') {
+        const tint = def.kind === 'resource' ? 0xd9f99d : def.kind === 'station' ? 0x7dd3fc : 0xfca5a5;
+        marker = this.add.image(rect.centerX, rect.top - 4 * this.S, 'sparkle').setTint(tint).setScale(0.5 * this.S).setDepth(DEPTH.above + 1).setAlpha(0.85);
+        if (!store.get().settings.reducedMotion)
+          this.tweens.add({ targets: marker, alpha: 0.35, y: marker.y - 2 * this.S, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      }
+      const thing: InteractableActor = { def, rect, sprite, block, marker };
       // Clic / toucher : utilisable à portée de bras, sinon une invite rappelle de s'approcher.
       const hit = this.add.zone(rect.centerX, rect.centerY, Math.max(rect.width, 12 * this.S), Math.max(rect.height, 12 * this.S));
       hit.setInteractive({ useHandCursor: true });
       hit.on(Phaser.Input.Events.GAMEOBJECT_POINTER_DOWN, () => this.clickThing(thing));
       this.things.push(thing);
+    }
+  }
+
+  /** Repères : masqués pour un point épuisé ou une rencontre terminée. */
+  private refreshMarkers() {
+    const session = this.session;
+    if (!session) return;
+    for (const t of this.things) {
+      if (!t.marker) continue;
+      const done =
+        (t.def.kind === 'resource' && isDepleted(session, t.def)) ||
+        (t.def.kind === 'encounter' && !!t.def.encounter && !!session.state.encounters[t.def.encounter]?.done);
+      t.marker.setVisible(!done);
     }
   }
 
@@ -623,10 +651,25 @@ export class World extends Phaser.Scene {
       if (t) this.openDoor(t);
     }
     if (outcome.go) {
+      const target = store.get().pack!.manifest.maps.find((m) => m.id === outcome.go!.map);
+      if (target && !mapPlayable(target)) {
+        store.showNotice(target.title, 'Cette région n’existe qu’avec le style graphique « LPC » : choisis-le dans Paramètres (menu principal) pour la visiter.');
+        return;
+      }
       this.travel(outcome.go.map, outcome.go.spawn, outcome.opened.length > 0 || thing.def.kind === 'door');
       return;
     }
     store.save();
+    if (outcome.gathered) {
+      const item = store.get().pack!.items[outcome.gathered.item];
+      this.floatText(`+${outcome.gathered.count} ${item?.name ?? outcome.gathered.item}`, '#d9f99d');
+      this.refreshMarkers();
+      if (outcome.text && outcome.result === 'used') store.showNotice(thing.def.label, outcome.text);
+      return;
+    }
+    if (outcome.result !== 'locked' && outcome.station) return store.openPanel({ kind: 'station', station: outcome.station });
+    if (outcome.result !== 'locked' && outcome.encounter && !session.state.encounters[outcome.encounter]?.done) return store.openPanel({ kind: 'encounter', encounter: outcome.encounter });
+    this.refreshMarkers();
     if (outcome.dialogue) store.startDialogueById(outcome.dialogue);
     else if (outcome.text) store.showNotice(thing.def.label, outcome.text);
   }
@@ -683,10 +726,13 @@ export class World extends Phaser.Scene {
     const y = known ? save.y : start.y;
     this.facing = known ? save.facing : (start.facing ?? 'up');
 
-    const actor = this.makeActor(x, y, 'player', this.facing);
+    // Tenue portée (récompense cosmétique) si le pack d'art la fournit, sinon la feuille du joueur.
+    const outfit = this.session!.playerSprite();
+    this.playerKey = this.textures.exists(outfit) ? outfit : 'player';
+    const actor = this.makeActor(x, y, this.playerKey, this.facing);
     this.physics.add.existing(actor.sprite);
     const body = actor.sprite.body as Phaser.Physics.Arcade.Body;
-    const info = characterAsset('player')!.asset;
+    const info = characterAsset(this.playerKey)!.asset;
     body.setSize(info.body.w, info.body.h).setOffset(info.anchor.x + info.body.x, info.anchor.y + info.body.y).setCollideWorldBounds(true);
     this.player = { ...actor, body };
     for (const c of colliders) this.physics.add.collider(actor.sprite, c);
@@ -811,14 +857,21 @@ export class World extends Phaser.Scene {
       }
     } else body.setVelocity(0, 0);
 
+    // Tenue changée depuis le menu : on change de feuille de sprites.
+    const outfit = this.session?.playerSprite();
+    if (outfit && outfit !== this.playerKey && this.textures.exists(outfit)) {
+      this.playerKey = outfit;
+      sprite.setTexture(outfit);
+    }
+
     if (vx !== 0 || vy !== 0) {
       // Priorité à l'axe dominant, en gardant la direction courante si possible
       if (vx !== 0 && vy !== 0) {
         if (!((this.facing === 'left' && vx < 0) || (this.facing === 'right' && vx > 0) || (this.facing === 'up' && vy < 0) || (this.facing === 'down' && vy > 0)))
           this.facing = vy < 0 ? 'up' : 'down';
       } else this.facing = vx < 0 ? 'left' : vx > 0 ? 'right' : vy < 0 ? 'up' : 'down';
-      sprite.anims.play(`player-walk-${this.facing}`, true);
-    } else this.rest(sprite, 'player', this.facing);
+      sprite.anims.play(`${this.playerKey}-walk-${this.facing}`, true);
+    } else this.rest(sprite, this.playerKey, this.facing);
     shadow.setPosition(sprite.x, sprite.y);
     sprite.setDepth(DEPTH.actors + sprite.y);
     shadow.setDepth(DEPTH.actors + sprite.y - 1);

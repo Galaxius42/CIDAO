@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { analyzeAtom, checkAtom, electronConfigLabel, elementBySymbol, type AtomState } from '@elementa/core';
-import { store } from '../state/store';
+import { store, challengeDoneLabel } from '../state/store';
 import { useStore } from '../state/useStore';
 import { reportChallengeAttempt } from '../state/live';
 import { HintToggle, expertNextLabel } from './expert/HintToggle';
@@ -131,7 +131,7 @@ export function AtomBuilderPanel() {
           <footer className="atom-actions">
             {status === 'success' || expert?.questionOver ? (
               <button className="btn primary" autoFocus onClick={next} data-testid="atom-next">
-                {expertNextLabel() ?? (minigame.challenge ? 'Défi réussi : retour à la classe' : targetIndex + 1 < config.targets.length ? 'Atome suivant →' : 'Terminer le protocole')}
+                {expertNextLabel() ?? (minigame.challenge ? challengeDoneLabel(minigame.challenge) : targetIndex + 1 < config.targets.length ? 'Atome suivant →' : 'Terminer le protocole')}
               </button>
             ) : (
               <button className="btn primary" onClick={validate} disabled={atom.protons + atom.neutrons + atom.electrons === 0} data-testid="atom-validate">

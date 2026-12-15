@@ -403,7 +403,8 @@
       "type": "hasItem",
       "item": "cle-cuve"
     },
-    "lockedText": "Une porte blindée : « Salle de la cuve — accès réservé ». Elle est fermée à clé."
+    "lockedText": "Une porte blindée : « Salle de la cuve — accès réservé ». Elle est fermée à clé.",
+    "text": "La clé tourne dans la serrure : la porte blindée s'ouvre sur la salle de la cuve."
   },
   {
     "id": "cuve-instable",

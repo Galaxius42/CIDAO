@@ -12,7 +12,7 @@ import { store, type Settings } from './store';
 type Bus = keyof Settings['volumes'];
 export type UiSound = 'select' | 'confirm' | 'back' | 'text';
 export type Sfx = 'xp' | 'quest' | 'badge' | 'error';
-export type Ambience = 'library' | 'hall' | 'lab' | 'corridor' | null;
+export type Ambience = 'library' | 'hall' | 'lab' | 'corridor' | 'outdoor' | null;
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -107,6 +107,8 @@ const AMBIENCE: Record<Exclude<Ambience, null>, { cutoff: number; level: number;
   hall: { cutoff: 700, level: 0.22 },
   lab: { cutoff: 900, level: 0.2, hum: 100 },
   corridor: { cutoff: 520, level: 0.16 },
+  // Extérieur : souffle du vent et de la rivière, plus clair.
+  outdoor: { cutoff: 1400, level: 0.14 },
 };
 
 /** Change l'ambiance de pièce (fondu enchaîné d'une seconde). */
@@ -122,6 +124,8 @@ export function setAmbience(kind: Ambience) {
   ambience = null;
   if (!kind) return;
   const def = AMBIENCE[kind];
+  // Ambiance inconnue (carte éditée à la main) : silence plutôt qu'une erreur dans la boucle de jeu.
+  if (!def) return;
   const gain = c.createGain();
   gain.gain.value = 0;
   gain.connect(buses.get('ambience')!);

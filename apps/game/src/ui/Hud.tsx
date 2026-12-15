@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react';
 import { useStore } from '../state/useStore';
 import { store } from '../state/store';
 import { Portrait } from './Portrait';
+import { characterAsset } from '../state/art';
 import { TouchControls } from './TouchControls';
 import { isTouchDevice } from '../state/touch';
+import { isModalOpen } from '../state/store';
+import { MENU_KEYS } from './AdventurePanel';
 
-const BADGE_ICONS: Record<string, string> = { atom: '⚛', scale: '⚖' };
+const BADGE_ICONS: Record<string, string> = { atom: '⚛', scale: '⚖', flask: '⚗', drop: '💧', rock: '🪨' };
 
 export function Hud() {
   const { session, area, prompt, dialogue } = useStore();
@@ -19,6 +22,20 @@ export function Hud() {
     return () => clearTimeout(t);
   }, [area]);
 
+  // Menu du joueur : I (sac), J (journal), C (carnet), hors dialogue et mini-jeu.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tab = MENU_KEYS[e.key.toLowerCase()];
+      const s = store.get();
+      if (!tab || e.repeat || e.ctrlKey || e.metaKey || s.paused || isModalOpen(s) || s.screen !== 'playing') return;
+      if ((e.target as HTMLElement | null)?.closest('input, textarea, select')) return;
+      e.preventDefault();
+      store.openPanel({ kind: 'menu', tab });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   if (!session) return null;
   const lvl = session.level;
   const questId = session.trackedQuest() ?? session.pack.manifest.mainQuest;
@@ -31,7 +48,7 @@ export function Hud() {
   return (
     <div className={`hud ${touch ? 'touch' : ''}`} aria-live="polite">
       <section className="hud-player glass" data-testid="hud-player">
-        <Portrait sprite="player" scale={3} accent="#f08a3c" />
+        <Portrait sprite={characterAsset(session.playerSprite()) ? session.playerSprite() : 'player'} scale={3} accent="#f08a3c" />
         <div className="hud-player-info">
           <div className="hud-name">{session.state.player.name}</div>
           <div className="hud-level">
@@ -56,7 +73,7 @@ export function Hud() {
 
       {quest && (
         <section className="hud-quest glass" data-testid="hud-quest">
-          <div className="quest-kicker">{status === 'completed' ? 'Quête terminée' : isMain ? 'Quête principale' : 'Nouvelle quête'}</div>
+          <div className="quest-kicker">{status === 'completed' ? 'Quête terminée' : isMain || quest.category === 'main' ? 'Quête principale' : status === 'active' ? 'Quête secondaire' : 'Nouvelle quête'}</div>
           <div className="quest-title">{quest.title}</div>
           {status === 'inactive' && <div className="quest-objective">Parle à {giver?.name ?? 'la directrice'} pour commencer.</div>}
           {status === 'active' && objective && (
@@ -88,6 +105,9 @@ export function Hud() {
       <div className="hud-controls">
         <span><kbd>ZQSD</kbd>/<kbd>WASD</kbd>/<kbd>↑↓←→</kbd> se déplacer</span>
         <span><kbd>E</kbd> interagir</span>
+        <button className="link-btn" data-testid="open-bag" onClick={() => store.openPanel({ kind: 'menu', tab: 'sac' })}><kbd>I</kbd> sac</button>
+        <button className="link-btn" data-testid="open-journal" onClick={() => store.openPanel({ kind: 'menu', tab: 'journal' })}><kbd>J</kbd> journal</button>
+        <button className="link-btn" data-testid="open-codex" onClick={() => store.openPanel({ kind: 'menu', tab: 'carnet' })}><kbd>C</kbd> carnet</button>
         <button className="link-btn" onClick={() => store.setPaused(true)}><kbd>Échap</kbd> menu</button>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { checkLabAnswer, minigameTargets, MINIGAME_KIND_LABEL, type LabConfig } from '@elementa/core';
-import { store, type LabState } from '../../state/store';
+import { store, type LabState, challengeDoneLabel } from '../../state/store';
 import { useStore } from '../../state/useStore';
 import { HintToggle, expertNextLabel } from '../expert/HintToggle';
 import { reportChallengeAttempt } from '../../state/live';
@@ -94,7 +94,7 @@ export function LabPanel() {
         </div>
       ) : (
         <>
-          {targetIndex === 0 && status === 'building' && progress.completedTargets.length === 0 && !lab.challenge && <p className="lab-intro">{config.intro}</p>}
+          {targetIndex === 0 && status === 'building' && progress.completedTargets.length === 0 && (!lab.challenge || lab.challenge.purpose) && <p className="lab-intro">{config.intro}</p>}
           {body}
           <HintToggle show={showHint} onToggle={() => setShowHint((v) => !v)} testId="lab-hint-toggle" />
           {showHint && <p className="atom-hint" data-testid="lab-hint">{target.hint}</p>}
@@ -110,7 +110,7 @@ export function LabPanel() {
           <footer className="atom-actions">
             {status === 'success' || expert?.questionOver ? (
               <button className="btn primary" autoFocus onClick={next} data-testid="lab-next">
-                {expertNextLabel() ?? (lab.challenge ? 'Défi réussi : retour à la classe' : targetIndex + 1 < config.targets.length ? ui.next : 'Terminer')}
+                {expertNextLabel() ?? (lab.challenge ? challengeDoneLabel(lab.challenge) : targetIndex + 1 < config.targets.length ? ui.next : 'Terminer')}
               </button>
             ) : (
               <button className="btn primary" onClick={validate} data-testid="lab-validate">

@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react';
 import { useStore } from '../state/useStore';
 import { sfx, type Sfx } from '../state/audio';
 
-const SOUND: Partial<Record<string, Sfx>> = { xp: 'xp', level: 'badge', badge: 'badge', quest: 'quest', objective: 'xp' };
+const SOUND: Partial<Record<string, Sfx>> = { item: 'xp', codex: 'quest', xp: 'xp', level: 'badge', badge: 'badge', quest: 'quest', objective: 'xp' };
 
-const ICON: Record<string, string> = { quest: '📜', objective: '✔', xp: '✦', level: '★', badge: '⚛', info: 'ℹ', save: '💾' };
+const ICON: Record<string, string> = { quest: '📜', objective: '✔', xp: '✦', level: '★', badge: '⚛', info: 'ℹ', save: '💾', item: '🎒', codex: '📖' };
 
 export function Toasts() {
   const { toasts } = useStore();

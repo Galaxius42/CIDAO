@@ -13,6 +13,7 @@ import { LabPanel } from './ui/labs/LabPanel';
 import { ExpertHud } from './ui/expert/ExpertHud';
 import { ExpertResult } from './ui/expert/ExpertResult';
 import { PauseMenu } from './ui/PauseMenu';
+import { AdventurePanel } from './ui/AdventurePanel';
 import { Toasts } from './ui/Toasts';
 import { LiveHud } from './ui/LiveHud';
 import { LoadingScreen } from './ui/LoadingScreen';
@@ -56,6 +57,7 @@ export function App() {
       {s.lab && <LabPanel />}
       {s.expert && !s.expert.summary && <ExpertHud />}
       {s.expert?.summary && <ExpertResult />}
+      {s.panel && <AdventurePanel />}
       {s.paused && <PauseMenu />}
       <Toasts />
     </div>

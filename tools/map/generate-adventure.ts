@@ -135,7 +135,7 @@ const ART = path.join(ROOT, 'content/art/lpc');
   const entities = [
     point('depuis-academie', 3.5, 26.2, [pr('facing', 'right')]),
     point('devant-complexe', 7.5, 5.6, [pr('facing', 'down')]),
-    point('npc-maelle', 27.5, 21.4, [pr('facing', 'down')]),
+    point('npc-maelle', 24.8, 21.2, [pr('facing', 'down')]),
     point('npc-sacha', 26.6, 16.2, [pr('facing', 'down')]),
   ];
   const interactions = [

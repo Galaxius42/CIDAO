@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { LIVE } from '@elementa/core';
 import { store } from '../../state/store';
 import { packUrl } from '../../state/content';
-import { art, artMap, artPackUrl, characterAsset } from '../../state/art';
+import { art, artMap, artPackUrl, characterAsset, mapPlayable } from '../../state/art';
 import { EventBus, GameEvents } from '../EventBus';
 
 /** Camarades du mode classe : autant de tenues que LIVE.looks. */
@@ -10,9 +10,14 @@ export const CLASSMATE_SHEETS = Array.from({ length: LIVE.looks }, (_, i) => `cl
 /** Feuilles toujours chargées ; celles des PNJ viennent du pack de contenu (`npcs.json`). */
 export const CHARACTER_SHEETS = ['player', ...CLASSMATE_SHEETS] as const;
 
+/**
+ * Feuilles à charger : joueur et camarades (obligatoires), puis PNJ et tenues du contenu quand le pack
+ * d'art les fournit (un PNJ d'une région propre au pack LPC n'existe pas en « classic »).
+ */
 function characterSheets(): string[] {
-  const npcs = store.get().pack?.npcs.map((n) => n.sprite) ?? [];
-  return [...new Set<string>([...CHARACTER_SHEETS, ...npcs])];
+  const pack = store.get().pack;
+  const optional = [...(pack?.npcs.map((n) => n.sprite) ?? []), ...Object.values(pack?.cosmetics ?? {}).map((c) => c.sprite)];
+  return [...new Set<string>([...CHARACTER_SHEETS, ...optional.filter((k) => characterAsset(k))])];
 }
 const FX = ['soft-dot', 'glow', 'sparkle', 'pixel', 'proton', 'neutron', 'electron', 'quest-marker', 'talk-bubble'];
 
@@ -51,6 +56,8 @@ export class Boot extends Phaser.Scene {
         this.load.json(rawMapKey(map.id), artPackUrl(own.pack.id, own.file));
         continue;
       }
+      // Carte propre à un autre pack d'art (ex. région LPC en style classique) : non chargée.
+      if (!mapPlayable(map) || !map.file || !map.tileset) continue;
       this.load.tilemapTiledJSON(`map-${map.id}`, packUrl(pack.manifest.id, map.file));
       const tiles = packUrl(pack.manifest.id, map.tileset);
       this.load.image(`tiles-${map.id}`, map.tilesetNormal && lit ? [tiles, packUrl(pack.manifest.id, map.tilesetNormal)] : tiles);
@@ -84,7 +91,8 @@ export class Boot extends Phaser.Scene {
     }
     // Les textes Phaser utilisent ces polices : on attend qu'elles soient prêtes.
     await Promise.all([document.fonts.load('16px "Pixelify Sans"'), document.fonts.load('600 16px "Inter Variable"')]).catch(() => undefined);
-    this.scene.start('World', { mode: 'attract' });
+    // Partie lancée pendant le chargement (clic rapide sur « Continuer ») : on démarre directement en jeu.
+    this.scene.start('World', { mode: store.get().session ? 'play' : 'attract' });
     EventBus.emit(GameEvents.SCENE_READY, this);
   }
 }
