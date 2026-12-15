@@ -90,6 +90,21 @@ aussi être lancés comme **défis** en mode classe. Formats : [docs/content.md]
 | **Tests d'ions** | **pH** |
 | ![Flacons sans étiquette](docs/images/atelier-ions.png) | ![Nuancier du pH](docs/images/atelier-ph.png) |
 
+## Mode Aventure : « Le mystère de la rivière d'Argent »
+
+Premier chapitre de la campagne « L'équilibre brisé » (3e). Depuis l'académie, le **tableau des
+missions** au fond du couloir mène à la rivière d'Argent : prélèvements, mesure du pH et test des ions
+à la station de terrain, poudre de calcaire, exploration du complexe abandonné et **rencontre-énigme**
+de la cuve instable (sans combat). Sac (**I**), journal (**J**), carnet scientifique (**C**) et tenues.
+La Résonance est une **fiction** signalée comme telle. Conception : [docs/game-design.md](docs/game-design.md),
+univers : [docs/lore.md](docs/lore.md), formats : [docs/content.md](docs/content.md#mode-aventure).
+La rivière et le complexe existent en style LPC (style par défaut).
+
+| | |
+| --- | --- |
+| ![Rivière d'Argent](docs/images/aventure/70-riviere-arrivee.png) | ![Station de terrain](docs/images/aventure/72-kit-terrain.png) |
+| ![Rencontre : la cuve instable](docs/images/aventure/75-rencontre-cuve.png) | ![Carnet scientifique](docs/images/aventure/78-carnet.png) |
+
 ## Jouer en classe (multijoueur)
 
 1. Dans le studio, menu **Classe en direct** : nommer la séance puis **Ouvrir la classe**. Un code à
@@ -124,6 +139,8 @@ legacy/        Ancien site présent dans le dépôt avant ELEMENTA (conservé, h
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Conception du jeu (GDD)](docs/game-design.md)
+- [Bible de l'univers](docs/lore.md)
 - [Créer du contenu](docs/content.md)
 - [Composants open source étudiés et réutilisés](docs/reused-components.md)
 - [Décisions d'architecture (ADR)](docs/adr/)
