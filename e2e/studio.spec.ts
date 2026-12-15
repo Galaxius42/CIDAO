@@ -110,9 +110,15 @@ test('épreuve expert : le professeur règle chrono, essais et nombre de questio
   expect(pack.minigames['echelle-ph'].expert).toMatchObject({ questions: 3, attempts: null, timer: { mode: 'total', seconds: 90 } });
 
   // Désactiver l'épreuve : le bloc disparaît du contenu.
+  // (le message « enregistré » précédent peut encore être affiché : on interroge l'API jusqu'à la nouvelle version)
   await page.getByTestId('expert-enabled').click();
   await page.getByTestId('save-minigame').click();
-  await expect(page.getByTestId('minigame-saved')).toBeVisible();
-  const after = await (await page.request.get('/api/packs/academie-elementa')).json();
-  expect(after.minigames['echelle-ph'].expert).toBeUndefined();
+  await expect
+    .poll(async () => {
+      const res = await page.request.get('/api/packs/academie-elementa');
+      if (!res.ok()) return 'indisponible';
+      const after = (await res.json()) as { minigames?: Record<string, { expert?: unknown }> };
+      return after.minigames?.['echelle-ph'] ? ('expert' in after.minigames['echelle-ph'] ? 'présent' : 'absent') : 'indisponible';
+    })
+    .toBe('absent');
 });
