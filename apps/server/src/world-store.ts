@@ -267,7 +267,12 @@ export class WorldStore {
   /** Vérifie le pack modifié en mémoire ; lève une erreur lisible sinon. */
   private check(pack: ContentPack, art: Map<string, ArtPack>) {
     const issues = crossReferenceIssues(pack);
-    for (const npc of pack.npcs) if (art.has('classic') && !resolveArtAsset(art, 'classic', npc.sprite)) issues.push(`PNJ ${npc.id} › apparence « ${npc.sprite} » inconnue`);
+    for (const npc of pack.npcs) {
+      // Carte classique : l'apparence doit exister en « classic » ; carte propre à un pack d'art : dans ce pack.
+      const def = pack.manifest.maps.find((m) => m.id === npc.map);
+      const artId = def && !def.file && def.art ? def.art : 'classic';
+      if (art.has(artId) && !resolveArtAsset(art, artId, npc.sprite)) issues.push(`PNJ ${npc.id} › apparence « ${npc.sprite} » inconnue`);
+    }
     if (issues.length) throw new ContentValidationError(issues);
   }
 

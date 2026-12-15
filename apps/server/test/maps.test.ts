@@ -47,7 +47,7 @@ describe('API cartes : éditeur de placement', () => {
       payload: { edits: [{ role: 'spawn', name: 'npc-leo', x: 128, y: 300 }, { role: 'light', name: 'lampe-test', x: 100, y: 100, props: { color: '#ff8800', radius: 50 } }, { role: 'zone', name: 'coin-lecture', x: 32, y: 32, w: 64, h: 48, props: { title: 'Coin lecture' } }] },
     });
     expect(ok.statusCode).toBe(200);
-    expect(ok.json().packVersion).toMatch(/^1\.6\.\d+$/);
+    expect(ok.json().packVersion).toMatch(/^1\.7\.\d+$/);
     const m = await tmj(CLASSIC);
     expect(spawnPoints(m).find((o) => o.name === 'npc-leo')).toMatchObject({ x: 128, y: 300 });
 
