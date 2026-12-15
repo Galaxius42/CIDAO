@@ -150,6 +150,15 @@ export function isFreeSpot(map: TiledMap, obstacles: Rect[], x: number, y: numbe
   return !spawnPoints(map).some((o) => !ignore.includes(o.name) && overlaps(f, footprint(map, o.x, o.y)));
 }
 
+/** Ni sur un objet interactif ni juste à côté : une porte « volerait » l'interaction au personnage. */
+function clearOfInteractions(map: TiledMap, x: number, y: number): boolean {
+  const f = footprint(map, x, y);
+  const m = map.tilewidth;
+  for (const r of interactionRects(map).values())
+    if (overlaps(f, { x: r.x - m, y: r.y - m, w: (r.width ?? 0) + 2 * m, h: (r.height ?? 0) + 2 * m })) return false;
+  return true;
+}
+
 /** Place libre la plus proche (spirale par demi-tuiles), ou null si rien dans le rayon (en tuiles). */
 export function findFreeSpot(map: TiledMap, obstacles: Rect[], x: number, y: number, ignore: string[] = [], radiusTiles = 8): { x: number; y: number } | null {
   const step = map.tilewidth / 2;
@@ -162,7 +171,7 @@ export function findFreeSpot(map: TiledMap, obstacles: Rect[], x: number, y: num
         ring.push({ x: x + i * step, y: y + j * step, d: i * i + j * j });
       }
     ring.sort((a, b) => a.d - b.d);
-    const hit = ring.find((p) => isFreeSpot(map, obstacles, p.x, p.y, ignore));
+    const hit = ring.find((p) => isFreeSpot(map, obstacles, p.x, p.y, ignore) && clearOfInteractions(map, p.x, p.y));
     if (hit) return { x: Math.round(hit.x * 10) / 10, y: Math.round(hit.y * 10) / 10 };
   }
   return null;
