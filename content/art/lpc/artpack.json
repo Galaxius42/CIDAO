@@ -1,0 +1,4017 @@
+{
+  "id": "lpc",
+  "title": "ELEMENTA × LPC (Art Benchmark)",
+  "version": "0.1.0",
+  "tileSize": 32,
+  "fallback": "classic",
+  "maps": {
+    "academie": "maps/academie.tmj",
+    "reserve": "maps/reserve.tmj",
+    "riviere-argent": "maps/riviere-argent.tmj",
+    "complexe": "maps/complexe.tmj"
+  },
+  "sources": [
+    {
+      "id": "ulpc",
+      "title": "Universal LPC Spritesheet Character Generator",
+      "authors": [
+        "bluecarrot16",
+        "Evert",
+        "TheraHedwig",
+        "Benjamin K. Smith (BenCreating)",
+        "MuffinElZangano",
+        "Durrani",
+        "Pierre Vigier (pvigier)",
+        "Eliza Wyatt (ElizaWy)",
+        "Matthew Krohn (makrohn)",
+        "Johannes Sjölund (wulax)",
+        "Stephen Challener (Redshrike)",
+        "JaidynReiman",
+        "Joe White",
+        "ElizaWy",
+        "Manuel Riecke (MrBeast)",
+        "Luke Mehl",
+        "Thane Brimhall (pennomi)",
+        "laetissima",
+        "thecilekli"
+      ],
+      "licenses": [
+        "CC-BY-SA-3.0",
+        "GPL-3.0",
+        "OGA-BY-3.0"
+      ],
+      "urls": [
+        "https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator"
+      ],
+      "credits": "credits-characters.json",
+      "notes": "Personnages composés par tools/assets/lpc-characters.ts à partir des calques d’origine (aucun pixel redessiné)."
+    },
+    {
+      "id": "lpc-revised",
+      "title": "LPC Revised (Eliza Wyatt et contributeurs)",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)",
+        "Lanea Zimmerman (Sharm)",
+        "Stephen Challener (Redshrike)",
+        "BlueCarrot16",
+        "BenCreating",
+        "Durrani",
+        "YuriNikolai",
+        "Craftpix.net 2D Game Assets",
+        "Salvador Oblea Jr. (joblea)"
+      ],
+      "licenses": [
+        "OGA-BY-3.0"
+      ],
+      "urls": [
+        "https://github.com/justgook/LPC-rework",
+        "https://opengameart.org/users/deaths-darling"
+      ],
+      "credits": "CREDITS-lpc-revised.md"
+    },
+    {
+      "id": "elementa",
+      "title": "ELEMENTA (moteur)",
+      "authors": [
+        "Équipe ELEMENTA"
+      ],
+      "licenses": [
+        "project-original"
+      ],
+      "urls": [],
+      "notes": "Ombres calculées (dégradés) et repli temporaire du robot Bécher."
+    }
+  ],
+  "assets": [
+    {
+      "id": "interior",
+      "source": "lpc-revised",
+      "file": "tilesets/interior.png",
+      "category": "tileset",
+      "tileWidth": 32,
+      "tileHeight": 32
+    },
+    {
+      "id": "exterior",
+      "source": "lpc-revised",
+      "file": "tilesets/exterior.png",
+      "category": "tileset",
+      "tileWidth": 32,
+      "tileHeight": 32
+    },
+    {
+      "id": "player",
+      "source": "ulpc",
+      "file": "characters/player.png",
+      "category": "character",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "visibleHeight": 46,
+      "body": {
+        "x": -9,
+        "y": -8,
+        "w": 18,
+        "h": 9
+      },
+      "animations": {
+        "walk-up": {
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-up": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-left": {
+          "frames": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-left": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-down": {
+          "frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-down": {
+          "frames": [
+            18
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-right": {
+          "frames": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-right": {
+          "frames": [
+            27
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle-up": {
+          "frames": [
+            36,
+            37
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-left": {
+          "frames": [
+            45,
+            46
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-down": {
+          "frames": [
+            54,
+            55
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-right": {
+          "frames": [
+            63,
+            64
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "emote-up": {
+          "frames": [
+            72,
+            73,
+            74
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-left": {
+          "frames": [
+            81,
+            82,
+            83
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-down": {
+          "frames": [
+            90,
+            91,
+            92
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-right": {
+          "frames": [
+            99,
+            100,
+            101
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "sit-up": {
+          "frames": [
+            108,
+            109,
+            110
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-left": {
+          "frames": [
+            117,
+            118,
+            119
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-down": {
+          "frames": [
+            126,
+            127,
+            128
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-right": {
+          "frames": [
+            135,
+            136,
+            137
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "portrait": {
+        "file": "characters/player-portrait.png"
+      },
+      "scale": 1
+    },
+    {
+      "id": "npc-ionis",
+      "source": "ulpc",
+      "file": "characters/npc-ionis.png",
+      "category": "character",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "visibleHeight": 46,
+      "body": {
+        "x": -9,
+        "y": -8,
+        "w": 18,
+        "h": 9
+      },
+      "animations": {
+        "walk-up": {
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-up": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-left": {
+          "frames": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-left": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-down": {
+          "frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-down": {
+          "frames": [
+            18
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-right": {
+          "frames": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-right": {
+          "frames": [
+            27
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle-up": {
+          "frames": [
+            36,
+            37
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-left": {
+          "frames": [
+            45,
+            46
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-down": {
+          "frames": [
+            54,
+            55
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-right": {
+          "frames": [
+            63,
+            64
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "emote-up": {
+          "frames": [
+            72,
+            73,
+            74
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-left": {
+          "frames": [
+            81,
+            82,
+            83
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-down": {
+          "frames": [
+            90,
+            91,
+            92
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-right": {
+          "frames": [
+            99,
+            100,
+            101
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "sit-up": {
+          "frames": [
+            108,
+            109,
+            110
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-left": {
+          "frames": [
+            117,
+            118,
+            119
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-down": {
+          "frames": [
+            126,
+            127,
+            128
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-right": {
+          "frames": [
+            135,
+            136,
+            137
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "portrait": {
+        "file": "characters/npc-ionis-portrait.png"
+      },
+      "scale": 1
+    },
+    {
+      "id": "npc-leo",
+      "source": "ulpc",
+      "file": "characters/npc-leo.png",
+      "category": "character",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "visibleHeight": 46,
+      "body": {
+        "x": -9,
+        "y": -8,
+        "w": 18,
+        "h": 9
+      },
+      "animations": {
+        "walk-up": {
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-up": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-left": {
+          "frames": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-left": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-down": {
+          "frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-down": {
+          "frames": [
+            18
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-right": {
+          "frames": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-right": {
+          "frames": [
+            27
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle-up": {
+          "frames": [
+            36,
+            37
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-left": {
+          "frames": [
+            45,
+            46
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-down": {
+          "frames": [
+            54,
+            55
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-right": {
+          "frames": [
+            63,
+            64
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "emote-up": {
+          "frames": [
+            72,
+            73,
+            74
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-left": {
+          "frames": [
+            81,
+            82,
+            83
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-down": {
+          "frames": [
+            90,
+            91,
+            92
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-right": {
+          "frames": [
+            99,
+            100,
+            101
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "sit-up": {
+          "frames": [
+            108,
+            109,
+            110
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-left": {
+          "frames": [
+            117,
+            118,
+            119
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-down": {
+          "frames": [
+            126,
+            127,
+            128
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-right": {
+          "frames": [
+            135,
+            136,
+            137
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "portrait": {
+        "file": "characters/npc-leo-portrait.png"
+      },
+      "scale": 1
+    },
+    {
+      "id": "npc-kelvin",
+      "source": "ulpc",
+      "file": "characters/npc-kelvin.png",
+      "category": "character",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "visibleHeight": 46,
+      "body": {
+        "x": -9,
+        "y": -8,
+        "w": 18,
+        "h": 9
+      },
+      "animations": {
+        "walk-up": {
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-up": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-left": {
+          "frames": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-left": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-down": {
+          "frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-down": {
+          "frames": [
+            18
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-right": {
+          "frames": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-right": {
+          "frames": [
+            27
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle-up": {
+          "frames": [
+            36,
+            37
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-left": {
+          "frames": [
+            45,
+            46
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-down": {
+          "frames": [
+            54,
+            55
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-right": {
+          "frames": [
+            63,
+            64
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "emote-up": {
+          "frames": [
+            72,
+            73,
+            74
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-left": {
+          "frames": [
+            81,
+            82,
+            83
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-down": {
+          "frames": [
+            90,
+            91,
+            92
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-right": {
+          "frames": [
+            99,
+            100,
+            101
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "sit-up": {
+          "frames": [
+            108,
+            109,
+            110
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-left": {
+          "frames": [
+            117,
+            118,
+            119
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-down": {
+          "frames": [
+            126,
+            127,
+            128
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-right": {
+          "frames": [
+            135,
+            136,
+            137
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "portrait": {
+        "file": "characters/npc-kelvin-portrait.png"
+      },
+      "scale": 1
+    },
+    {
+      "id": "classmate-0",
+      "source": "ulpc",
+      "file": "characters/classmate-0.png",
+      "category": "character",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "visibleHeight": 46,
+      "body": {
+        "x": -9,
+        "y": -8,
+        "w": 18,
+        "h": 9
+      },
+      "animations": {
+        "walk-up": {
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-up": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-left": {
+          "frames": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-left": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-down": {
+          "frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-down": {
+          "frames": [
+            18
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-right": {
+          "frames": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-right": {
+          "frames": [
+            27
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle-up": {
+          "frames": [
+            36,
+            37
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-left": {
+          "frames": [
+            45,
+            46
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-down": {
+          "frames": [
+            54,
+            55
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-right": {
+          "frames": [
+            63,
+            64
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "emote-up": {
+          "frames": [
+            72,
+            73,
+            74
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-left": {
+          "frames": [
+            81,
+            82,
+            83
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-down": {
+          "frames": [
+            90,
+            91,
+            92
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-right": {
+          "frames": [
+            99,
+            100,
+            101
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "sit-up": {
+          "frames": [
+            108,
+            109,
+            110
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-left": {
+          "frames": [
+            117,
+            118,
+            119
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-down": {
+          "frames": [
+            126,
+            127,
+            128
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-right": {
+          "frames": [
+            135,
+            136,
+            137
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "portrait": {
+        "file": "characters/classmate-0-portrait.png"
+      },
+      "scale": 1
+    },
+    {
+      "id": "classmate-1",
+      "source": "ulpc",
+      "file": "characters/classmate-1.png",
+      "category": "character",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "visibleHeight": 46,
+      "body": {
+        "x": -9,
+        "y": -8,
+        "w": 18,
+        "h": 9
+      },
+      "animations": {
+        "walk-up": {
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-up": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-left": {
+          "frames": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-left": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-down": {
+          "frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-down": {
+          "frames": [
+            18
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-right": {
+          "frames": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-right": {
+          "frames": [
+            27
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle-up": {
+          "frames": [
+            36,
+            37
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-left": {
+          "frames": [
+            45,
+            46
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-down": {
+          "frames": [
+            54,
+            55
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-right": {
+          "frames": [
+            63,
+            64
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "emote-up": {
+          "frames": [
+            72,
+            73,
+            74
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-left": {
+          "frames": [
+            81,
+            82,
+            83
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-down": {
+          "frames": [
+            90,
+            91,
+            92
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-right": {
+          "frames": [
+            99,
+            100,
+            101
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "sit-up": {
+          "frames": [
+            108,
+            109,
+            110
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-left": {
+          "frames": [
+            117,
+            118,
+            119
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-down": {
+          "frames": [
+            126,
+            127,
+            128
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-right": {
+          "frames": [
+            135,
+            136,
+            137
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "portrait": {
+        "file": "characters/classmate-1-portrait.png"
+      },
+      "scale": 1
+    },
+    {
+      "id": "classmate-2",
+      "source": "ulpc",
+      "file": "characters/classmate-2.png",
+      "category": "character",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "visibleHeight": 46,
+      "body": {
+        "x": -9,
+        "y": -8,
+        "w": 18,
+        "h": 9
+      },
+      "animations": {
+        "walk-up": {
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-up": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-left": {
+          "frames": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-left": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-down": {
+          "frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-down": {
+          "frames": [
+            18
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-right": {
+          "frames": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-right": {
+          "frames": [
+            27
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle-up": {
+          "frames": [
+            36,
+            37
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-left": {
+          "frames": [
+            45,
+            46
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-down": {
+          "frames": [
+            54,
+            55
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-right": {
+          "frames": [
+            63,
+            64
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "emote-up": {
+          "frames": [
+            72,
+            73,
+            74
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-left": {
+          "frames": [
+            81,
+            82,
+            83
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-down": {
+          "frames": [
+            90,
+            91,
+            92
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-right": {
+          "frames": [
+            99,
+            100,
+            101
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "sit-up": {
+          "frames": [
+            108,
+            109,
+            110
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-left": {
+          "frames": [
+            117,
+            118,
+            119
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-down": {
+          "frames": [
+            126,
+            127,
+            128
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-right": {
+          "frames": [
+            135,
+            136,
+            137
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "portrait": {
+        "file": "characters/classmate-2-portrait.png"
+      },
+      "scale": 1
+    },
+    {
+      "id": "classmate-3",
+      "source": "ulpc",
+      "file": "characters/classmate-3.png",
+      "category": "character",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "visibleHeight": 46,
+      "body": {
+        "x": -9,
+        "y": -8,
+        "w": 18,
+        "h": 9
+      },
+      "animations": {
+        "walk-up": {
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-up": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-left": {
+          "frames": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-left": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-down": {
+          "frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-down": {
+          "frames": [
+            18
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-right": {
+          "frames": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-right": {
+          "frames": [
+            27
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle-up": {
+          "frames": [
+            36,
+            37
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-left": {
+          "frames": [
+            45,
+            46
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-down": {
+          "frames": [
+            54,
+            55
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-right": {
+          "frames": [
+            63,
+            64
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "emote-up": {
+          "frames": [
+            72,
+            73,
+            74
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-left": {
+          "frames": [
+            81,
+            82,
+            83
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-down": {
+          "frames": [
+            90,
+            91,
+            92
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-right": {
+          "frames": [
+            99,
+            100,
+            101
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "sit-up": {
+          "frames": [
+            108,
+            109,
+            110
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-left": {
+          "frames": [
+            117,
+            118,
+            119
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-down": {
+          "frames": [
+            126,
+            127,
+            128
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-right": {
+          "frames": [
+            135,
+            136,
+            137
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "portrait": {
+        "file": "characters/classmate-3-portrait.png"
+      },
+      "scale": 1
+    },
+    {
+      "id": "classmate-4",
+      "source": "ulpc",
+      "file": "characters/classmate-4.png",
+      "category": "character",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "visibleHeight": 46,
+      "body": {
+        "x": -9,
+        "y": -8,
+        "w": 18,
+        "h": 9
+      },
+      "animations": {
+        "walk-up": {
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-up": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-left": {
+          "frames": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-left": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-down": {
+          "frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-down": {
+          "frames": [
+            18
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-right": {
+          "frames": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-right": {
+          "frames": [
+            27
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle-up": {
+          "frames": [
+            36,
+            37
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-left": {
+          "frames": [
+            45,
+            46
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-down": {
+          "frames": [
+            54,
+            55
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-right": {
+          "frames": [
+            63,
+            64
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "emote-up": {
+          "frames": [
+            72,
+            73,
+            74
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-left": {
+          "frames": [
+            81,
+            82,
+            83
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-down": {
+          "frames": [
+            90,
+            91,
+            92
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-right": {
+          "frames": [
+            99,
+            100,
+            101
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "sit-up": {
+          "frames": [
+            108,
+            109,
+            110
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-left": {
+          "frames": [
+            117,
+            118,
+            119
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-down": {
+          "frames": [
+            126,
+            127,
+            128
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-right": {
+          "frames": [
+            135,
+            136,
+            137
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "portrait": {
+        "file": "characters/classmate-4-portrait.png"
+      },
+      "scale": 1
+    },
+    {
+      "id": "classmate-5",
+      "source": "ulpc",
+      "file": "characters/classmate-5.png",
+      "category": "character",
+      "frame": {
+        "width": 64,
+        "height": 64
+      },
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "visibleHeight": 46,
+      "body": {
+        "x": -9,
+        "y": -8,
+        "w": 18,
+        "h": 9
+      },
+      "animations": {
+        "walk-up": {
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-up": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-left": {
+          "frames": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-left": {
+          "frames": [
+            9
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-down": {
+          "frames": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-down": {
+          "frames": [
+            18
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-right": {
+          "frames": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "fps": 11,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-right": {
+          "frames": [
+            27
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "idle-up": {
+          "frames": [
+            36,
+            37
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-left": {
+          "frames": [
+            45,
+            46
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-down": {
+          "frames": [
+            54,
+            55
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "idle-right": {
+          "frames": [
+            63,
+            64
+          ],
+          "fps": 2,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "emote-up": {
+          "frames": [
+            72,
+            73,
+            74
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-left": {
+          "frames": [
+            81,
+            82,
+            83
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-down": {
+          "frames": [
+            90,
+            91,
+            92
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "emote-right": {
+          "frames": [
+            99,
+            100,
+            101
+          ],
+          "fps": 6,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "sit-up": {
+          "frames": [
+            108,
+            109,
+            110
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-left": {
+          "frames": [
+            117,
+            118,
+            119
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-down": {
+          "frames": [
+            126,
+            127,
+            128
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "sit-right": {
+          "frames": [
+            135,
+            136,
+            137
+          ],
+          "fps": 6,
+          "repeat": -1,
+          "yoyo": false
+        }
+      },
+      "portrait": {
+        "file": "characters/classmate-5-portrait.png"
+      },
+      "scale": 1
+    },
+    {
+      "id": "npc-becher",
+      "source": "elementa",
+      "file": "../../../assets/sprites/npc-becher.png",
+      "category": "character",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -6,
+        "y": -4,
+        "w": 12,
+        "h": 5
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 5,
+          "repeat": -1,
+          "yoyo": false
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0,
+          "yoyo": false
+        }
+      },
+      "scale": 2
+    },
+    {
+      "id": "bookshelf-a",
+      "source": "lpc-revised",
+      "file": "props/bookshelf-a.png",
+      "description": "Bibliothèque haute garnie",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 69
+      },
+      "collision": {
+        "x": 2,
+        "y": 51,
+        "w": 28,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "bookshelf-b",
+      "source": "lpc-revised",
+      "file": "props/bookshelf-b.png",
+      "description": "Bibliothèque haute garnie (variante)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 69
+      },
+      "collision": {
+        "x": 2,
+        "y": 51,
+        "w": 28,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "bookshelf-c",
+      "source": "lpc-revised",
+      "file": "props/bookshelf-c.png",
+      "description": "Bibliothèque haute garnie (variante)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 69
+      },
+      "collision": {
+        "x": 2,
+        "y": 51,
+        "w": 28,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "reading-table",
+      "source": "lpc-revised",
+      "file": "props/reading-table.png",
+      "description": "Table de lecture en bois",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 29,
+        "y": 35
+      },
+      "collision": {
+        "x": 2,
+        "y": 21,
+        "w": 54,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "armchair",
+      "source": "lpc-revised",
+      "file": "props/armchair.png",
+      "description": "Fauteuil",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 20,
+        "y": 38
+      },
+      "collision": {
+        "x": 2,
+        "y": 23,
+        "w": 36,
+        "h": 13
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "rug-vine",
+      "source": "lpc-revised",
+      "file": "props/rug-vine.png",
+      "description": "Tapis à volutes",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 80,
+        "y": 64
+      },
+      "sortOffset": 0,
+      "layer": "floor",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "rug-diamond",
+      "source": "lpc-revised",
+      "file": "props/rug-diamond.png",
+      "description": "Tapis à losanges",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 48,
+        "y": 96
+      },
+      "sortOffset": 0,
+      "layer": "floor",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "floor-lamp",
+      "source": "lpc-revised",
+      "file": "props/floor-lamp.png",
+      "description": "Lampadaire liseuse",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 17,
+        "y": 52
+      },
+      "collision": {
+        "x": 4,
+        "y": 44,
+        "w": 12,
+        "h": 6
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "light": {
+        "color": "#ffc98a",
+        "radius": 110,
+        "intensity": 0.8,
+        "offset": {
+          "x": 10,
+          "y": -44
+        },
+        "flicker": false
+      },
+      "scale": 1
+    },
+    {
+      "id": "table-lamp",
+      "source": "lpc-revised",
+      "file": "props/table-lamp.png",
+      "description": "Lampe de table",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 12,
+        "y": 31
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "light": {
+        "color": "#ffcf87",
+        "radius": 80,
+        "intensity": 0.6,
+        "offset": {
+          "x": 0,
+          "y": -20
+        },
+        "flicker": false
+      },
+      "scale": 1
+    },
+    {
+      "id": "grandfather-clock",
+      "source": "lpc-revised",
+      "file": "props/grandfather-clock.png",
+      "description": "Horloge comtoise",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 9,
+        "y": 71
+      },
+      "collision": {
+        "x": 2,
+        "y": 53,
+        "w": 14,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "sofa",
+      "source": "lpc-revised",
+      "file": "props/sofa.png",
+      "description": "Canapé (vu de dos)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 31,
+        "y": 31
+      },
+      "collision": {
+        "x": 0,
+        "y": 0,
+        "w": 62,
+        "h": 31
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "sofa-front",
+      "source": "lpc-revised",
+      "file": "props/sofa-front.png",
+      "description": "Canapé avec accoudoirs",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 31,
+        "y": 38
+      },
+      "collision": {
+        "x": 2,
+        "y": 23,
+        "w": 58,
+        "h": 13
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "planter-tree",
+      "source": "lpc-revised",
+      "file": "props/planter-tree.png",
+      "description": "Plante en pot (arbuste)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 77
+      },
+      "collision": {
+        "x": 2,
+        "y": 59,
+        "w": 28,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "planter-palm",
+      "source": "lpc-revised",
+      "file": "props/planter-palm.png",
+      "description": "Plante en pot (palmier)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 44
+      },
+      "collision": {
+        "x": 2,
+        "y": 26,
+        "w": 28,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "planter-box",
+      "source": "lpc-revised",
+      "file": "props/planter-box.png",
+      "description": "Jardinière fleurie",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 32,
+        "y": 54
+      },
+      "collision": {
+        "x": 2,
+        "y": 36,
+        "w": 60,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "water-cooler",
+      "source": "lpc-revised",
+      "file": "props/water-cooler.png",
+      "description": "Fontaine à eau",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 9,
+        "y": 53
+      },
+      "collision": {
+        "x": 2,
+        "y": 35,
+        "w": 14,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "vending-machine",
+      "source": "lpc-revised",
+      "file": "props/vending-machine.png",
+      "description": "Distributeurs",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 40,
+        "y": 64
+      },
+      "collision": {
+        "x": 2,
+        "y": 46,
+        "w": 76,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "light": {
+        "color": "#bfe6ff",
+        "radius": 70,
+        "intensity": 0.5,
+        "offset": {
+          "x": 0,
+          "y": -30
+        },
+        "flicker": false
+      },
+      "scale": 1
+    },
+    {
+      "id": "wall-sconce",
+      "source": "lpc-revised",
+      "file": "props/wall-sconce.png",
+      "description": "Applique murale double",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 32,
+        "y": 19
+      },
+      "sortOffset": 0,
+      "layer": "wall",
+      "occludes": false,
+      "light": {
+        "color": "#ffd9a0",
+        "radius": 130,
+        "intensity": 0.55,
+        "offset": {
+          "x": 0,
+          "y": -6
+        },
+        "flicker": false
+      },
+      "scale": 1
+    },
+    {
+      "id": "painting-landscape",
+      "source": "lpc-revised",
+      "file": "props/painting-landscape.png",
+      "description": "Tableau (paysage)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 41,
+        "y": 25
+      },
+      "sortOffset": 0,
+      "layer": "wall",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "painting-abstract",
+      "source": "lpc-revised",
+      "file": "props/painting-abstract.png",
+      "description": "Tableau abstrait",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 20,
+        "y": 30
+      },
+      "sortOffset": 0,
+      "layer": "wall",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "bin",
+      "source": "lpc-revised",
+      "file": "props/bin.png",
+      "description": "Corbeille",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 9,
+        "y": 28
+      },
+      "collision": {
+        "x": 2,
+        "y": 17,
+        "w": 14,
+        "h": 9
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "lab-bench",
+      "source": "lpc-revised",
+      "file": "props/lab-bench.png",
+      "description": "Paillasse",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 48,
+        "y": 46
+      },
+      "collision": {
+        "x": 2,
+        "y": 28,
+        "w": 92,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "lab-bench-sink",
+      "source": "lpc-revised",
+      "file": "props/lab-bench-sink.png",
+      "description": "Paillasse avec éviers",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 48,
+        "y": 54
+      },
+      "collision": {
+        "x": 2,
+        "y": 36,
+        "w": 92,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "glass-cabinet",
+      "source": "lpc-revised",
+      "file": "props/glass-cabinet.png",
+      "description": "Armoire vitrée",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 14,
+        "y": 56
+      },
+      "collision": {
+        "x": 2,
+        "y": 38,
+        "w": 24,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "glassware-cabinet",
+      "source": "lpc-revised",
+      "file": "props/glassware-cabinet.png",
+      "description": "Vaisselier (verrerie)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 75
+      },
+      "collision": {
+        "x": 2,
+        "y": 57,
+        "w": 28,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "workbench",
+      "source": "lpc-revised",
+      "file": "props/workbench.png",
+      "description": "Table de travail",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 32,
+        "y": 46
+      },
+      "collision": {
+        "x": 2,
+        "y": 28,
+        "w": 60,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "desk-lamp",
+      "source": "lpc-revised",
+      "file": "props/desk-lamp.png",
+      "description": "Lampe d’atelier articulée",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 9,
+        "y": 23
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "light": {
+        "color": "#eaf6ff",
+        "radius": 80,
+        "intensity": 0.9,
+        "offset": {
+          "x": 0,
+          "y": -16
+        },
+        "flicker": false
+      },
+      "scale": 1
+    },
+    {
+      "id": "laptop",
+      "source": "lpc-revised",
+      "file": "props/laptop.png",
+      "description": "Ordinateur portable allumé",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 10,
+        "y": 22
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "light": {
+        "color": "#7cc8ff",
+        "radius": 40,
+        "intensity": 0.6,
+        "offset": {
+          "x": 0,
+          "y": -12
+        },
+        "flicker": false
+      },
+      "scale": 1
+    },
+    {
+      "id": "fridge",
+      "source": "lpc-revised",
+      "file": "props/fridge.png",
+      "description": "Réfrigérateur à réactifs",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 62
+      },
+      "collision": {
+        "x": 2,
+        "y": 44,
+        "w": 28,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "copy-machine",
+      "source": "lpc-revised",
+      "file": "props/copy-machine.png",
+      "description": "Photocopieur",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 27,
+        "y": 45
+      },
+      "collision": {
+        "x": 2,
+        "y": 27,
+        "w": 49,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "office-desk",
+      "source": "lpc-revised",
+      "file": "props/office-desk.png",
+      "description": "Bureau",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 29,
+        "y": 35
+      },
+      "collision": {
+        "x": 2,
+        "y": 21,
+        "w": 54,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "office-chair",
+      "source": "lpc-revised",
+      "file": "props/office-chair.png",
+      "description": "Chaise de bureau",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 12,
+        "y": 29
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "papers",
+      "source": "lpc-revised",
+      "file": "props/papers.png",
+      "description": "Pile de copies",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 8,
+        "y": 19
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "boxes",
+      "source": "lpc-revised",
+      "file": "props/boxes.png",
+      "description": "Cartons",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 14,
+        "y": 22
+      },
+      "collision": {
+        "x": 2,
+        "y": 13,
+        "w": 24,
+        "h": 7
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "coffee-maker",
+      "source": "lpc-revised",
+      "file": "props/coffee-maker.png",
+      "description": "Machine à café",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 8,
+        "y": 29
+      },
+      "collision": {
+        "x": 2,
+        "y": 17,
+        "w": 11,
+        "h": 10
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "tree-oak",
+      "source": "lpc-revised",
+      "file": "props/tree-oak.png",
+      "description": "Chêne",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 47,
+        "y": 93
+      },
+      "collision": {
+        "x": 38,
+        "y": 98,
+        "w": 20,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "tree-oak-b",
+      "source": "lpc-revised",
+      "file": "props/tree-oak-b.png",
+      "description": "Chêne (variante)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 47,
+        "y": 100
+      },
+      "collision": {
+        "x": 38,
+        "y": 98,
+        "w": 20,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "tree-pine",
+      "source": "lpc-revised",
+      "file": "props/tree-pine.png",
+      "description": "Pin",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 43,
+        "y": 104
+      },
+      "collision": {
+        "x": 38,
+        "y": 100,
+        "w": 20,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "tree-pine-b",
+      "source": "lpc-revised",
+      "file": "props/tree-pine-b.png",
+      "description": "Pin (variante)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 43,
+        "y": 111
+      },
+      "collision": {
+        "x": 38,
+        "y": 100,
+        "w": 20,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "tree-dead",
+      "source": "lpc-revised",
+      "file": "props/tree-dead.png",
+      "description": "Arbre mort",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 45,
+        "y": 123
+      },
+      "collision": {
+        "x": 38,
+        "y": 140,
+        "w": 20,
+        "h": 12
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "bush-round",
+      "source": "lpc-revised",
+      "file": "props/bush-round.png",
+      "description": "Buisson rond",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 32
+      },
+      "collision": {
+        "x": 2,
+        "y": 19,
+        "w": 28,
+        "h": 11
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "bush-leafy",
+      "source": "lpc-revised",
+      "file": "props/bush-leafy.png",
+      "description": "Buisson feuillu",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 31
+      },
+      "collision": {
+        "x": 2,
+        "y": 19,
+        "w": 28,
+        "h": 10
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "shrub-tall",
+      "source": "lpc-revised",
+      "file": "props/shrub-tall.png",
+      "description": "Arbuste",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 15,
+        "y": 57
+      },
+      "collision": {
+        "x": 2,
+        "y": 39,
+        "w": 25,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "fern",
+      "source": "lpc-revised",
+      "file": "props/fern.png",
+      "description": "Fougère",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 28,
+        "y": 51
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "reeds",
+      "source": "lpc-revised",
+      "file": "props/reeds.png",
+      "description": "Roseaux",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 13,
+        "y": 53
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "grass-tuft",
+      "source": "lpc-revised",
+      "file": "props/grass-tuft.png",
+      "description": "Touffe d’herbes hautes",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 11,
+        "y": 32
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "lily-pad",
+      "source": "lpc-revised",
+      "file": "props/lily-pad.png",
+      "description": "Nénuphar",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 13,
+        "y": 16
+      },
+      "sortOffset": 0,
+      "layer": "floor",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "rock-grey-big",
+      "source": "lpc-revised",
+      "file": "props/rock-grey-big.png",
+      "description": "Grand rocher gris",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 32,
+        "y": 91
+      },
+      "collision": {
+        "x": 2,
+        "y": 73,
+        "w": 60,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "rock-grey",
+      "source": "lpc-revised",
+      "file": "props/rock-grey.png",
+      "description": "Rocher gris",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 25,
+        "y": 62
+      },
+      "collision": {
+        "x": 2,
+        "y": 44,
+        "w": 46,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "rock-flat",
+      "source": "lpc-revised",
+      "file": "props/rock-flat.png",
+      "description": "Rocher plat",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 29,
+        "y": 30
+      },
+      "collision": {
+        "x": 2,
+        "y": 18,
+        "w": 54,
+        "h": 10
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "rock-limestone",
+      "source": "lpc-revised",
+      "file": "props/rock-limestone.png",
+      "description": "Bloc de calcaire clair",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 25,
+        "y": 62
+      },
+      "collision": {
+        "x": 2,
+        "y": 44,
+        "w": 46,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "rock-limestone-small",
+      "source": "lpc-revised",
+      "file": "props/rock-limestone-small.png",
+      "description": "Éclats de calcaire",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 15,
+        "y": 24
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "pebbles",
+      "source": "lpc-revised",
+      "file": "props/pebbles.png",
+      "description": "Galets",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 14,
+        "y": 14
+      },
+      "sortOffset": 0,
+      "layer": "floor",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "flowers-wild",
+      "source": "lpc-revised",
+      "file": "props/flowers-wild.png",
+      "description": "Fleurs sauvages",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 20,
+        "y": 27
+      },
+      "sortOffset": 0,
+      "layer": "floor",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "mushrooms",
+      "source": "lpc-revised",
+      "file": "props/mushrooms.png",
+      "description": "Champignons",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 4,
+        "y": 18
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "lamp-post",
+      "source": "lpc-revised",
+      "file": "props/lamp-post.png",
+      "description": "Réverbère",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 9,
+        "y": 80
+      },
+      "collision": {
+        "x": 10,
+        "y": 84,
+        "w": 12,
+        "h": 8
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "light": {
+        "color": "#ffd38a",
+        "radius": 150,
+        "intensity": 0.8,
+        "offset": {
+          "x": 0,
+          "y": -80
+        },
+        "flicker": false
+      },
+      "scale": 1
+    },
+    {
+      "id": "outflow-pipe",
+      "source": "lpc-revised",
+      "file": "props/outflow-pipe.png",
+      "description": "Canalisation d’évacuation (fuite verdâtre)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 13,
+        "y": 66
+      },
+      "collision": {
+        "x": 2,
+        "y": 48,
+        "w": 22,
+        "h": 16
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "sign-board",
+      "source": "lpc-revised",
+      "file": "props/sign-board.png",
+      "description": "Panneau",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 12,
+        "y": 24
+      },
+      "collision": {
+        "x": 2,
+        "y": 14,
+        "w": 20,
+        "h": 8
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "barrel",
+      "source": "lpc-revised",
+      "file": "props/barrel.png",
+      "description": "Tonneau",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 14,
+        "y": 37
+      },
+      "collision": {
+        "x": 2,
+        "y": 22,
+        "w": 24,
+        "h": 13
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "crate",
+      "source": "lpc-revised",
+      "file": "props/crate.png",
+      "description": "Caisse",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 32
+      },
+      "collision": {
+        "x": 2,
+        "y": 19,
+        "w": 28,
+        "h": 11
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "chest",
+      "source": "lpc-revised",
+      "file": "props/chest.png",
+      "description": "Coffre",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 16,
+        "y": 32
+      },
+      "collision": {
+        "x": 2,
+        "y": 19,
+        "w": 28,
+        "h": 11
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "bucket",
+      "source": "lpc-revised",
+      "file": "props/bucket.png",
+      "description": "Seau",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 11,
+        "y": 24
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "copper-ore",
+      "source": "lpc-revised",
+      "file": "props/copper-ore.png",
+      "description": "Minerai de cuivre (malachite)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 15,
+        "y": 28
+      },
+      "collision": {
+        "x": 2,
+        "y": 17,
+        "w": 25,
+        "h": 9
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "cauldron-tank",
+      "source": "lpc-revised",
+      "file": "props/cauldron-tank.png",
+      "description": "Cuve de réaction (liquide verdâtre)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 14,
+        "y": 30
+      },
+      "collision": {
+        "x": 2,
+        "y": 18,
+        "w": 23,
+        "h": 10
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "light": {
+        "color": "#7dffb0",
+        "radius": 90,
+        "intensity": 0.7,
+        "offset": {
+          "x": 0,
+          "y": -16
+        },
+        "flicker": true
+      },
+      "scale": 1
+    },
+    {
+      "id": "smelter",
+      "source": "lpc-revised",
+      "file": "props/smelter.png",
+      "description": "Ancienne installation (four à cuve)",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 32,
+        "y": 40
+      },
+      "collision": {
+        "x": 2,
+        "y": 24,
+        "w": 60,
+        "h": 14
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": true,
+      "scale": 1
+    },
+    {
+      "id": "slime-puddle",
+      "source": "lpc-revised",
+      "file": "props/slime-puddle.png",
+      "description": "Flaque verdâtre",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 15,
+        "y": 22
+      },
+      "sortOffset": 0,
+      "layer": "floor",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "cobweb",
+      "source": "lpc-revised",
+      "file": "props/cobweb.png",
+      "description": "Toile d’araignée",
+      "category": "prop",
+      "fps": 6,
+      "anchor": {
+        "x": 12,
+        "y": 23
+      },
+      "sortOffset": 0,
+      "layer": "wall",
+      "occludes": false,
+      "scale": 1
+    },
+    {
+      "id": "door-panel",
+      "source": "lpc-revised",
+      "file": "props/door-panel.png",
+      "description": "Porte à panneaux animée (portes des objets interactifs)",
+      "category": "prop",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 80
+      },
+      "frames": [
+        {
+          "x": 40,
+          "y": 0
+        },
+        {
+          "x": 80,
+          "y": 0
+        },
+        {
+          "x": 120,
+          "y": 0
+        }
+      ],
+      "fps": 12,
+      "anchor": {
+        "x": 24,
+        "y": 76
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 1
+    }
+  ]
+}

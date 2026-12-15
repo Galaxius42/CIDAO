@@ -1,0 +1,26 @@
+[
+  {
+    "id": "atomiste-debutant",
+    "name": "Atomiste débutant·e",
+    "description": "A construit ses premiers atomes et compris le rôle des protons, neutrons et électrons.",
+    "icon": "atom"
+  },
+  {
+    "id": "lavoisier-en-herbe",
+    "name": "Lavoisier en herbe",
+    "description": "A équilibré ses premières équations de réaction et compris que les atomes se conservent.",
+    "icon": "scale"
+  },
+  {
+    "id": "chimiste-de-paillasse",
+    "name": "Chimiste de paillasse",
+    "description": "A réussi les quatre ateliers de Bécher : changements d'état, tableau périodique, tests d'ions et pH.",
+    "icon": "flask"
+  },
+  {
+    "id": "esprit-expert",
+    "name": "Esprit d'expert·e",
+    "description": "A validé une épreuve expert : réussir sous contrainte, sans se précipiter, en réfléchissant.",
+    "icon": "star"
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "armoire-reactifs",
+    "map": "academie",
+    "kind": "object",
+    "label": "Fouiller l’armoire à réactifs",
+    "text": "Rangée à côté des réactifs, une clé étiquetée « Réserve ». Tu peux maintenant ouvrir la porte de la réserve, au fond du laboratoire.",
+    "effects": [{ "type": "setFlag", "flag": "cle-reserve" }],
+    "once": true,
+    "doneText": "Il ne reste que des flacons de réactifs, bien étiquetés."
+  },
+  {
+    "id": "porte-reserve",
+    "map": "academie",
+    "kind": "door",
+    "label": "Entrer dans la réserve",
+    "when": { "type": "flag", "flag": "cle-reserve" },
+    "lockedText": "La porte de la réserve est fermée à clé. La clé est sûrement rangée dans une armoire du laboratoire.",
+    "go": { "map": "reserve", "spawn": "entree" }
+  },
+  {
+    "id": "porte-sortie-reserve",
+    "map": "reserve",
+    "kind": "door",
+    "label": "Retourner au laboratoire",
+    "go": { "map": "academie", "spawn": "retour-reserve" }
+  },
+  {
+    "id": "console-ventilation",
+    "map": "reserve",
+    "kind": "switch",
+    "label": "Allumer la ventilation",
+    "text": "La hotte se met en marche : l’air de la zone de stockage est renouvelé. La porte peut s’ouvrir.",
+    "effects": [{ "type": "setFlag", "flag": "ventilation-allumee" }],
+    "once": true,
+    "doneText": "La ventilation ronronne."
+  },
+  {
+    "id": "porte-stockage",
+    "map": "reserve",
+    "kind": "door",
+    "label": "Ouvrir la porte du stockage",
+    "when": { "type": "flag", "flag": "ventilation-allumee" },
+    "lockedText": "Consigne de sécurité : allume la ventilation (console à gauche) avant d’entrer dans la zone de stockage.",
+    "text": "La porte s’ouvre sur la zone de stockage des produits chimiques."
+  },
+  {
+    "id": "fiche-securite",
+    "map": "reserve",
+    "kind": "sign",
+    "label": "Lire la fiche de sécurité",
+    "text": "Pictogrammes de danger : la flamme signale un produit inflammable, la tête de mort un produit toxique, la corrosion un produit qui attaque la peau et les métaux, le point d’exclamation un produit irritant ou nocif.",
+    "effects": [{ "type": "giveXp", "amount": 15, "reason": "Pictogrammes de danger" }]
+  },
+  {
+    "id": "flacons",
+    "map": "reserve",
+    "kind": "object",
+    "label": "Examiner les flacons",
+    "text": "Les produits incompatibles sont rangés séparément : les acides loin des bases, les oxydants loin des produits inflammables. Chaque flacon porte son étiquette et ses pictogrammes.",
+    "effects": [{ "type": "giveXp", "amount": 20, "reason": "Stockage des produits chimiques" }],
+    "once": true,
+    "doneText": "Acides d’un côté, bases de l’autre : tout est bien rangé."
+  }
+]

@@ -1,0 +1,8 @@
+[
+  { "id": "salut", "icon": "👋", "label": "Salut !" },
+  { "id": "viens-voir", "icon": "📍", "label": "Viens voir !" },
+  { "id": "question", "icon": "❓", "label": "J'ai une question" },
+  { "id": "aide", "icon": "🆘", "label": "J'ai besoin d'aide" },
+  { "id": "bravo", "icon": "👏", "label": "Bravo !" },
+  { "id": "reussi", "icon": "✅", "label": "J'ai réussi !" }
+]

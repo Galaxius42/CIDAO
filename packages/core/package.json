@@ -1,0 +1,22 @@
+{
+  "name": "@elementa/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Schémas de contenu, règles de jeu et moteurs purs (dialogue, quêtes, XP, atome) partagés par le jeu, le studio et le serveur.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "build": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

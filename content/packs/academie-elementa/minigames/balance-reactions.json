@@ -1,0 +1,123 @@
+{
+  "id": "balance-reactions",
+  "type": "equation-balancer",
+  "version": "1.1.0",
+  "title": "Balance des réactions",
+  "intro": "Lors d'une transformation chimique, les atomes se réarrangent : aucun n'apparaît, aucun ne disparaît. Ajuste les coefficients pour qu'il y ait autant d'atomes de chaque sorte des deux côtés de la flèche.",
+  "level": "college",
+  "maxCoefficient": 6,
+  "targets": [
+    {
+      "id": "combustion-carbone",
+      "label": "Combustion du carbone",
+      "reactants": [
+        {
+          "formula": "C",
+          "name": "carbone"
+        },
+        {
+          "formula": "O2",
+          "name": "dioxygène"
+        }
+      ],
+      "products": [
+        {
+          "formula": "CO2",
+          "name": "dioxyde de carbone"
+        }
+      ],
+      "hint": "Compte les atomes de chaque côté : l'équation est peut-être déjà équilibrée !",
+      "fact": "La combustion du carbone (charbon de bois) produit du dioxyde de carbone : ce gaz trouble l'eau de chaux.",
+      "xp": 20
+    },
+    {
+      "id": "synthese-eau",
+      "label": "Formation de l'eau",
+      "reactants": [
+        {
+          "formula": "H2",
+          "name": "dihydrogène"
+        },
+        {
+          "formula": "O2",
+          "name": "dioxygène"
+        }
+      ],
+      "products": [
+        {
+          "formula": "H2O",
+          "name": "eau"
+        }
+      ],
+      "hint": "Il y a 2 atomes O à gauche : combien de molécules d'eau faut-il à droite ? Ajuste ensuite le dihydrogène.",
+      "fact": "La réaction du dihydrogène avec le dioxygène ne produit que de l'eau : elle propulsait les moteurs principaux de la navette spatiale.",
+      "xp": 30
+    },
+    {
+      "id": "combustion-methane",
+      "label": "Combustion du méthane",
+      "reactants": [
+        {
+          "formula": "CH4",
+          "name": "méthane"
+        },
+        {
+          "formula": "O2",
+          "name": "dioxygène"
+        }
+      ],
+      "products": [
+        {
+          "formula": "CO2",
+          "name": "dioxyde de carbone"
+        },
+        {
+          "formula": "H2O",
+          "name": "eau"
+        }
+      ],
+      "hint": "Équilibre d'abord le carbone, puis l'hydrogène, et termine par l'oxygène.",
+      "fact": "Le méthane est le principal constituant du gaz naturel utilisé pour cuisiner et se chauffer.",
+      "xp": 40
+    },
+    {
+      "id": "combustion-aluminium",
+      "label": "Combustion de l'aluminium",
+      "reactants": [
+        {
+          "formula": "Al",
+          "name": "aluminium"
+        },
+        {
+          "formula": "O2",
+          "name": "dioxygène"
+        }
+      ],
+      "products": [
+        {
+          "formula": "Al2O3",
+          "name": "oxyde d'aluminium"
+        }
+      ],
+      "hint": "Cherche un nombre d'atomes d'oxygène commun à O₂ et à Al₂O₃ : 6 !",
+      "fact": "La poudre d'aluminium brûle en produisant une lumière blanche très vive : on l'utilise dans les feux d'artifice.",
+      "xp": 50
+    }
+  ],
+  "completionXp": 60,
+  "expert": {
+    "shuffle": true,
+    "questions": 4,
+    "timer": {
+      "mode": "total",
+      "seconds": 180,
+      "onTimeout": "fail"
+    },
+    "attempts": 2,
+    "hints": "hidden",
+    "feedback": "deferred",
+    "passPercent": 60,
+    "xp": 50,
+    "badge": "esprit-expert"
+  }
+}

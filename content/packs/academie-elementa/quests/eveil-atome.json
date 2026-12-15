@@ -1,0 +1,40 @@
+{
+  "id": "eveil-atome",
+  "version": "1.0.0",
+  "title": "L'Éveil de l'Atome",
+  "summary": "La Pr Ionis te confie ta première mission : comprendre de quoi est fait un atome, puis en construire au laboratoire.",
+  "giver": "professeure-ionis",
+  "curriculum": [
+    "Cycle 4 — Décrire la constitution d'un atome (noyau, électrons)",
+    "Seconde — Composition du noyau : protons, neutrons, numéro atomique Z, nombre de masse A",
+    "Seconde — Répartition des électrons en couches (K, L, M)"
+  ],
+  "objectives": [
+    {
+      "id": "reviser-bibliotheque",
+      "description": "Retrouver Léo à la bibliothèque (aile ouest) pour réviser la structure de l'atome.",
+      "hint": "La bibliothèque se trouve à gauche du grand hall.",
+      "marker": { "npc": "leo" }
+    },
+    {
+      "id": "rejoindre-labo",
+      "description": "Rejoindre Bécher au laboratoire (aile est).",
+      "hint": "Le laboratoire est à droite du grand hall, près des paillasses.",
+      "trigger": { "kind": "talk", "npc": "becher" },
+      "marker": { "npc": "becher" }
+    },
+    {
+      "id": "construire-atomes",
+      "description": "Construire les atomes demandés sur le banc atomique.",
+      "hint": "Parle à Bécher pour (re)lancer le banc atomique.",
+      "trigger": { "kind": "minigame", "minigame": "atomes-fondamentaux" },
+      "marker": { "npc": "becher" }
+    },
+    {
+      "id": "rapport-ionis",
+      "description": "Faire ton rapport à la Pr Ionis dans son bureau (nord du hall).",
+      "marker": { "npc": "professeure-ionis" }
+    }
+  ],
+  "rewards": { "xp": 150, "badge": "atomiste-debutant" }
+}

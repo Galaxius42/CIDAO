@@ -1,0 +1,169 @@
+{
+  "id": "dr-kelvin",
+  "version": "1.0.0",
+  "title": "Dr Kelvin — Épreuves expertes",
+  "entries": [
+    {
+      "when": {
+        "type": "any",
+        "conditions": [
+          {
+            "type": "minigameCompleted",
+            "minigame": "atomes-fondamentaux"
+          },
+          {
+            "type": "minigameCompleted",
+            "minigame": "balance-reactions"
+          },
+          {
+            "type": "minigameCompleted",
+            "minigame": "etats-matiere"
+          },
+          {
+            "type": "minigameCompleted",
+            "minigame": "tableau-periodique"
+          },
+          {
+            "type": "minigameCompleted",
+            "minigame": "tests-ions"
+          },
+          {
+            "type": "minigameCompleted",
+            "minigame": "echelle-ph"
+          }
+        ]
+      },
+      "node": "accueil"
+    },
+    {
+      "node": "pas-encore"
+    }
+  ],
+  "nodes": {
+    "pas-encore": {
+      "speaker": "Dr Kelvin",
+      "text": "Bonjour ! Je prépare les épreuves expertes de l'académie. Réussis d'abord un atelier — le banc atomique de Bécher, par exemple — puis reviens me voir : je t'en proposerai une version plus exigeante.",
+      "mood": "happy",
+      "effects": [],
+      "next": null,
+      "choices": []
+    },
+    "accueil": {
+      "speaker": "Dr Kelvin",
+      "text": "Te revoilà ! Comprendre une fois, c'est bien ; savoir refaire, seul·e et sans filet, c'est mieux. Chaque atelier que tu as réussi existe en version expert : questions tirées au hasard, essais comptés, parfois un chronomètre. Laquelle veux-tu tenter ?",
+      "mood": "neutral",
+      "effects": [],
+      "next": null,
+      "choices": [
+        {
+          "text": "Épreuve expert : Banc atomique — Atomes fondamentaux",
+          "next": null,
+          "when": {
+            "type": "minigameCompleted",
+            "minigame": "atomes-fondamentaux"
+          },
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "atomes-fondamentaux",
+              "expert": true
+            }
+          ]
+        },
+        {
+          "text": "Épreuve expert : Balance des réactions",
+          "next": null,
+          "when": {
+            "type": "minigameCompleted",
+            "minigame": "balance-reactions"
+          },
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "balance-reactions",
+              "expert": true
+            }
+          ]
+        },
+        {
+          "text": "Épreuve expert : Thermostat des états",
+          "next": null,
+          "when": {
+            "type": "minigameCompleted",
+            "minigame": "etats-matiere"
+          },
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "etats-matiere",
+              "expert": true
+            }
+          ]
+        },
+        {
+          "text": "Épreuve expert : Le grand tableau",
+          "next": null,
+          "when": {
+            "type": "minigameCompleted",
+            "minigame": "tableau-periodique"
+          },
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "tableau-periodique",
+              "expert": true
+            }
+          ]
+        },
+        {
+          "text": "Épreuve expert : Les flacons sans étiquette",
+          "next": null,
+          "when": {
+            "type": "minigameCompleted",
+            "minigame": "tests-ions"
+          },
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "tests-ions",
+              "expert": true
+            }
+          ]
+        },
+        {
+          "text": "Épreuve expert : Le nuancier du pH",
+          "next": null,
+          "when": {
+            "type": "minigameCompleted",
+            "minigame": "echelle-ph"
+          },
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "echelle-ph",
+              "expert": true
+            }
+          ]
+        },
+        {
+          "text": "Comment marche le score ?",
+          "next": "regles",
+          "effects": []
+        },
+        {
+          "text": "Plus tard.",
+          "next": null,
+          "effects": []
+        }
+      ]
+    },
+    "regles": {
+      "speaker": "Dr Kelvin",
+      "text": "Chaque question rapporte des points si tu réussis du premier coup ; un essai de plus ou un indice en coûtent, et répondre vite peut rapporter un bonus. Les explications arrivent une fois la question terminée : prends le temps de réfléchir avant de valider. Ton record est conservé, tu peux réessayer autant que tu veux.",
+      "mood": "thinking",
+      "effects": [],
+      "next": "accueil",
+      "choices": []
+    }
+  }
+}

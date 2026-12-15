@@ -1,0 +1,37 @@
+{
+  "name": "@elementa/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API ELEMENTA : contenu pédagogique versionné, sauvegardes, données enseignant (Fastify + Prisma/PostgreSQL).",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "prisma generate && tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate deploy",
+    "prisma:migrate:dev": "prisma migrate dev",
+    "db:seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@elementa/core": "workspace:*",
+    "@fastify/cors": "11.4.3",
+    "@fastify/websocket": "11.3.8",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "fastify": "5.12.9",
+    "pg": "8.23.1",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/pg": "8.23.1",
+    "@types/ws": "8.18.2",
+    "prisma": "7.10.1",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

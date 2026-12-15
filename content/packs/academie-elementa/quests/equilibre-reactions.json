@@ -1,0 +1,37 @@
+{
+  "id": "equilibre-reactions",
+  "version": "1.0.0",
+  "title": "Rien ne se perd",
+  "summary": "La Pr Ionis te fait découvrir la loi de Lavoisier : lors d'une transformation chimique, les atomes se conservent. À toi de le vérifier sur la balance des réactions.",
+  "giver": "professeure-ionis",
+  "curriculum": [
+    "Cycle 4 — Interpréter une transformation chimique comme une redistribution des atomes",
+    "Cycle 4 — Utiliser une équation de réaction chimique fournie pour décrire une transformation chimique observée",
+    "Cycle 4 — Conservation de la masse lors d'une transformation chimique"
+  ],
+  "objectives": [
+    {
+      "id": "equilibrer-equations",
+      "description": "Équilibrer les équations de réaction sur la balance de Bécher (laboratoire).",
+      "hint": "Bécher t'attend dans l'aile est, près des paillasses.",
+      "trigger": {
+        "kind": "minigame",
+        "minigame": "balance-reactions"
+      },
+      "marker": {
+        "npc": "becher"
+      }
+    },
+    {
+      "id": "rapport-lavoisier",
+      "description": "Expliquer à la Pr Ionis ce qui se conserve lors d'une transformation chimique.",
+      "marker": {
+        "npc": "professeure-ionis"
+      }
+    }
+  ],
+  "rewards": {
+    "xp": 120,
+    "badge": "lavoisier-en-herbe"
+  }
+}

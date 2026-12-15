@@ -1,0 +1,397 @@
+{
+  "id": "professeure-ionis",
+  "version": "1.2.0",
+  "title": "Pr Ionis — Mission d'accueil",
+  "entries": [
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "ateliers-becher",
+        "status": "completed"
+      },
+      "node": "ateliers-fin"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "ateliers-becher",
+        "status": "active"
+      },
+      "node": "ateliers-rappel"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "equilibre-reactions",
+        "status": "completed"
+      },
+      "node": "apres-quete"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "equilibre-reactions",
+        "objective": "rapport-lavoisier"
+      },
+      "node": "rapport-reactions"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "equilibre-reactions",
+        "status": "active"
+      },
+      "node": "rappel-reactions"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "eveil-atome",
+        "status": "completed"
+      },
+      "node": "lavoisier"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "eveil-atome",
+        "objective": "rapport-ionis"
+      },
+      "node": "rapport"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "eveil-atome",
+        "objective": "reviser-bibliotheque"
+      },
+      "node": "rappel-biblio"
+    },
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "eveil-atome",
+        "status": "active"
+      },
+      "node": "rappel-labo"
+    },
+    {
+      "node": "accueil"
+    }
+  ],
+  "nodes": {
+    "accueil": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Bienvenue à l'Académie Elementa ! Ici, chaque élève apprend à percer les secrets de la matière. Tout ce qui t'entoure — l'air, l'eau, toi-même — est fait d'atomes.",
+      "next": "accueil-2",
+      "editor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "accueil-2": {
+      "speaker": "Pr Ionis",
+      "text": "Avant de te confier les clés du laboratoire, j'ai besoin de savoir si tu es prêt·e à relever ta première mission.",
+      "choices": [
+        {
+          "text": "Je suis prêt·e !",
+          "next": "mission"
+        },
+        {
+          "text": "Euh… c'est quoi, exactement, un atome ?",
+          "next": "explication"
+        }
+      ],
+      "editor": {
+        "x": 0,
+        "y": 240
+      }
+    },
+    "explication": {
+      "speaker": "Pr Ionis",
+      "mood": "thinking",
+      "text": "Excellente question ! Un atome est la plus petite brique d'un élément chimique. Il est si petit qu'il en faudrait des millions alignés pour couvrir l'épaisseur d'un cheveu.",
+      "next": "mission",
+      "editor": {
+        "x": 352,
+        "y": 240
+      }
+    },
+    "mission": {
+      "speaker": "Pr Ionis",
+      "text": "Voici ta mission : « L'Éveil de l'Atome ». Commence par retrouver Léo à la bibliothèque, dans l'aile ouest. Il t'expliquera comment un atome est construit.",
+      "effects": [
+        {
+          "type": "startQuest",
+          "quest": "eveil-atome"
+        }
+      ],
+      "next": "mission-2",
+      "editor": {
+        "x": 0,
+        "y": 480
+      }
+    },
+    "mission-2": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Ensuite, rends-toi au laboratoire : Bécher, notre robot assistant, t'attend avec le banc atomique. Reviens me voir quand tu auras réussi !",
+      "next": null,
+      "editor": {
+        "x": 0,
+        "y": 720
+      }
+    },
+    "rappel-biblio": {
+      "speaker": "Pr Ionis",
+      "text": "Léo t'attend à la bibliothèque, à gauche du grand hall. Les livres d'abord, les expériences ensuite !",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 0
+      }
+    },
+    "rappel-labo": {
+      "speaker": "Pr Ionis",
+      "text": "Le laboratoire est dans l'aile est. Bécher a préparé le banc atomique pour toi. Bonne chance !",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 240
+      }
+    },
+    "rapport": {
+      "speaker": "Pr Ionis",
+      "mood": "surprised",
+      "text": "Bécher m'a transmis tes résultats : impressionnant ! Une dernière vérification. D'après toi, qu'est-ce qui détermine l'identité d'un élément chimique ?",
+      "choices": [
+        {
+          "text": "Le nombre de protons dans le noyau (Z).",
+          "next": "rapport-bon"
+        },
+        {
+          "text": "Le nombre de neutrons.",
+          "next": "rapport-faux"
+        },
+        {
+          "text": "Le nombre d'électrons.",
+          "next": "rapport-faux"
+        }
+      ],
+      "editor": {
+        "x": 704,
+        "y": 480
+      }
+    },
+    "rapport-faux": {
+      "speaker": "Pr Ionis",
+      "mood": "thinking",
+      "text": "Pas tout à fait. Les neutrons changent l'isotope, les électrons changent la charge (on obtient alors un ion)… mais l'élément, lui, reste le même. Réfléchis encore.",
+      "next": "rapport",
+      "editor": {
+        "x": 1056,
+        "y": 480
+      }
+    },
+    "rapport-bon": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Exactement ! Le numéro atomique Z, c'est la carte d'identité de l'élément. Tu as bien mérité ton premier badge d'atomiste.",
+      "effects": [
+        {
+          "type": "completeObjective",
+          "quest": "eveil-atome",
+          "objective": "rapport-ionis"
+        }
+      ],
+      "next": "rapport-fin",
+      "editor": {
+        "x": 704,
+        "y": 720
+      }
+    },
+    "rapport-fin": {
+      "speaker": "Pr Ionis",
+      "text": "La suite de ta formation t'attend : molécules, réactions, transformations… Mais pour aujourd'hui, profite de l'académie !",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 960
+      }
+    },
+    "apres-quete": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Tu maîtrises désormais les atomes et les réactions chimiques : bravo ! Mais un·e chimiste se forme aussi à la paillasse. Bécher a installé quatre nouveaux ateliers au laboratoire.",
+      "next": null,
+      "choices": [
+        {
+          "text": "Je veux les essayer !",
+          "next": "ateliers-mission",
+          "effects": []
+        },
+        {
+          "text": "Quels ateliers ?",
+          "next": "ateliers-liste",
+          "effects": []
+        }
+      ],
+      "effects": [],
+      "editor": {
+        "x": 1408,
+        "y": 1440
+      }
+    },
+    "lavoisier": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Tu as bien progressé depuis ton arrivée ! Au XVIIIᵉ siècle, le chimiste Antoine Lavoisier a résumé une grande loi : « Rien ne se perd, rien ne se crée, tout se transforme. » Prêt·e pour ta deuxième mission ?",
+      "choices": [
+        {
+          "text": "Je suis prêt·e !",
+          "next": "lavoisier-mission"
+        },
+        {
+          "text": "Que veut dire cette phrase ?",
+          "next": "lavoisier-explication"
+        }
+      ],
+      "editor": {
+        "x": 1408,
+        "y": 0
+      }
+    },
+    "lavoisier-explication": {
+      "speaker": "Pr Ionis",
+      "mood": "thinking",
+      "text": "Lors d'une transformation chimique, les molécules des réactifs se cassent et leurs atomes se réarrangent pour former de nouvelles molécules : les produits. Aucun atome n'apparaît, aucun ne disparaît : la masse totale se conserve.",
+      "next": "lavoisier-mission",
+      "editor": {
+        "x": 1760,
+        "y": 0
+      }
+    },
+    "lavoisier-mission": {
+      "speaker": "Pr Ionis",
+      "text": "Voici ta mission : « Rien ne se perd ». Bécher a installé une balance des réactions au laboratoire. Équilibre les équations qu'il te proposera, puis reviens m'expliquer ce que tu as compris.",
+      "effects": [
+        {
+          "type": "startQuest",
+          "quest": "equilibre-reactions"
+        }
+      ],
+      "editor": {
+        "x": 1408,
+        "y": 240
+      }
+    },
+    "rappel-reactions": {
+      "speaker": "Pr Ionis",
+      "text": "La balance des réactions t'attend au laboratoire, auprès de Bécher. Compte bien les atomes de chaque côté de la flèche !",
+      "editor": {
+        "x": 1408,
+        "y": 480
+      }
+    },
+    "rapport-reactions": {
+      "speaker": "Pr Ionis",
+      "text": "Bécher me dit que ta balance est restée parfaitement droite ! Alors, lors d'une transformation chimique, qu'est-ce qui se conserve ?",
+      "choices": [
+        {
+          "text": "Les atomes : ils se réarrangent, mais il y en a autant de chaque sorte.",
+          "next": "rapport-reactions-bon"
+        },
+        {
+          "text": "Les molécules : on retrouve les mêmes à la fin.",
+          "next": "rapport-reactions-faux"
+        },
+        {
+          "text": "Rien : la matière disparaît quand elle brûle.",
+          "next": "rapport-reactions-faux"
+        }
+      ],
+      "editor": {
+        "x": 1408,
+        "y": 720
+      }
+    },
+    "rapport-reactions-faux": {
+      "speaker": "Pr Ionis",
+      "mood": "thinking",
+      "text": "Pas tout à fait. Les molécules changent : c'est justement ce qui définit une transformation chimique ! Et la matière ne disparaît pas : quand une bougie brûle, ses atomes partent dans les gaz produits. Réfléchis encore.",
+      "next": "rapport-reactions",
+      "editor": {
+        "x": 1760,
+        "y": 720
+      }
+    },
+    "rapport-reactions-bon": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Parfaitement ! Les atomes se conservent, donc la masse aussi : c'est pour cela qu'on équilibre les équations de réaction. Lavoisier serait fier de toi.",
+      "effects": [
+        {
+          "type": "completeObjective",
+          "quest": "equilibre-reactions",
+          "objective": "rapport-lavoisier"
+        }
+      ],
+      "editor": {
+        "x": 1408,
+        "y": 960
+      }
+    },
+    "ateliers-liste": {
+      "speaker": "Pr Ionis",
+      "mood": "thinking",
+      "text": "Un thermostat pour faire changer la matière d'état, le grand tableau périodique, des flacons dont il faut identifier les ions, et le papier pH pour reconnaître acides et bases.",
+      "next": "ateliers-mission",
+      "effects": [],
+      "choices": [],
+      "editor": {
+        "x": 1760,
+        "y": 1440
+      }
+    },
+    "ateliers-mission": {
+      "speaker": "Pr Ionis",
+      "text": "Voici ta mission : « Les ateliers de Bécher ». Fais-les dans l'ordre, Bécher te guidera. Reviens me voir quand tu auras tout réussi !",
+      "effects": [
+        {
+          "type": "startQuest",
+          "quest": "ateliers-becher"
+        }
+      ],
+      "next": null,
+      "choices": [],
+      "editor": {
+        "x": 1408,
+        "y": 1680
+      }
+    },
+    "ateliers-rappel": {
+      "speaker": "Pr Ionis",
+      "text": "Les ateliers t'attendent au laboratoire, auprès de Bécher. Observe bien avant de conclure : c'est la démarche scientifique !",
+      "next": null,
+      "effects": [],
+      "choices": [],
+      "editor": {
+        "x": 1408,
+        "y": 1920
+      }
+    },
+    "ateliers-fin": {
+      "speaker": "Pr Ionis",
+      "mood": "happy",
+      "text": "Quatre ateliers réussis : tu es devenu·e un·e vrai·e chimiste de paillasse ! D'autres missions arriveront bientôt à l'académie.",
+      "next": null,
+      "effects": [],
+      "choices": [],
+      "editor": {
+        "x": 1408,
+        "y": 2160
+      }
+    }
+  }
+}

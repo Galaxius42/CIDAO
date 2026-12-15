@@ -1,24 +1,26 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
 node_modules
 dist
 dist-ssr
+coverage
 *.local
-
-# Editor directories and files
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.idea
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+test-results
+playwright-report
+apps/server/data/saves/*.json
+apps/server/src/generated
+
+# Ressources graphiques tierces
+# - sources clonées par les outils (LPC…) : régénérables
+.cache/
+# - archives déposées pour import (packs achetés ou téléchargés) : jamais publiées
+assets-inbox/*
+!assets-inbox/README.md
+# - packs commerciaux importés : licence non redistribuable, restent sur le poste
+content/art/vendor-*/

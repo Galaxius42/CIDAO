@@ -1,0 +1,1095 @@
+{
+  "id": "classic",
+  "title": "ELEMENTA classique (art généré, 16 px)",
+  "version": "1.0.0",
+  "tileSize": 16,
+  "maps": {},
+  "sources": [
+    {
+      "id": "elementa",
+      "title": "ELEMENTA — art généré par tools/art",
+      "authors": [
+        "Équipe ELEMENTA"
+      ],
+      "licenses": [
+        "project-original"
+      ],
+      "notes": "Repli historique : conservé jusqu’à validation de la nouvelle direction artistique."
+    },
+    {
+      "id": "lpc-revised",
+      "title": "LPC Revised (Eliza Wyatt et contributeurs)",
+      "authors": [
+        "Eliza Wyatt (DeathsDarling)",
+        "Lanea Zimmerman (Sharm)",
+        "Stephen Challener (Redshrike)",
+        "BlueCarrot16",
+        "BenCreating",
+        "Durrani",
+        "YuriNikolai",
+        "Craftpix.net 2D Game Assets",
+        "Salvador Oblea Jr. (joblea)"
+      ],
+      "licenses": [
+        "OGA-BY-3.0"
+      ],
+      "urls": [
+        "https://github.com/justgook/LPC-rework",
+        "https://opengameart.org/users/deaths-darling"
+      ],
+      "credits": "../lpc/CREDITS-lpc-revised.md",
+      "notes": "Porte animée des objets interactifs, partagée avec le pack lpc (affichée à l’échelle 1/2)."
+    }
+  ],
+  "assets": [
+    {
+      "id": "player",
+      "category": "character",
+      "source": "elementa",
+      "file": "../../../assets/sprites/player.png",
+      "normalMap": "../../../assets/sprites/player_n.png",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -5,
+        "y": -6.5,
+        "w": 10,
+        "h": 6
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "npc-ionis",
+      "category": "character",
+      "source": "elementa",
+      "file": "../../../assets/sprites/npc-ionis.png",
+      "normalMap": "../../../assets/sprites/npc-ionis_n.png",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -5,
+        "y": -6.5,
+        "w": 10,
+        "h": 6
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "npc-leo",
+      "category": "character",
+      "source": "elementa",
+      "file": "../../../assets/sprites/npc-leo.png",
+      "normalMap": "../../../assets/sprites/npc-leo_n.png",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -5,
+        "y": -6.5,
+        "w": 10,
+        "h": 6
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "npc-becher",
+      "category": "character",
+      "source": "elementa",
+      "file": "../../../assets/sprites/npc-becher.png",
+      "normalMap": "../../../assets/sprites/npc-becher_n.png",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -5,
+        "y": -6.5,
+        "w": 10,
+        "h": 6
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 5,
+          "repeat": -1
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 5,
+          "repeat": -1
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 5,
+          "repeat": -1
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 5,
+          "repeat": -1
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "classmate-0",
+      "category": "character",
+      "source": "elementa",
+      "file": "../../../assets/sprites/classmate-0.png",
+      "normalMap": "../../../assets/sprites/classmate-0_n.png",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -5,
+        "y": -6.5,
+        "w": 10,
+        "h": 6
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "classmate-1",
+      "category": "character",
+      "source": "elementa",
+      "file": "../../../assets/sprites/classmate-1.png",
+      "normalMap": "../../../assets/sprites/classmate-1_n.png",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -5,
+        "y": -6.5,
+        "w": 10,
+        "h": 6
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "classmate-2",
+      "category": "character",
+      "source": "elementa",
+      "file": "../../../assets/sprites/classmate-2.png",
+      "normalMap": "../../../assets/sprites/classmate-2_n.png",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -5,
+        "y": -6.5,
+        "w": 10,
+        "h": 6
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "classmate-3",
+      "category": "character",
+      "source": "elementa",
+      "file": "../../../assets/sprites/classmate-3.png",
+      "normalMap": "../../../assets/sprites/classmate-3_n.png",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -5,
+        "y": -6.5,
+        "w": 10,
+        "h": 6
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "classmate-4",
+      "category": "character",
+      "source": "elementa",
+      "file": "../../../assets/sprites/classmate-4.png",
+      "normalMap": "../../../assets/sprites/classmate-4_n.png",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -5,
+        "y": -6.5,
+        "w": 10,
+        "h": 6
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "classmate-5",
+      "category": "character",
+      "source": "elementa",
+      "file": "../../../assets/sprites/classmate-5.png",
+      "normalMap": "../../../assets/sprites/classmate-5_n.png",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -5,
+        "y": -6.5,
+        "w": 10,
+        "h": 6
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0
+        }
+      }
+    },
+    {
+      "id": "npc-kelvin",
+      "category": "character",
+      "source": "elementa",
+      "file": "../../../assets/sprites/classmate-2.png",
+      "normalMap": "../../../assets/sprites/classmate-2_n.png",
+      "frame": {
+        "width": 16,
+        "height": 24
+      },
+      "anchor": {
+        "x": 8,
+        "y": 22.5
+      },
+      "visibleHeight": 22,
+      "body": {
+        "x": -5,
+        "y": -6.5,
+        "w": 10,
+        "h": 6
+      },
+      "animations": {
+        "walk-down": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-down": {
+          "frames": [
+            0
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-left": {
+          "frames": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-left": {
+          "frames": [
+            4
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-right": {
+          "frames": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-right": {
+          "frames": [
+            8
+          ],
+          "fps": 1,
+          "repeat": 0
+        },
+        "walk-up": {
+          "frames": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "fps": 8,
+          "repeat": -1
+        },
+        "stand-up": {
+          "frames": [
+            12
+          ],
+          "fps": 1,
+          "repeat": 0
+        }
+      },
+      "description": "Dr Kelvin (repli : feuille historique classmate-2)"
+    },
+    {
+      "id": "door-panel",
+      "source": "lpc-revised",
+      "file": "../lpc/props/door-panel.png",
+      "description": "Porte à panneaux animée (portes des objets interactifs)",
+      "category": "prop",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 80
+      },
+      "frames": [
+        {
+          "x": 40,
+          "y": 0
+        },
+        {
+          "x": 80,
+          "y": 0
+        },
+        {
+          "x": 120,
+          "y": 0
+        }
+      ],
+      "fps": 12,
+      "anchor": {
+        "x": 24,
+        "y": 76
+      },
+      "sortOffset": 0,
+      "layer": "object",
+      "occludes": false,
+      "scale": 0.5
+    }
+  ]
+}

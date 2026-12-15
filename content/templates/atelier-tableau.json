@@ -1,0 +1,42 @@
+{
+  "id": "atelier-tableau",
+  "kind": "minigame",
+  "title": "Grand tableau (tableau périodique)",
+  "description": "Mini-jeu où l'élève range des éléments dans le tableau périodique à partir de la structure de leur atome. Choisissez ensuite les éléments dans l'éditeur.",
+  "fields": [
+    {
+      "key": "titre",
+      "label": "Titre",
+      "default": "Grand tableau — Nouvel exercice"
+    },
+    {
+      "key": "consigne",
+      "label": "Consigne",
+      "default": "Range chaque élément : couches occupées = ligne, électrons externes = colonne."
+    }
+  ],
+  "data": {
+    "title": "{{titre}}",
+    "intro": "{{consigne}}",
+    "level": "college",
+    "type": "periodic-table",
+    "showConfiguration": true,
+    "landmarks": [
+      "H",
+      "He"
+    ],
+    "targets": [
+      {
+        "symbol": "Be",
+        "hint": "Le béryllium a 2 électrons sur sa couche externe.",
+        "xp": 15
+      },
+      {
+        "symbol": "F",
+        "hint": "Il manque un électron au fluor pour compléter sa couche externe.",
+        "xp": 15
+      }
+    ],
+    "completionXp": 30
+  }
+}

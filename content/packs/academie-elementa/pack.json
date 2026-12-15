@@ -1,0 +1,54 @@
+{
+  "id": "academie-elementa",
+  "version": "1.6.0",
+  "title": "L'Académie Elementa — L'Éveil de l'Atome",
+  "description": "Pack d'introduction : découverte de l'académie, de la structure de l'atome (protons, neutrons, électrons, couches électroniques) et de la conservation des atomes lors d'une transformation chimique, puis ateliers sur les changements d'état, le tableau périodique, les tests d'ions et le pH. Épreuves expertes rejouables auprès du Dr Kelvin.",
+  "level": "college",
+  "author": "Équipe ELEMENTA",
+  "start": {
+    "map": "academie",
+    "spawn": "player-start"
+  },
+  "maps": [
+    {
+      "id": "academie",
+      "title": "Académie Elementa",
+      "file": "maps/academie.tmj",
+      "tileset": "tilesets/academie.png",
+      "tilesetNormal": "tilesets/academie_n.png",
+      "tilesetName": "academie"
+    },
+    {
+      "id": "reserve",
+      "title": "Réserve de chimie",
+      "file": "maps/reserve.tmj",
+      "tileset": "tilesets/academie.png",
+      "tilesetNormal": "tilesets/academie_n.png",
+      "tilesetName": "academie"
+    }
+  ],
+  "npcs": "npcs.json",
+  "badges": "badges.json",
+  "emotes": "emotes.json",
+  "interactables": "interactables.json",
+  "dialogues": [
+    "dialogues/professeure-ionis.json",
+    "dialogues/leo.json",
+    "dialogues/becher.json",
+    "dialogues/dr-kelvin.json"
+  ],
+  "quests": [
+    "quests/eveil-atome.json",
+    "quests/equilibre-reactions.json",
+    "quests/ateliers-becher.json"
+  ],
+  "minigames": [
+    "minigames/atomes-fondamentaux.json",
+    "minigames/balance-reactions.json",
+    "minigames/etats-matiere.json",
+    "minigames/tableau-periodique.json",
+    "minigames/tests-ions.json",
+    "minigames/echelle-ph.json"
+  ],
+  "mainQuest": "eveil-atome"
+}

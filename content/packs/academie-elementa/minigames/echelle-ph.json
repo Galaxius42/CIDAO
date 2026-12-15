@@ -1,0 +1,72 @@
+{
+  "id": "echelle-ph",
+  "type": "ph-scale",
+  "version": "1.1.0",
+  "title": "Le nuancier du pH",
+  "intro": "Trempe le papier pH dans chaque solution, compare sa couleur à l'échelle de teintes pour lire le pH, puis indique si la solution est acide, neutre ou basique.",
+  "level": "college",
+  "tolerance": 1,
+  "targets": [
+    {
+      "id": "jus-citron",
+      "solution": "Jus de citron",
+      "ph": 2,
+      "question": "nature",
+      "hint": "Le papier vire au rouge : on est du côté des petites valeurs de pH.",
+      "fact": "L'acide citrique donne son goût acidulé au citron.",
+      "xp": 15
+    },
+    {
+      "id": "eau-pure",
+      "solution": "Eau distillée",
+      "ph": 7,
+      "question": "nature",
+      "hint": "Ni acide, ni basique…",
+      "fact": "L'eau pure a un pH de 7 à 25 °C : c'est la référence de la neutralité.",
+      "xp": 15
+    },
+    {
+      "id": "eau-savonneuse",
+      "solution": "Eau savonneuse",
+      "ph": 10,
+      "question": "nature",
+      "hint": "Le papier vire au bleu : le pH est supérieur à 7.",
+      "fact": "Le savon est légèrement basique : il est fabriqué avec de la soude ou de la potasse.",
+      "xp": 20
+    },
+    {
+      "id": "vinaigre",
+      "solution": "Vinaigre blanc",
+      "ph": 3,
+      "question": "dilution",
+      "hint": "Diluer, c'est ajouter de l'eau, dont le pH vaut 7.",
+      "fact": "Le vinaigre contient de l'acide acétique ; dilué, il reste acide mais moins agressif.",
+      "xp": 25
+    },
+    {
+      "id": "deboucheur",
+      "solution": "Déboucheur liquide",
+      "ph": 13,
+      "question": "dilution",
+      "hint": "Plus on dilue une solution basique, plus son pH descend vers 7.",
+      "fact": "Le déboucheur est très basique et corrosif : lunettes et gants obligatoires !",
+      "xp": 25
+    }
+  ],
+  "completionXp": 50,
+  "expert": {
+    "shuffle": true,
+    "questions": 5,
+    "timer": {
+      "mode": "per-question",
+      "seconds": 45,
+      "onTimeout": "fail"
+    },
+    "attempts": 2,
+    "hints": "penalty",
+    "feedback": "deferred",
+    "passPercent": 60,
+    "xp": 40,
+    "badge": "esprit-expert"
+  }
+}

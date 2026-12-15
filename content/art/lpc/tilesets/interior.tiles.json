@@ -1,0 +1,308 @@
+{
+  "tileWidth": 32,
+  "tileHeight": 32,
+  "columns": 8,
+  "count": 75,
+  "tiles": {
+    "empty": {
+      "index": 0,
+      "collides": false
+    },
+    "floor-hall-0": {
+      "index": 1,
+      "collides": false
+    },
+    "floor-hall-1": {
+      "index": 2,
+      "collides": false
+    },
+    "floor-hall-2": {
+      "index": 3,
+      "collides": false
+    },
+    "floor-hall-3": {
+      "index": 4,
+      "collides": false
+    },
+    "floor-library-0": {
+      "index": 5,
+      "collides": false
+    },
+    "floor-library-1": {
+      "index": 6,
+      "collides": false
+    },
+    "floor-library-2": {
+      "index": 7,
+      "collides": false
+    },
+    "floor-lab-0": {
+      "index": 8,
+      "collides": false
+    },
+    "floor-corridor-0": {
+      "index": 9,
+      "collides": false
+    },
+    "wall-hall-l0": {
+      "index": 10,
+      "collides": true
+    },
+    "wall-hall-l1": {
+      "index": 11,
+      "collides": true
+    },
+    "wall-hall-l2": {
+      "index": 12,
+      "collides": true
+    },
+    "wall-hall-m0": {
+      "index": 13,
+      "collides": true
+    },
+    "wall-hall-m1": {
+      "index": 14,
+      "collides": true
+    },
+    "wall-hall-m2": {
+      "index": 15,
+      "collides": true
+    },
+    "wall-hall-r0": {
+      "index": 16,
+      "collides": true
+    },
+    "wall-hall-r1": {
+      "index": 17,
+      "collides": true
+    },
+    "wall-hall-r2": {
+      "index": 18,
+      "collides": true
+    },
+    "wall-library-l0": {
+      "index": 19,
+      "collides": true
+    },
+    "wall-library-l1": {
+      "index": 20,
+      "collides": true
+    },
+    "wall-library-l2": {
+      "index": 21,
+      "collides": true
+    },
+    "wall-library-m0": {
+      "index": 22,
+      "collides": true
+    },
+    "wall-library-m1": {
+      "index": 23,
+      "collides": true
+    },
+    "wall-library-m2": {
+      "index": 24,
+      "collides": true
+    },
+    "wall-library-r0": {
+      "index": 25,
+      "collides": true
+    },
+    "wall-library-r1": {
+      "index": 26,
+      "collides": true
+    },
+    "wall-library-r2": {
+      "index": 27,
+      "collides": true
+    },
+    "wall-lab-l0": {
+      "index": 28,
+      "collides": true
+    },
+    "wall-lab-l1": {
+      "index": 29,
+      "collides": true
+    },
+    "wall-lab-l2": {
+      "index": 30,
+      "collides": true
+    },
+    "wall-lab-m0": {
+      "index": 31,
+      "collides": true
+    },
+    "wall-lab-m1": {
+      "index": 32,
+      "collides": true
+    },
+    "wall-lab-m2": {
+      "index": 33,
+      "collides": true
+    },
+    "wall-lab-r0": {
+      "index": 34,
+      "collides": true
+    },
+    "wall-lab-r1": {
+      "index": 35,
+      "collides": true
+    },
+    "wall-lab-r2": {
+      "index": 36,
+      "collides": true
+    },
+    "wall-corridor-l0": {
+      "index": 37,
+      "collides": true
+    },
+    "wall-corridor-l1": {
+      "index": 38,
+      "collides": true
+    },
+    "wall-corridor-l2": {
+      "index": 39,
+      "collides": true
+    },
+    "wall-corridor-m0": {
+      "index": 40,
+      "collides": true
+    },
+    "wall-corridor-m1": {
+      "index": 41,
+      "collides": true
+    },
+    "wall-corridor-m2": {
+      "index": 42,
+      "collides": true
+    },
+    "wall-corridor-r0": {
+      "index": 43,
+      "collides": true
+    },
+    "wall-corridor-r1": {
+      "index": 44,
+      "collides": true
+    },
+    "wall-corridor-r2": {
+      "index": 45,
+      "collides": true
+    },
+    "wainscot-dark-l": {
+      "index": 46,
+      "collides": true
+    },
+    "wainscot-dark-m": {
+      "index": 47,
+      "collides": true
+    },
+    "wainscot-dark-r": {
+      "index": 48,
+      "collides": true
+    },
+    "wainscot-white-l": {
+      "index": 49,
+      "collides": true
+    },
+    "wainscot-white-m": {
+      "index": 50,
+      "collides": true
+    },
+    "wainscot-white-r": {
+      "index": 51,
+      "collides": true
+    },
+    "window-0": {
+      "index": 52,
+      "collides": true
+    },
+    "window-1": {
+      "index": 53,
+      "collides": true
+    },
+    "window-2": {
+      "index": 54,
+      "collides": true
+    },
+    "top-tl": {
+      "index": 55,
+      "collides": true
+    },
+    "top-t": {
+      "index": 56,
+      "collides": true
+    },
+    "top-tr": {
+      "index": 57,
+      "collides": true
+    },
+    "top-l": {
+      "index": 58,
+      "collides": true
+    },
+    "top-c": {
+      "index": 59,
+      "collides": true
+    },
+    "top-r": {
+      "index": 60,
+      "collides": true
+    },
+    "top-bl": {
+      "index": 61,
+      "collides": true
+    },
+    "top-b": {
+      "index": 62,
+      "collides": true
+    },
+    "top-br": {
+      "index": 63,
+      "collides": true
+    },
+    "top-vt": {
+      "index": 64,
+      "collides": true
+    },
+    "top-vm": {
+      "index": 65,
+      "collides": true
+    },
+    "top-vb": {
+      "index": 66,
+      "collides": true
+    },
+    "top-hl": {
+      "index": 67,
+      "collides": true
+    },
+    "top-hm": {
+      "index": 68,
+      "collides": true
+    },
+    "top-hr": {
+      "index": 69,
+      "collides": true
+    },
+    "top-o": {
+      "index": 70,
+      "collides": true
+    },
+    "shadow-top": {
+      "index": 71,
+      "collides": false
+    },
+    "shadow-left": {
+      "index": 72,
+      "collides": false
+    },
+    "shadow-right": {
+      "index": 73,
+      "collides": false
+    },
+    "shadow-corner": {
+      "index": 74,
+      "collides": false
+    }
+  }
+}

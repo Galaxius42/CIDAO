@@ -1,0 +1,77 @@
+{
+  "id": "etats-matiere",
+  "type": "state-changes",
+  "version": "1.1.0",
+  "title": "Thermostat des états",
+  "intro": "Chauffe ou refroidis l'échantillon jusqu'à l'état demandé, en observant ses particules. Nomme ensuite le ou les changements d'état que tu as provoqués.",
+  "level": "college",
+  "minTemperature": -220,
+  "maxTemperature": 150,
+  "step": 10,
+  "targets": [
+    {
+      "id": "glace-fond",
+      "substance": "l'eau",
+      "melting": 0,
+      "boiling": 100,
+      "start": -20,
+      "goal": "liquide",
+      "color": "#7dd3fc",
+      "hint": "La glace fond à 0 °C. Au-dessus, l'eau est liquide… jusqu'à son ébullition à 100 °C.",
+      "fact": "Pendant la fusion de la glace, la température reste à 0 °C : c'est le palier de changement d'état.",
+      "xp": 20
+    },
+    {
+      "id": "eau-bout",
+      "substance": "l'eau",
+      "melting": 0,
+      "boiling": 100,
+      "start": 20,
+      "goal": "gaz",
+      "color": "#7dd3fc",
+      "hint": "Il faut dépasser la température d'ébullition de l'eau.",
+      "fact": "La vapeur d'eau est invisible ! Le « nuage » au-dessus d'une casserole est fait de fines gouttelettes d'eau liquide.",
+      "xp": 25
+    },
+    {
+      "id": "ethanol-gele",
+      "substance": "l'éthanol",
+      "melting": -114,
+      "boiling": 78,
+      "start": 20,
+      "goal": "solide",
+      "color": "#fca5a5",
+      "hint": "L'éthanol se solidifie à −114 °C : il faut refroidir beaucoup (utilise le bouton −50).",
+      "fact": "L'éthanol reste liquide par grand froid : on l'utilise dans les thermomètres à alcool.",
+      "xp": 30
+    },
+    {
+      "id": "diazote-liquide",
+      "substance": "le diazote",
+      "melting": -210,
+      "boiling": -196,
+      "start": 20,
+      "goal": "liquide",
+      "color": "#c4b5fd",
+      "hint": "Le diazote n'est liquide qu'entre −210 °C et −196 °C : vise juste !",
+      "fact": "L'air est composé à 78 % de diazote. Liquide, il sert à conserver des échantillons biologiques à très basse température.",
+      "xp": 35
+    }
+  ],
+  "completionXp": 50,
+  "expert": {
+    "shuffle": true,
+    "questions": 4,
+    "timer": {
+      "mode": "per-question",
+      "seconds": 60,
+      "onTimeout": "measure"
+    },
+    "attempts": 2,
+    "hints": "penalty",
+    "feedback": "deferred",
+    "passPercent": 60,
+    "xp": 40,
+    "badge": "esprit-expert"
+  }
+}

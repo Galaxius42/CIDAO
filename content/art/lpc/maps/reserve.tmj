@@ -1,0 +1,4066 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.11.2",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "width": 16,
+ "height": 16,
+ "tilewidth": 32,
+ "tileheight": 32,
+ "infinite": false,
+ "backgroundcolor": "#101b23",
+ "nextlayerid": 71,
+ "nextobjectid": 71,
+ "properties": [
+  {
+   "name": "artPack",
+   "value": "lpc",
+   "type": "string"
+  },
+  {
+   "name": "description",
+   "value": "Réserve de chimie : entrée, console de ventilation, zone de stockage fermée par une porte",
+   "type": "string"
+  }
+ ],
+ "layers": [
+  {
+   "id": 51,
+   "name": "Sol",
+   "type": "group",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "layers": [
+    {
+     "id": 49,
+     "name": "Ground",
+     "type": "tilelayer",
+     "width": 16,
+     "height": 16,
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "data": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      0,
+      0,
+      0,
+      0,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      0,
+      0,
+      0,
+      0,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": 50,
+     "name": "Ground Details",
+     "type": "tilelayer",
+     "width": 16,
+     "height": 16,
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "data": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "name": "Murs",
+   "type": "group",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "layers": [
+    {
+     "id": 52,
+     "name": "Wall Base",
+     "type": "tilelayer",
+     "width": 16,
+     "height": 16,
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "data": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      29,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      35,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      30,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      33,
+      36,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      31,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      34,
+      37,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      38,
+      41,
+      41,
+      41,
+      44,
+      0,
+      38,
+      41,
+      41,
+      41,
+      41,
+      44,
+      0,
+      0,
+      0,
+      0,
+      39,
+      42,
+      42,
+      42,
+      45,
+      0,
+      39,
+      42,
+      42,
+      42,
+      42,
+      45,
+      0,
+      0,
+      0,
+      0,
+      40,
+      43,
+      43,
+      43,
+      46,
+      0,
+      40,
+      43,
+      43,
+      43,
+      43,
+      46,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": 53,
+     "name": "Wall Details",
+     "type": "tilelayer",
+     "width": 16,
+     "height": 16,
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "data": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": 54,
+     "name": "Static Shadows",
+     "type": "tilelayer",
+     "width": 16,
+     "height": 16,
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "data": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      75,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      73,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      74,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      73,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      75,
+      72,
+      72,
+      72,
+      72,
+      0,
+      72,
+      72,
+      72,
+      72,
+      72,
+      72,
+      0,
+      0,
+      0,
+      0,
+      73,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      74,
+      0,
+      0,
+      0,
+      0,
+      73,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      74,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "name": "Scène",
+   "type": "group",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "layers": [
+    {
+     "id": 56,
+     "name": "Furniture",
+     "type": "objectgroup",
+     "draworder": "topdown",
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "objects": [
+      {
+       "id": 1,
+       "name": "glassware-cabinet",
+       "type": "",
+       "gid": 100,
+       "x": 96,
+       "y": 189,
+       "width": 32,
+       "height": 75,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 2,
+       "name": "glassware-cabinet",
+       "type": "",
+       "gid": 100,
+       "x": 128,
+       "y": 189,
+       "width": 32,
+       "height": 75,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 3,
+       "name": "glassware-cabinet",
+       "type": "",
+       "gid": 100,
+       "x": 160,
+       "y": 189,
+       "width": 32,
+       "height": 75,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 4,
+       "name": "glass-cabinet",
+       "type": "",
+       "gid": 99,
+       "x": 290,
+       "y": 189,
+       "width": 28,
+       "height": 56,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 5,
+       "name": "glass-cabinet",
+       "type": "",
+       "gid": 99,
+       "x": 322,
+       "y": 189,
+       "width": 28,
+       "height": 56,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 6,
+       "name": "fridge",
+       "type": "",
+       "gid": 104,
+       "x": 368,
+       "y": 192,
+       "width": 32,
+       "height": 62,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 7,
+       "name": "workbench",
+       "type": "",
+       "gid": 101,
+       "x": 70,
+       "y": 442,
+       "width": 64,
+       "height": 46,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 8,
+       "name": "reading-table",
+       "type": "",
+       "gid": 79,
+       "x": 160,
+       "y": 442,
+       "width": 58,
+       "height": 35,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 9,
+       "name": "planter-palm",
+       "type": "",
+       "gid": 89,
+       "x": 410,
+       "y": 445,
+       "width": 32,
+       "height": 44,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 10,
+       "name": "boxes",
+       "type": "",
+       "gid": 109,
+       "x": 408,
+       "y": 381,
+       "width": 28,
+       "height": 22,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 11,
+       "name": "wall-sconce",
+       "type": "",
+       "gid": 93,
+       "x": 112,
+       "y": 298,
+       "width": 64,
+       "height": 19,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 12,
+       "name": "painting-abstract",
+       "type": "",
+       "gid": 95,
+       "x": 285,
+       "y": 294,
+       "width": 39,
+       "height": 30,
+       "rotation": 0,
+       "visible": true
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "name": "Objects",
+     "type": "objectgroup",
+     "draworder": "topdown",
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "objects": [
+      {
+       "id": 13,
+       "name": "laptop",
+       "type": "",
+       "gid": 103,
+       "x": 90,
+       "y": 416,
+       "width": 19,
+       "height": 22,
+       "rotation": 0,
+       "visible": true,
+       "properties": [
+        {
+         "name": "sortOffset",
+         "value": 24,
+         "type": "int"
+        }
+       ]
+      },
+      {
+       "id": 14,
+       "name": "papers",
+       "type": "",
+       "gid": 108,
+       "x": 188,
+       "y": 419,
+       "width": 15,
+       "height": 19,
+       "rotation": 0,
+       "visible": true,
+       "properties": [
+        {
+         "name": "sortOffset",
+         "value": 24,
+         "type": "int"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 58,
+     "name": "Entities",
+     "type": "objectgroup",
+     "draworder": "topdown",
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "objects": [
+      {
+       "id": 38,
+       "name": "entree",
+       "type": "",
+       "x": 368,
+       "y": 393.6,
+       "width": 0,
+       "height": 0,
+       "point": true,
+       "rotation": 0,
+       "visible": true,
+       "properties": [
+        {
+         "name": "facing",
+         "value": "down",
+         "type": "string"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 62,
+   "name": "Dessus",
+   "type": "group",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "layers": [
+    {
+     "id": 60,
+     "name": "Foreground",
+     "type": "tilelayer",
+     "width": 16,
+     "height": 16,
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "data": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": 61,
+     "name": "Ceiling",
+     "type": "tilelayer",
+     "width": 16,
+     "height": 16,
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "data": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      56,
+      57,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      57,
+      58,
+      0,
+      0,
+      59,
+      61,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      59,
+      61,
+      0,
+      0,
+      59,
+      61,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      59,
+      61,
+      0,
+      0,
+      59,
+      61,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      59,
+      61,
+      0,
+      0,
+      59,
+      61,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      59,
+      61,
+      0,
+      0,
+      59,
+      61,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      59,
+      61,
+      0,
+      0,
+      59,
+      63,
+      69,
+      69,
+      69,
+      70,
+      0,
+      68,
+      69,
+      69,
+      69,
+      69,
+      63,
+      61,
+      0,
+      0,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      66,
+      0,
+      0,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      66,
+      0,
+      0,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      66,
+      0,
+      0,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      66,
+      0,
+      0,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      66,
+      0,
+      0,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      66,
+      0,
+      0,
+      62,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      69,
+      64,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "name": "Logique",
+   "type": "group",
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "layers": [
+    {
+     "id": 63,
+     "name": "Lighting",
+     "type": "objectgroup",
+     "draworder": "topdown",
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "objects": [
+      {
+       "id": 39,
+       "name": "plafonnier-stockage",
+       "type": "",
+       "x": 240,
+       "y": 192,
+       "width": 0,
+       "height": 0,
+       "point": true,
+       "rotation": 0,
+       "visible": true,
+       "properties": [
+        {
+         "name": "color",
+         "value": "#eef8ff",
+         "type": "color"
+        },
+        {
+         "name": "radius",
+         "value": 170,
+         "type": "int"
+        },
+        {
+         "name": "intensity",
+         "value": 0.35,
+         "type": "float"
+        }
+       ]
+      },
+      {
+       "id": 40,
+       "name": "plafonnier-entree",
+       "type": "",
+       "x": 240,
+       "y": 400,
+       "width": 0,
+       "height": 0,
+       "point": true,
+       "rotation": 0,
+       "visible": true,
+       "properties": [
+        {
+         "name": "color",
+         "value": "#ffe9c8",
+         "type": "color"
+        },
+        {
+         "name": "radius",
+         "value": 190,
+         "type": "int"
+        },
+        {
+         "name": "intensity",
+         "value": 0.35,
+         "type": "float"
+        }
+       ]
+      },
+      {
+       "id": 41,
+       "name": "ecran-console",
+       "type": "",
+       "x": 99.2,
+       "y": 403.2,
+       "width": 0,
+       "height": 0,
+       "point": true,
+       "rotation": 0,
+       "visible": true,
+       "properties": [
+        {
+         "name": "color",
+         "value": "#7cc8ff",
+         "type": "color"
+        },
+        {
+         "name": "radius",
+         "value": 60,
+         "type": "int"
+        },
+        {
+         "name": "intensity",
+         "value": 0.6,
+         "type": "float"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 64,
+     "name": "Effects",
+     "type": "objectgroup",
+     "draworder": "topdown",
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "objects": []
+    },
+    {
+     "id": 65,
+     "name": "Collisions",
+     "type": "objectgroup",
+     "draworder": "topdown",
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": false,
+     "objects": [
+      {
+       "id": 15,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 32,
+       "width": 448,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 16,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 64,
+       "width": 448,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 17,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 96,
+       "width": 448,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 18,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 128,
+       "width": 448,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 19,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 160,
+       "width": 64,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 20,
+       "name": "mur",
+       "type": "wall",
+       "x": 416,
+       "y": 160,
+       "width": 64,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 21,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 192,
+       "width": 64,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 22,
+       "name": "mur",
+       "type": "wall",
+       "x": 416,
+       "y": 192,
+       "width": 64,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 23,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 224,
+       "width": 192,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 24,
+       "name": "mur",
+       "type": "wall",
+       "x": 256,
+       "y": 224,
+       "width": 224,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 25,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 256,
+       "width": 192,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 26,
+       "name": "mur",
+       "type": "wall",
+       "x": 256,
+       "y": 256,
+       "width": 224,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 27,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 288,
+       "width": 192,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 28,
+       "name": "mur",
+       "type": "wall",
+       "x": 256,
+       "y": 288,
+       "width": 224,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 29,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 320,
+       "width": 192,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 30,
+       "name": "mur",
+       "type": "wall",
+       "x": 256,
+       "y": 320,
+       "width": 224,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 31,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 352,
+       "width": 32,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 32,
+       "name": "mur",
+       "type": "wall",
+       "x": 448,
+       "y": 352,
+       "width": 32,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 33,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 384,
+       "width": 32,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 34,
+       "name": "mur",
+       "type": "wall",
+       "x": 448,
+       "y": 384,
+       "width": 32,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 35,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 416,
+       "width": 32,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 36,
+       "name": "mur",
+       "type": "wall",
+       "x": 448,
+       "y": 416,
+       "width": 32,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 37,
+       "name": "mur",
+       "type": "wall",
+       "x": 32,
+       "y": 448,
+       "width": 448,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      }
+     ]
+    },
+    {
+     "id": 66,
+     "name": "Interactions",
+     "type": "objectgroup",
+     "draworder": "topdown",
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "objects": [
+      {
+       "id": 42,
+       "name": "porte-sortie-reserve",
+       "type": "",
+       "x": 352,
+       "y": 320,
+       "width": 32,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 43,
+       "name": "porte-stockage",
+       "type": "",
+       "x": 224,
+       "y": 320,
+       "width": 32,
+       "height": 32,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 44,
+       "name": "console-ventilation",
+       "type": "",
+       "x": 64,
+       "y": 384,
+       "width": 64,
+       "height": 64,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 45,
+       "name": "fiche-securite",
+       "type": "",
+       "x": 160,
+       "y": 403.2,
+       "width": 64,
+       "height": 38.4,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 46,
+       "name": "flacons",
+       "type": "",
+       "x": 96,
+       "y": 147.2,
+       "width": 96,
+       "height": 44.8,
+       "rotation": 0,
+       "visible": true
+      }
+     ]
+    },
+    {
+     "id": 67,
+     "name": "Navigation",
+     "type": "objectgroup",
+     "draworder": "topdown",
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "objects": []
+    },
+    {
+     "id": 68,
+     "name": "Audio Zones",
+     "type": "objectgroup",
+     "draworder": "topdown",
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "objects": [
+      {
+       "id": 48,
+       "name": "ambiance-reserve",
+       "type": "",
+       "x": 64,
+       "y": 64,
+       "width": 384,
+       "height": 384,
+       "rotation": 0,
+       "visible": true,
+       "properties": [
+        {
+         "name": "ambience",
+         "value": "lab",
+         "type": "string"
+        },
+        {
+         "name": "volume",
+         "value": 0.5,
+         "type": "float"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": 69,
+     "name": "Zones",
+     "type": "objectgroup",
+     "draworder": "topdown",
+     "x": 0,
+     "y": 0,
+     "opacity": 1,
+     "visible": true,
+     "objects": [
+      {
+       "id": 47,
+       "name": "reserve",
+       "type": "",
+       "x": 64,
+       "y": 64,
+       "width": 384,
+       "height": 384,
+       "rotation": 0,
+       "visible": true,
+       "properties": [
+        {
+         "name": "title",
+         "value": "Réserve de chimie",
+         "type": "string"
+        },
+        {
+         "name": "ambient",
+         "value": "#8f9aa8",
+         "type": "color"
+        },
+        {
+         "name": "grade-tint",
+         "value": "#eef4ff",
+         "type": "color"
+        },
+        {
+         "name": "grade-saturation",
+         "value": 0,
+         "type": "int"
+        },
+        {
+         "name": "grade-brightness",
+         "value": 1,
+         "type": "int"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "name": "interior",
+   "image": "../tilesets/interior.png",
+   "imagewidth": 256,
+   "imageheight": 320,
+   "tilewidth": 32,
+   "tileheight": 32,
+   "tilecount": 75,
+   "columns": 8,
+   "margin": 0,
+   "spacing": 0,
+   "tiles": [
+    {
+     "id": 10,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 43,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 44,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 45,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 46,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 47,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 48,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 49,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 51,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 52,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 53,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 54,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 55,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 56,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 58,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 59,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 60,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 61,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 62,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 63,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 64,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 65,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 66,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 67,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 68,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 69,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    },
+    {
+     "id": 70,
+     "properties": [
+      {
+       "name": "collides",
+       "value": true,
+       "type": "bool"
+      }
+     ]
+    }
+   ],
+   "wangsets": [
+    {
+     "name": "Murs",
+     "type": "edge",
+     "tile": 59,
+     "colors": [
+      {
+       "name": "Mur",
+       "color": "#d9ba78",
+       "tile": 59,
+       "probability": 1
+      }
+     ],
+     "wangtiles": [
+      {
+       "tileid": 55,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 56,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 57,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 58,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 59,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 60,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 61,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 62,
+       "wangid": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 63,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 64,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 65,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 66,
+       "wangid": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 67,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "tileid": 68,
+       "wangid": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 69,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+       ]
+      },
+      {
+       "tileid": 70,
+       "wangid": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "firstgid": 76,
+   "name": "props",
+   "tilewidth": 160,
+   "tileheight": 96,
+   "tilecount": 35,
+   "columns": 0,
+   "margin": 0,
+   "spacing": 0,
+   "grid": {
+    "orientation": "orthogonal",
+    "width": 1,
+    "height": 1
+   },
+   "tiles": [
+    {
+     "id": 0,
+     "image": "../props/bookshelf-a.png",
+     "imagewidth": 32,
+     "imageheight": 69,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "bookshelf-a",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "image": "../props/bookshelf-b.png",
+     "imagewidth": 32,
+     "imageheight": 69,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "bookshelf-b",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "image": "../props/bookshelf-c.png",
+     "imagewidth": 32,
+     "imageheight": 69,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "bookshelf-c",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "image": "../props/reading-table.png",
+     "imagewidth": 58,
+     "imageheight": 35,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "reading-table",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "image": "../props/armchair.png",
+     "imagewidth": 40,
+     "imageheight": 38,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "armchair",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "image": "../props/rug-vine.png",
+     "imagewidth": 160,
+     "imageheight": 64,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "rug-vine",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "image": "../props/rug-diamond.png",
+     "imagewidth": 96,
+     "imageheight": 96,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "rug-diamond",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "image": "../props/floor-lamp.png",
+     "imagewidth": 33,
+     "imageheight": 52,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "floor-lamp",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "image": "../props/table-lamp.png",
+     "imagewidth": 24,
+     "imageheight": 31,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "table-lamp",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "image": "../props/grandfather-clock.png",
+     "imagewidth": 18,
+     "imageheight": 71,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "grandfather-clock",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "image": "../props/sofa.png",
+     "imagewidth": 62,
+     "imageheight": 31,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "sofa",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "image": "../props/sofa-front.png",
+     "imagewidth": 62,
+     "imageheight": 38,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "sofa-front",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "image": "../props/planter-tree.png",
+     "imagewidth": 32,
+     "imageheight": 77,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "planter-tree",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "image": "../props/planter-palm.png",
+     "imagewidth": 32,
+     "imageheight": 44,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "planter-palm",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "image": "../props/planter-box.png",
+     "imagewidth": 64,
+     "imageheight": 54,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "planter-box",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "image": "../props/water-cooler.png",
+     "imagewidth": 18,
+     "imageheight": 53,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "water-cooler",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "image": "../props/vending-machine.png",
+     "imagewidth": 80,
+     "imageheight": 64,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "vending-machine",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "image": "../props/wall-sconce.png",
+     "imagewidth": 64,
+     "imageheight": 19,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "wall-sconce",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "image": "../props/painting-landscape.png",
+     "imagewidth": 81,
+     "imageheight": 25,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "painting-landscape",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "image": "../props/painting-abstract.png",
+     "imagewidth": 39,
+     "imageheight": 30,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "painting-abstract",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "image": "../props/bin.png",
+     "imagewidth": 18,
+     "imageheight": 28,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "bin",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "image": "../props/lab-bench.png",
+     "imagewidth": 96,
+     "imageheight": 46,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "lab-bench",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "image": "../props/lab-bench-sink.png",
+     "imagewidth": 96,
+     "imageheight": 54,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "lab-bench-sink",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "image": "../props/glass-cabinet.png",
+     "imagewidth": 28,
+     "imageheight": 56,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "glass-cabinet",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "image": "../props/glassware-cabinet.png",
+     "imagewidth": 32,
+     "imageheight": 75,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "glassware-cabinet",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "image": "../props/workbench.png",
+     "imagewidth": 64,
+     "imageheight": 46,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "workbench",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 26,
+     "image": "../props/desk-lamp.png",
+     "imagewidth": 17,
+     "imageheight": 23,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "desk-lamp",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "image": "../props/laptop.png",
+     "imagewidth": 19,
+     "imageheight": 22,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "laptop",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "image": "../props/fridge.png",
+     "imagewidth": 32,
+     "imageheight": 62,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "fridge",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "image": "../props/copy-machine.png",
+     "imagewidth": 53,
+     "imageheight": 45,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "copy-machine",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "image": "../props/office-desk.png",
+     "imagewidth": 58,
+     "imageheight": 35,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "office-desk",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 31,
+     "image": "../props/office-chair.png",
+     "imagewidth": 24,
+     "imageheight": 29,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "office-chair",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 32,
+     "image": "../props/papers.png",
+     "imagewidth": 15,
+     "imageheight": 19,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "papers",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 33,
+     "image": "../props/boxes.png",
+     "imagewidth": 28,
+     "imageheight": 22,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "boxes",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 34,
+     "image": "../props/coffee-maker.png",
+     "imagewidth": 15,
+     "imageheight": 29,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "coffee-maker",
+       "type": "string"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

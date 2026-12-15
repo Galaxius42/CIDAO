@@ -1,39 +1,42 @@
 {
-  "name": "guide-touristique",
+  "name": "elementa",
+  "version": "0.1.0",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
-  "homepage": "https://Galaxius42.github.io/CIDAO",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist -b gh-pages --repo=https://github.com/Galaxius42/CIDAO.git --dotfiles"
-
+  "description": "ELEMENTA — plateforme RPG 2D éducative pour l'enseignement de la chimie (collège / lycée)",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
   },
-  "dependencies": {
-    "framer-motion": "^12.10.0",
-    "lucide-react": "^0.507.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "react-icons": "^5.5.0",
-    "react-router-dom": "^7.5.3"
+  "scripts": {
+    "dev": "concurrently -n server,game,studio -c blue,green,magenta \"pnpm --filter @elementa/server dev\" \"pnpm --filter @elementa/game dev\" \"pnpm --filter @elementa/studio dev\"",
+    "dev:share": "concurrently -n server,game,studio -c blue,green,magenta \"pnpm --filter @elementa/server dev\" \"pnpm --filter @elementa/game dev --host\" \"pnpm --filter @elementa/studio dev\"",
+    "dev:game": "pnpm --filter @elementa/game dev",
+    "dev:studio": "pnpm --filter @elementa/studio dev",
+    "dev:server": "pnpm --filter @elementa/server dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "playwright test --trace off",
+    "content:validate": "tsx tools/validate-content.ts",
+    "art:generate": "tsx tools/art/generate-all.ts",
+    "map:generate": "tsx tools/map/generate-academy.ts",
+    "art:lpc": "tsx tools/assets/lpc-characters.ts && tsx tools/assets/lpc-environment.ts",
+    "map:benchmark": "tsx tools/map/generate-benchmark.ts",
+    "map:adventure": "tsx tools/map/generate-adventure.ts",
+    "assets:import": "tsx tools/assets/import.ts",
+    "art:guides": "tsx tools/art/character-guides.ts"
   },
   "devDependencies": {
-    "@eslint/js": "^9.25.0",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "@vitejs/plugin-react": "^4.4.1",
-    "autoprefixer": "^10.4.21",
-    "eslint": "^9.25.0",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.19",
-    "gh-pages": "^6.3.0",
-    "globals": "^16.0.0",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^3.4.1",
-    "vite": "^6.3.5"
+    "@elementa/core": "workspace:*",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8",
+    "@types/pngjs": "6.0.5",
+    "concurrently": "10.1.0",
+    "pngjs": "7.0.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
   }
 }

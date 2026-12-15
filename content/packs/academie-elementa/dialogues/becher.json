@@ -1,0 +1,377 @@
+{
+  "id": "becher",
+  "version": "1.2.0",
+  "title": "Bécher — Banc atomique",
+  "entries": [
+    {
+      "when": {
+        "type": "questStatus",
+        "quest": "eveil-atome",
+        "status": "inactive"
+      },
+      "node": "avant"
+    },
+    {
+      "when": {
+        "type": "all",
+        "conditions": [
+          {
+            "type": "objectiveCurrent",
+            "quest": "eveil-atome",
+            "objective": "construire-atomes"
+          },
+          {
+            "type": "not",
+            "condition": {
+              "type": "flag",
+              "flag": "becher-rencontre"
+            }
+          }
+        ]
+      },
+      "node": "presentation"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "eveil-atome",
+        "objective": "construire-atomes"
+      },
+      "node": "banc"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "eveil-atome",
+        "objective": "reviser-bibliotheque"
+      },
+      "node": "trop-tot"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "equilibre-reactions",
+        "objective": "equilibrer-equations"
+      },
+      "node": "balance"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "ateliers-becher",
+        "objective": "atelier-etats"
+      },
+      "node": "atelier-etats"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "ateliers-becher",
+        "objective": "atelier-tableau"
+      },
+      "node": "atelier-tableau"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "ateliers-becher",
+        "objective": "atelier-ions"
+      },
+      "node": "atelier-ions"
+    },
+    {
+      "when": {
+        "type": "objectiveCurrent",
+        "quest": "ateliers-becher",
+        "objective": "atelier-ph"
+      },
+      "node": "atelier-ph"
+    },
+    {
+      "node": "entrainement"
+    }
+  ],
+  "nodes": {
+    "avant": {
+      "speaker": "Bécher",
+      "text": "BIP. Accès au banc atomique réservé aux élèves en mission. Veuillez consulter la Pr Ionis. BIP.",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 0
+      }
+    },
+    "trop-tot": {
+      "speaker": "Bécher",
+      "mood": "thinking",
+      "text": "BIP. Analyse : révisions non terminées. Protocole recommandé : bibliothèque, puis laboratoire. Léo vous attend dans l'aile ouest.",
+      "next": null,
+      "editor": {
+        "x": 704,
+        "y": 240
+      }
+    },
+    "presentation": {
+      "speaker": "Bécher",
+      "mood": "happy",
+      "text": "BIP BIP ! Nouvelle élève détectée. Je suis Bécher, unité d'assistance de laboratoire, modèle 2-B. Le banc atomique est calibré pour vous.",
+      "effects": [
+        {
+          "type": "setFlag",
+          "flag": "becher-rencontre"
+        }
+      ],
+      "next": "banc",
+      "editor": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "banc": {
+      "speaker": "Bécher",
+      "text": "Protocole : reproduire trois atomes — hélium, carbone, oxygène. Ajoutez protons, neutrons et électrons, puis validez. Lancer le banc ?",
+      "choices": [
+        {
+          "text": "Lancer le banc atomique",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "atomes-fondamentaux"
+            }
+          ]
+        },
+        {
+          "text": "Pas tout de suite",
+          "next": "plus-tard"
+        }
+      ],
+      "editor": {
+        "x": 0,
+        "y": 240
+      }
+    },
+    "plus-tard": {
+      "speaker": "Bécher",
+      "text": "Compris. Le banc reste sous tension. BIP.",
+      "next": null,
+      "editor": {
+        "x": 352,
+        "y": 240
+      }
+    },
+    "entrainement": {
+      "speaker": "Bécher",
+      "mood": "happy",
+      "text": "Mission accomplie ! Quel atelier souhaitez-vous relancer ?",
+      "choices": [
+        {
+          "text": "Relancer le banc atomique",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "atomes-fondamentaux"
+            }
+          ]
+        },
+        {
+          "text": "Relancer la balance des réactions",
+          "next": null,
+          "when": {
+            "type": "questStatus",
+            "quest": "equilibre-reactions",
+            "status": "completed"
+          },
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "balance-reactions"
+            }
+          ]
+        },
+        {
+          "text": "Le thermostat des états",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "etats-matiere"
+            }
+          ]
+        },
+        {
+          "text": "Le grand tableau",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "tableau-periodique"
+            }
+          ]
+        },
+        {
+          "text": "Les tests d'ions",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "tests-ions"
+            }
+          ]
+        },
+        {
+          "text": "Le nuancier du pH",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "echelle-ph"
+            }
+          ]
+        },
+        {
+          "text": "Non merci",
+          "next": null
+        }
+      ],
+      "editor": {
+        "x": 704,
+        "y": 480
+      }
+    },
+    "balance": {
+      "speaker": "Bécher",
+      "mood": "happy",
+      "text": "BIP ! Nouvelle installation : la balance des réactions. Placez les bons coefficients devant chaque formule : quand il y a autant d'atomes de chaque sorte des deux côtés, la balance s'équilibre. Lancer la balance ?",
+      "choices": [
+        {
+          "text": "Lancer la balance des réactions",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "balance-reactions"
+            }
+          ]
+        },
+        {
+          "text": "Pas tout de suite",
+          "next": "plus-tard"
+        }
+      ],
+      "editor": {
+        "x": 1056,
+        "y": 0
+      }
+    },
+    "atelier-etats": {
+      "speaker": "Bécher",
+      "text": "BIP ! Atelier 1 : le thermostat des états. Chauffez ou refroidissez l'échantillon et observez ses particules : serrées, elles forment un solide ; mobiles, un liquide ; dispersées, un gaz.",
+      "next": null,
+      "effects": [],
+      "choices": [
+        {
+          "text": "Lancer le thermostat",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "etats-matiere"
+            }
+          ]
+        },
+        {
+          "text": "Pas tout de suite",
+          "next": "plus-tard",
+          "effects": []
+        }
+      ],
+      "editor": {
+        "x": 1408,
+        "y": 0
+      }
+    },
+    "atelier-tableau": {
+      "speaker": "Bécher",
+      "text": "Atelier 2 : le grand tableau. Chaque élément a sa case : comptez les couches de son atome pour la ligne, les électrons externes pour la colonne. BIP.",
+      "next": null,
+      "effects": [],
+      "choices": [
+        {
+          "text": "Ouvrir le grand tableau",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "tableau-periodique"
+            }
+          ]
+        },
+        {
+          "text": "Pas tout de suite",
+          "next": "plus-tard",
+          "effects": []
+        }
+      ],
+      "editor": {
+        "x": 1408,
+        "y": 240
+      }
+    },
+    "atelier-ions": {
+      "speaker": "Bécher",
+      "text": "Alerte étiquettes ! Quatre flacons ont perdu la leur. Atelier 3 : versez des réactifs sur des échantillons et identifiez les ions grâce aux précipités.",
+      "next": null,
+      "effects": [],
+      "choices": [
+        {
+          "text": "Commencer les tests d'ions",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "tests-ions"
+            }
+          ]
+        },
+        {
+          "text": "Pas tout de suite",
+          "next": "plus-tard",
+          "effects": []
+        }
+      ],
+      "editor": {
+        "x": 1408,
+        "y": 480
+      }
+    },
+    "atelier-ph": {
+      "speaker": "Bécher",
+      "text": "Dernier atelier : le nuancier du pH. Trempez le papier, comparez sa couleur à l'échelle de teintes. Acide, neutre ou basique ? À vous de mesurer. BIP.",
+      "next": null,
+      "effects": [],
+      "choices": [
+        {
+          "text": "Mesurer les pH",
+          "next": null,
+          "effects": [
+            {
+              "type": "openMinigame",
+              "minigame": "echelle-ph"
+            }
+          ]
+        },
+        {
+          "text": "Pas tout de suite",
+          "next": "plus-tard",
+          "effects": []
+        }
+      ],
+      "editor": {
+        "x": 1408,
+        "y": 720
+      }
+    }
+  }
+}
