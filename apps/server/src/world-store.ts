@@ -134,7 +134,8 @@ export class WorldStore {
   private mapFiles(packId: string, pack: ContentPack, mapId: string, art: Map<string, ArtPack>): MapFile[] {
     const def = pack.manifest.maps.find((m) => m.id === mapId);
     if (!def) throw new ContentValidationError([`carte « ${mapId} » introuvable`]);
-    const out: MapFile[] = [{ file: path.join(this.packDir(packId), def.file), art: null, variant: 'classic' }];
+    // Carte classique facultative : une région peut n'exister que dans un pack d'art (ex. lpc).
+    const out: MapFile[] = def.file ? [{ file: path.join(this.packDir(packId), def.file), art: null, variant: 'classic' }] : [];
     for (const a of [...art.values()].sort((x, y) => x.id.localeCompare(y.id)))
       if (a.maps[mapId]) out.push({ file: path.join(this.root, 'art', a.id, a.maps[mapId]!), art: a.id, variant: a.id });
     return out;

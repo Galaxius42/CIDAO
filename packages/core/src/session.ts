@@ -6,6 +6,7 @@ import type { Condition, ContentPack, Effect, Objective, Quest, QuestStatus } fr
 import type { SaveData } from './save';
 import { levelFromXp } from './xp';
 import { applyExpertRun, type ExpertProgress, type ExpertSummary } from './expert';
+import type { Recipe } from './adventure';
 
 export interface SessionEvents {
   changed: void;
@@ -18,6 +19,19 @@ export interface SessionEvents {
   flag: { flag: string };
   openMinigame: { minigame: string; expert?: boolean };
   expertRun: { minigame: string; summary: ExpertSummary; firstPass: boolean; newBest: boolean };
+  itemAdded: { item: string; count: number; total: number };
+  itemRemoved: { item: string; count: number; total: number };
+  discovered: { entry: string };
+  crafted: { recipe: Recipe };
+  cosmetic: { cosmetic: string };
+  openStation: { station: string };
+  startEncounter: { encounter: string };
+}
+
+/** Raison d'un refus de fabrication (affichée telle quelle). */
+export interface CraftCheck {
+  ok: boolean;
+  missing: string[];
 }
 
 type Handler<T> = (payload: T) => void;
@@ -45,7 +59,11 @@ export type GameEvent =
   | { kind: 'talk'; npc: string }
   | { kind: 'minigame'; minigame: string }
   | { kind: 'flag'; flag: string }
-  | { kind: 'zone'; zone: string };
+  | { kind: 'zone'; zone: string }
+  | { kind: 'item' }
+  | { kind: 'craft'; recipe: string }
+  | { kind: 'discover'; entry: string }
+  | { kind: 'encounter'; encounter: string };
 
 export class GameSession extends Emitter<SessionEvents> {
   constructor(
@@ -85,6 +103,14 @@ export class GameSession extends Emitter<SessionEvents> {
         return this.save.minigames[condition.minigame]?.completed ?? false;
       case 'expertPassed':
         return this.save.expert[condition.minigame]?.passed ?? false;
+      case 'hasItem':
+        return this.count(condition.item) >= (condition.count ?? 1);
+      case 'discovered':
+        return this.save.discoveries.includes(condition.entry);
+      case 'recipeDone':
+        return (this.save.recipes[condition.recipe] ?? 0) > 0;
+      case 'encounterDone':
+        return this.save.encounters[condition.encounter]?.done ?? false;
       case 'not':
         return !this.evaluate(condition.condition);
       case 'all':
@@ -131,6 +157,7 @@ export class GameSession extends Emitter<SessionEvents> {
     if (!quest || this.questStatus(questId) !== 'inactive') return false;
     this.save.quests[questId] = { status: 'active', completedObjectives: [] };
     this.emit('questStarted', { quest });
+    this.checkPassive();
     this.emit('changed', undefined);
     return true;
   }
@@ -144,6 +171,7 @@ export class GameSession extends Emitter<SessionEvents> {
     const next = this.currentObjective(questId);
     this.emit('objectiveCompleted', { quest, objective: current, next });
     if (!next) this.finishQuest(quest);
+    else this.checkPassive();
     this.emit('changed', undefined);
     return true;
   }
@@ -153,6 +181,28 @@ export class GameSession extends Emitter<SessionEvents> {
     this.emit('questCompleted', { quest });
     if (quest.rewards.xp > 0) this.giveXp(quest.rewards.xp, `Quête : ${quest.title}`);
     if (quest.rewards.badge) this.giveBadge(quest.rewards.badge);
+    for (const r of quest.rewards.items) this.addItem(r.item, r.count);
+    if (quest.rewards.cosmetic) this.unlockCosmetic(quest.rewards.cosmetic);
+  }
+
+  /**
+   * Objectifs « d'état » (posséder un objet, fiche découverte, recette faite, rencontre finie) :
+   * validés dès qu'ils deviennent courants si la condition est déjà remplie.
+   */
+  private checkPassive(): void {
+    for (let guard = 0; guard < 20; guard++) {
+      let progressed = false;
+      for (const quest of this.activeQuests()) {
+        const t = this.currentObjective(quest.id)?.trigger;
+        const ok =
+          (t?.kind === 'item' && this.count(t.item) >= t.count) ||
+          (t?.kind === 'discover' && this.save.discoveries.includes(t.entry)) ||
+          (t?.kind === 'craft' && (this.save.recipes[t.recipe] ?? 0) > 0) ||
+          (t?.kind === 'encounter' && !!this.save.encounters[t.encounter]?.done);
+        if (ok && this.completeObjective(quest.id, this.currentObjective(quest.id)!.id)) progressed = true;
+      }
+      if (!progressed) return;
+    }
   }
 
   /** Fait progresser les objectifs dont le déclencheur correspond à l'événement. */
@@ -168,6 +218,130 @@ export class GameSession extends Emitter<SessionEvents> {
         (t.kind === 'zone' && event.kind === 'zone' && t.zone === event.zone);
       if (match) this.completeObjective(quest.id, objective.id);
     }
+    this.checkPassive();
+  }
+
+  /* ------------------------------ inventaire ------------------------------ */
+
+  count(item: string): number {
+    return this.save.inventory[item] ?? 0;
+  }
+
+  /** Ajoute des objets (plafonnés à la pile maximale). Renvoie la quantité réellement ajoutée. */
+  addItem(item: string, n = 1): number {
+    const def = this.pack.items[item];
+    if (!def || n <= 0) return 0;
+    const before = this.count(item);
+    const total = Math.min(def.stack, before + n);
+    const added = total - before;
+    if (added <= 0) return 0;
+    this.save.inventory[item] = total;
+    this.emit('itemAdded', { item, count: added, total });
+    this.notify({ kind: 'item' });
+    this.emit('changed', undefined);
+    return added;
+  }
+
+  /** Retire des objets ; refuse (false) s'il n'y en a pas assez. */
+  removeItem(item: string, n = 1): boolean {
+    const before = this.count(item);
+    if (n <= 0 || before < n) return false;
+    const total = before - n;
+    if (total === 0) delete this.save.inventory[item];
+    else this.save.inventory[item] = total;
+    this.emit('itemRemoved', { item, count: n, total });
+    this.emit('changed', undefined);
+    return true;
+  }
+
+  /** Ce qui manque pour réaliser une recette (ingrédients, outils, condition, recette unique déjà faite). */
+  canCraft(recipe: Recipe): CraftCheck {
+    const missing: string[] = [];
+    const name = (id: string) => this.pack.items[id]?.name ?? id;
+    if (recipe.once && (this.save.recipes[recipe.id] ?? 0) > 0) missing.push('déjà réalisé');
+    for (const i of recipe.inputs) if (this.count(i.item) < i.count) missing.push(`${name(i.item)} ×${i.count} (tu en as ${this.count(i.item)})`);
+    for (const t of recipe.tools) if (this.count(t) < 1) missing.push(`outil : ${name(t)}`);
+    if (!this.evaluate(recipe.requires)) missing.push('condition non remplie');
+    return { ok: missing.length === 0, missing };
+  }
+
+  /**
+   * Réalise une recette, de façon atomique : tout est revérifié, puis ingrédients consommés,
+   * résultats donnés, fiches découvertes et effets appliqués. Rien n'est fait si un élément manque
+   * (pas de duplication possible par double clic ou double validation).
+   */
+  craft(recipe: Recipe): CraftCheck {
+    const check = this.canCraft(recipe);
+    if (!check.ok) return check;
+    for (const i of recipe.inputs) if (!i.keep) this.removeItem(i.item, i.count);
+    this.save.recipes[recipe.id] = (this.save.recipes[recipe.id] ?? 0) + 1;
+    for (const o of recipe.outputs) this.addItem(o.item, o.count);
+    for (const e of recipe.discover) this.discover(e);
+    this.emit('crafted', { recipe });
+    this.applyEffects(recipe.effects);
+    this.notify({ kind: 'craft', recipe: recipe.id });
+    this.emit('changed', undefined);
+    return check;
+  }
+
+  /* -------------------------- carnet et tenues -------------------------- */
+
+  discover(entry: string): boolean {
+    if (!this.pack.codex[entry] || this.save.discoveries.includes(entry)) return false;
+    this.save.discoveries.push(entry);
+    this.emit('discovered', { entry });
+    this.notify({ kind: 'discover', entry });
+    this.emit('changed', undefined);
+    return true;
+  }
+
+  unlockCosmetic(id: string): boolean {
+    if (!this.pack.cosmetics[id] || this.save.cosmetics.unlocked.includes(id)) return false;
+    this.save.cosmetics.unlocked.push(id);
+    this.emit('cosmetic', { cosmetic: id });
+    this.emit('changed', undefined);
+    return true;
+  }
+
+  /** Porte une tenue débloquée (null : tenue de départ). */
+  wear(id: string | null): boolean {
+    if (id !== null && !this.save.cosmetics.unlocked.includes(id)) return false;
+    this.save.cosmetics.outfit = id;
+    this.emit('changed', undefined);
+    return true;
+  }
+
+  /** Feuille de personnage du joueur (tenue portée ou « player »). */
+  playerSprite(): string {
+    const id = this.save.cosmetics.outfit;
+    return (id && this.pack.cosmetics[id]?.sprite) || 'player';
+  }
+
+  /* ------------------------------ rencontres ------------------------------ */
+
+  encounterProgress(id: string) {
+    return (this.save.encounters[id] ??= { phase: 0, done: false, mistakes: 0 });
+  }
+
+  /**
+   * Résout la phase courante d'une rencontre. Une erreur fait monter la jauge mais ne fait rien
+   * perdre ; une phase réussie devient un point de contrôle. Renvoie le nouvel état.
+   */
+  encounterAnswer(id: string, ok: boolean) {
+    const enc = this.pack.encounters[id];
+    const p = this.encounterProgress(id);
+    if (!enc || p.done) return p;
+    if (!ok) p.mistakes++;
+    else {
+      p.phase++;
+      if (p.phase >= enc.phases.length) {
+        p.done = true;
+        this.applyEffects(enc.rewards);
+        this.notify({ kind: 'encounter', encounter: id });
+      }
+    }
+    this.emit('changed', undefined);
+    return p;
   }
 
   /* --------------------------- XP, drapeaux, badges ------------------------ */
@@ -217,6 +391,24 @@ export class GameSession extends Emitter<SessionEvents> {
           break;
         case 'openMinigame':
           this.emit('openMinigame', { minigame: effect.minigame, ...(effect.expert ? { expert: true } : {}) });
+          break;
+        case 'giveItem':
+          this.addItem(effect.item, effect.count);
+          break;
+        case 'takeItem':
+          this.removeItem(effect.item, Math.min(effect.count, this.count(effect.item)));
+          break;
+        case 'discover':
+          this.discover(effect.entry);
+          break;
+        case 'unlockCosmetic':
+          this.unlockCosmetic(effect.cosmetic);
+          break;
+        case 'openStation':
+          this.emit('openStation', { station: effect.station });
+          break;
+        case 'startEncounter':
+          this.emit('startEncounter', { encounter: effect.encounter });
           break;
       }
     }

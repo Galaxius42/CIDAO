@@ -5,7 +5,8 @@ import { z } from 'zod';
 import { directionSchema, questStatusSchema } from './schemas';
 import { expertProgressSchema } from './expert';
 
-export const SAVE_SCHEMA_VERSION = 1;
+/** v2 : mode Aventure (inventaire, carnet, recettes, rencontres, tenues). Les sauvegardes v1 sont migrées. */
+export const SAVE_SCHEMA_VERSION = 2;
 
 export const questProgressSchema = z.object({
   status: questStatusSchema,
@@ -36,6 +37,16 @@ export const saveSchema = z.object({
   ),
   /** Épreuves Expert : records par mini-jeu (absent des anciennes sauvegardes). */
   expert: z.record(z.string(), expertProgressSchema).default({}),
+  /** Inventaire d'aventure : quantité par objet. */
+  inventory: z.record(z.string(), z.number().int().positive()).default({}),
+  /** Fiches du carnet scientifique découvertes (dans l'ordre). */
+  discoveries: z.array(z.string()).default([]),
+  /** Recettes réalisées (nombre de fois). */
+  recipes: z.record(z.string(), z.number().int().positive()).default({}),
+  /** Rencontres : phase atteinte (point de contrôle), terminée, erreurs. */
+  encounters: z.record(z.string(), z.object({ phase: z.number().int().nonnegative(), done: z.boolean(), mistakes: z.number().int().nonnegative() })).default({}),
+  /** Apparence : tenues débloquées, tenue portée (null = tenue de départ). */
+  cosmetics: z.object({ unlocked: z.array(z.string()), outfit: z.string().nullable() }).default({ unlocked: [], outfit: null }),
 });
 export type SaveData = z.infer<typeof saveSchema>;
 
@@ -53,11 +64,24 @@ export function newSave(packId: string, packVersion: string, map: string, x: num
     quests: {},
     minigames: {},
     expert: {},
+    inventory: {},
+    discoveries: [],
+    recipes: {},
+    encounters: {},
+    cosmetics: { unlocked: [], outfit: null },
   };
 }
 
-/** Valide (et migrerait) une sauvegarde inconnue. Renvoie `null` si inutilisable. */
+/** Migrations successives : v1 (avant le mode Aventure) → v2 (champs ajoutés avec leurs valeurs par défaut). */
+export function migrateSave(raw: unknown): unknown {
+  if (!raw || typeof raw !== 'object') return raw;
+  const data = { ...(raw as Record<string, unknown>) };
+  if (data.schemaVersion === 1) data.schemaVersion = 2;
+  return data;
+}
+
+/** Valide et migre une sauvegarde inconnue. Renvoie `null` si inutilisable. */
 export function parseSave(raw: unknown): SaveData | null {
-  const result = saveSchema.safeParse(raw);
+  const result = saveSchema.safeParse(migrateSave(raw));
   return result.success ? result.data : null;
 }

@@ -12,6 +12,7 @@ import { periodicCell } from './periodic';
 import { ionTargetIssues } from './ions';
 import { phIssues } from './ph';
 import { expertSettingsSchema } from './expert';
+import type { Campaign, CodexEntry, Cosmetic, Encounter, Item, Recipe } from './adventure';
 
 export const idSchema = z
   .string()
@@ -38,6 +39,10 @@ export type Condition =
   | { type: 'flag'; flag: string }
   | { type: 'minigameCompleted'; minigame: string }
   | { type: 'expertPassed'; minigame: string }
+  | { type: 'hasItem'; item: string; count?: number }
+  | { type: 'discovered'; entry: string }
+  | { type: 'recipeDone'; recipe: string }
+  | { type: 'encounterDone'; encounter: string }
   | { type: 'not'; condition: Condition }
   | { type: 'all'; conditions: Condition[] }
   | { type: 'any'; conditions: Condition[] };
@@ -50,6 +55,10 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.object({ type: z.literal('flag'), flag: idSchema }),
     z.object({ type: z.literal('minigameCompleted'), minigame: idSchema }),
     z.object({ type: z.literal('expertPassed'), minigame: idSchema }),
+    z.object({ type: z.literal('hasItem'), item: idSchema, count: z.number().int().positive().optional() }),
+    z.object({ type: z.literal('discovered'), entry: idSchema }),
+    z.object({ type: z.literal('recipeDone'), recipe: idSchema }),
+    z.object({ type: z.literal('encounterDone'), encounter: idSchema }),
     z.object({ type: z.literal('not'), condition: conditionSchema }),
     z.object({ type: z.literal('all'), conditions: z.array(conditionSchema) }),
     z.object({ type: z.literal('any'), conditions: z.array(conditionSchema) }),
@@ -63,6 +72,17 @@ export const effectSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('setFlag'), flag: idSchema }),
   z.object({ type: z.literal('openMinigame'), minigame: idSchema, expert: z.boolean().optional() }),
   z.object({ type: z.literal('giveBadge'), badge: idSchema }),
+  /** Inventaire d'aventure : ajoute / retire des objets (jamais en dessous de zéro). */
+  z.object({ type: z.literal('giveItem'), item: idSchema, count: z.number().int().positive().default(1) }),
+  z.object({ type: z.literal('takeItem'), item: idSchema, count: z.number().int().positive().default(1) }),
+  /** Ajoute une fiche au carnet scientifique. */
+  z.object({ type: z.literal('discover'), entry: idSchema }),
+  /** Débloque une tenue (récompense cosmétique). */
+  z.object({ type: z.literal('unlockCosmetic'), cosmetic: idSchema }),
+  /** Ouvre une station (établi, paillasse) : liste des recettes réalisables à cet endroit. */
+  z.object({ type: z.literal('openStation'), station: idSchema }),
+  /** Lance une rencontre (phases, indices, reprise au dernier point de contrôle). */
+  z.object({ type: z.literal('startEncounter'), encounter: idSchema }),
 ]);
 export type Effect = z.infer<typeof effectSchema>;
 
@@ -131,6 +151,11 @@ export const objectiveSchema = z.object({
       z.object({ kind: z.literal('minigame'), minigame: idSchema }),
       z.object({ kind: z.literal('flag'), flag: idSchema }),
       z.object({ kind: z.literal('zone'), zone: idSchema }),
+      /** L'inventaire contient au moins `count` exemplaires (vérifié aussi dès l'activation). */
+      z.object({ kind: z.literal('item'), item: idSchema, count: z.number().int().positive().default(1) }),
+      z.object({ kind: z.literal('craft'), recipe: idSchema }),
+      z.object({ kind: z.literal('discover'), entry: idSchema }),
+      z.object({ kind: z.literal('encounter'), encounter: idSchema }),
     ])
     .optional(),
   /** PNJ ou zone à mettre en évidence sur la carte. */
@@ -144,10 +169,19 @@ export const questSchema = z.object({
   title: z.string().min(1),
   summary: z.string(),
   giver: idSchema,
+  /** Catégorie du journal (principale, secondaire, personnage…). */
+  category: z.enum(['main', 'side', 'character', 'exploration', 'science', 'crafting', 'collection', 'class']).default('main'),
+  /** Contexte narratif affiché dans le journal. */
+  context: z.string().optional(),
   /** Notions du programme travaillées (référentiel indicatif). */
   curriculum: z.array(z.string()).default([]),
   objectives: z.array(objectiveSchema).min(1),
-  rewards: z.object({ xp: z.number().int().nonnegative(), badge: idSchema.optional() }),
+  rewards: z.object({
+    xp: z.number().int().nonnegative(),
+    badge: idSchema.optional(),
+    items: z.array(z.object({ item: idSchema, count: z.number().int().positive().default(1) })).default([]),
+    cosmetic: idSchema.optional(),
+  }),
 });
 export type Quest = z.infer<typeof questSchema>;
 
@@ -443,7 +477,8 @@ export const interactableSchema = z.object({
   id: idSchema,
   /** Carte où se trouve l'objet. */
   map: idSchema,
-  kind: z.enum(['door', 'switch', 'sign', 'object']),
+  /** `resource` : point de récolte ; `station` : établi / paillasse ; `encounter` : rencontre. */
+  kind: z.enum(['door', 'switch', 'sign', 'object', 'resource', 'station', 'encounter']),
   /** Verbe affiché dans l'invite (« E : Ouvrir la porte »). */
   label: z.string().min(1).max(40),
   /** Utilisable seulement si la condition est vraie ; sinon `lockedText` s'affiche. */
@@ -463,6 +498,19 @@ export const interactableSchema = z.object({
   doneText: z.string().max(240).optional(),
   /** Visuel facultatif : ressource du pack d'art (les portes ont un visuel par défaut). */
   asset: z.string().optional(),
+  /** Point de récolte : objet obtenu, outil nécessaire ; épuisé après usage sauf `renew`. */
+  gather: z
+    .object({
+      item: idSchema,
+      count: z.number().int().positive().default(1),
+      tool: idSchema.optional(),
+      renew: z.boolean().default(false),
+    })
+    .optional(),
+  /** Station de travail : identifiant cité par les recettes (`recipes.json › station`). */
+  station: idSchema.optional(),
+  /** Rencontre lancée par l'objet (`encounters.json`). */
+  encounter: idSchema.optional(),
 });
 export type Interactable = z.infer<typeof interactableSchema>;
 
@@ -476,15 +524,24 @@ export const packManifestSchema = z.object({
   /** Carte de départ + nom de l'objet spawn du joueur. */
   start: z.object({ map: idSchema, spawn: z.string() }),
   maps: z.array(
-    z.object({
-      id: idSchema,
-      title: z.string(),
-      file: z.string(),
-      tileset: z.string(),
-      /** Carte de normales du tileset (même disposition), facultative : relief sous l'éclairage dynamique. */
-      tilesetNormal: z.string().optional(),
-      tilesetName: z.string(),
-    }),
+    z
+      .object({
+        id: idSchema,
+        title: z.string(),
+        /** Carte classique (16 px). Absente : la carte n'existe que dans un pack d'art (`art`). */
+        file: z.string().optional(),
+        tileset: z.string().optional(),
+        /** Carte de normales du tileset (même disposition), facultative : relief sous l'éclairage dynamique. */
+        tilesetNormal: z.string().optional(),
+        tilesetName: z.string().optional(),
+        /** Pack d'art qui fournit la carte quand il n'y a pas de version classique (ex. « lpc »). */
+        art: z.string().optional(),
+        /** Région du monde (registre des régions : académie, rivière…). */
+        region: z.string().optional(),
+      })
+      .refine((m) => (m.file ? !!m.tileset && !!m.tilesetName : !!m.art), {
+        message: 'carte : `file` + `tileset` + `tilesetName`, ou `art` (carte propre à un pack d’art)',
+      }),
   ),
   npcs: z.string(),
   dialogues: z.array(z.string()),
@@ -495,6 +552,13 @@ export const packManifestSchema = z.object({
   emotes: z.string().optional(),
   /** Portes, interrupteurs et objets interactifs (fichier JSON, facultatif). */
   interactables: z.string().optional(),
+  /** Mode Aventure (fichiers facultatifs) : objets, recettes, carnet, campagne, rencontres, tenues. */
+  items: z.string().optional(),
+  recipes: z.string().optional(),
+  codex: z.string().optional(),
+  campaign: z.string().optional(),
+  encounters: z.string().optional(),
+  cosmetics: z.string().optional(),
   /** Quête principale suivie par le HUD. */
   mainQuest: idSchema,
 });
@@ -510,4 +574,10 @@ export interface ContentPack {
   badges: Record<string, Badge>;
   emotes: Emote[];
   interactables: Interactable[];
+  items: Record<string, Item>;
+  recipes: Record<string, Recipe>;
+  codex: Record<string, CodexEntry>;
+  campaign: Campaign | null;
+  encounters: Record<string, Encounter>;
+  cosmetics: Record<string, Cosmetic>;
 }

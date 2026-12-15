@@ -34,6 +34,30 @@ export interface InteractionOutcome {
   opened: string[];
   dialogue?: string;
   go?: { map: string; spawn: string };
+  /** Récolte réussie (point de récolte). */
+  gathered?: { item: string; count: number };
+  /** Station à ouvrir (établi, paillasse). */
+  station?: string;
+  /** Rencontre à lancer. */
+  encounter?: string;
+}
+
+/** Point de récolte épuisé (non renouvelable et déjà récolté) : le visuel disparaît. */
+export function isDepleted(session: GameSession, it: Interactable): boolean {
+  return it.kind === 'resource' && !!it.gather && !it.gather.renew && isUsed(session, it.id);
+}
+
+function gatherOutcome(session: GameSession, it: Interactable): InteractionOutcome {
+  const g = it.gather!;
+  const name = (id: string) => session.pack.items[id]?.name ?? id;
+  if (isDepleted(session, it)) return { result: 'again', text: it.doneText ?? 'Il n’y a plus rien à récolter ici.', opened: [] };
+  if (g.tool && session.count(g.tool) < 1) return { result: 'locked', text: it.lockedText ?? `Il te faut : ${name(g.tool)}.`, opened: [] };
+  const added = session.addItem(g.item, g.count);
+  if (added === 0) return { result: 'locked', text: `Tu ne peux pas porter plus de « ${name(g.item)} ».`, opened: [] };
+  const first = !isUsed(session, it.id);
+  session.setFlag(usedFlag(it.id));
+  session.applyEffects(first ? it.effects : it.effects.filter((e) => e.type !== 'giveXp'));
+  return { result: 'used', text: it.text ?? `+${added} ${name(g.item)}`, opened: [], gathered: { item: g.item, count: added } };
 }
 
 /**
@@ -42,9 +66,20 @@ export interface InteractionOutcome {
  */
 export function interact(session: GameSession, it: Interactable): InteractionOutcome {
   if (isLocked(session, it)) return { result: 'locked', text: it.lockedText ?? 'Rien ne se passe.', opened: [] };
+  if (it.kind === 'resource' && it.gather) return gatherOutcome(session, it);
+  if (it.kind === 'encounter' && it.encounter && session.state.encounters[it.encounter]?.done)
+    return { result: 'again', text: it.doneText ?? 'Tout est calme à présent.', opened: [] };
   const already = isUsed(session, it.id);
   if (it.once && already) {
-    return { result: 'again', text: it.doneText, opened: [], ...(it.go ? { go: it.go } : {}), ...(it.dialogue ? { dialogue: it.dialogue } : {}) };
+    return {
+      result: 'again',
+      text: it.doneText,
+      opened: [],
+      ...(it.go ? { go: it.go } : {}),
+      ...(it.dialogue ? { dialogue: it.dialogue } : {}),
+      ...(it.station ? { station: it.station } : {}),
+      ...(it.encounter ? { encounter: it.encounter } : {}),
+    };
   }
   const opened: string[] = [];
   const doors = new Map(session.pack.interactables.map((x) => [x.id, x]));
@@ -65,11 +100,14 @@ export function interact(session: GameSession, it: Interactable): InteractionOut
     opened,
     ...(it.dialogue ? { dialogue: it.dialogue } : {}),
     ...(it.go ? { go: it.go } : {}),
+    ...(it.station ? { station: it.station } : {}),
+    ...(it.encounter ? { encounter: it.encounter } : {}),
   };
 }
 
 /** Invite affichée à proximité (« Ouvrir la porte », « Fermée à clé »…). */
 export function promptFor(session: GameSession, it: Interactable): string {
   if (it.kind === 'door' && !it.go && isOpen(session, it)) return '';
+  if (isDepleted(session, it)) return '';
   return it.label;
 }

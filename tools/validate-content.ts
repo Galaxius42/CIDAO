@@ -20,6 +20,8 @@ for (const id of readdirSync(PACKS)) {
     const pack = await loadPack(async (rel) => JSON.parse(readFileSync(path.join(dir, rel), 'utf8')));
     const issues: string[] = [];
     for (const map of pack.manifest.maps) {
+      // Carte propre à un pack d'art (pas de version classique) : vérifiée avec les packs d'art.
+      if (!map.file || !map.tileset || !map.tilesetName) continue;
       const file = path.join(dir, map.file);
       if (!existsSync(path.join(dir, map.tileset))) issues.push(`tileset manquant : ${map.tileset}`);
       if (map.tilesetNormal && !existsSync(path.join(dir, map.tilesetNormal))) issues.push(`carte de normales manquante : ${map.tilesetNormal}`);
@@ -72,6 +74,7 @@ const artFile = (dir: string, f: string) => {
   const abs = path.resolve(dir, f);
   return abs.startsWith(path.join(ROOT, 'content') + path.sep) ? abs : path.join(ROOT, 'apps/game/public', path.relative(ROOT, abs));
 };
+const pack_maps = (artId: string) => Object.keys(artPacks.get(artId)?.maps ?? {});
 const characters = new Set(['player', ...loaded.flatMap((p) => p.npcs.map((n) => n.sprite))]);
 for (const [id, pack] of artPacks) {
   const dir = artDirs.get(id)!;
@@ -90,6 +93,8 @@ for (const [id, pack] of artPacks) {
     for (const pack of loaded) issues.push(...mapContentIssues(pack, mapId, tmj, f));
     if (!findLayer(tmj, 'Collisions')) issues.push(`${f} : calque « Collisions » absent`);
   }
+  for (const pack of loaded)
+    for (const m of pack.manifest.maps) if (!m.file && m.art === id && !pack_maps(id).includes(m.id)) issues.push(`carte « ${m.id} » du pack ${pack.manifest.id} absente du pack d’art`);
   for (const c of characters) if (!resolveArtAsset(artPacks, id, c)) issues.push(`personnage « ${c} » introuvable (ni dans le pack, ni dans ses replis)`);
   issues.push(...licenseIssues(pack, !isIgnored(path.join(dir, 'artpack.json'))));
   if (issues.length) {
@@ -97,4 +102,11 @@ for (const [id, pack] of artPacks) {
     console.error(`✘ art/${id}\n  - ${issues.join('\n  - ')}`);
   } else console.log(`✔ art/${id} v${pack.version} — ${pack.assets.length} ressources, tuiles ${pack.tileSize} px${pack.fallback ? `, repli ${pack.fallback}` : ''}`);
 }
+// Tenues : la feuille doit exister dans au moins un pack d'art (repli en jeu : tenue de départ).
+for (const pack of loaded)
+  for (const c of Object.values(pack.cosmetics))
+    if (![...artPacks.keys()].some((id) => resolveArtAsset(artPacks, id, c.sprite))) {
+      failed = true;
+      console.error(`✘ ${pack.manifest.id} › tenue « ${c.id} » : personnage « ${c.sprite} » absent des packs d’art`);
+    }
 process.exit(failed ? 1 : 0);
