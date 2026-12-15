@@ -49,7 +49,9 @@
         "classmate-2",
         "classmate-3",
         "classmate-4",
-        "classmate-5"
+        "classmate-5",
+        "player-hydrologue",
+        "npc-sacha"
       ]
     },
     "feet/shoes": {
@@ -144,7 +146,9 @@
         "classmate-3",
         "classmate-4",
         "classmate-5",
-        "npc-kelvin"
+        "npc-kelvin",
+        "player-hydrologue",
+        "npc-maelle"
       ]
     },
     "torso/clothes/shortsleeve/tshirt": {
@@ -169,7 +173,8 @@
         "npc-leo",
         "classmate-0",
         "classmate-3",
-        "classmate-4"
+        "classmate-4",
+        "npc-sacha"
       ]
     },
     "head/heads/human/male": {
@@ -193,7 +198,9 @@
         "npc-leo",
         "classmate-1",
         "classmate-3",
-        "classmate-4"
+        "classmate-4",
+        "player-hydrologue",
+        "npc-sacha"
       ]
     },
     "hair/bedhead": {
@@ -212,7 +219,9 @@
       "notes": "",
       "files": [
         "player",
-        "classmate-3"
+        "classmate-3",
+        "player-hydrologue",
+        "npc-sacha"
       ]
     },
     "body/bodies/female": {
@@ -249,7 +258,8 @@
       "notes": "see details at https://opengameart.org/content/lpc-character-bases",
       "files": [
         "npc-ionis",
-        "npc-kelvin"
+        "npc-kelvin",
+        "npc-maelle"
       ]
     },
     "torso/clothes/longsleeve/longsleeve2_buttoned": {
@@ -271,7 +281,8 @@
       "notes": "original by ElizaWy; spellcast/thrust/shoot/hurt/male adapted from original by JaidynReiman",
       "files": [
         "npc-ionis",
-        "npc-kelvin"
+        "npc-kelvin",
+        "player-hydrologue"
       ]
     },
     "torso/clothes/robe": {
@@ -327,7 +338,8 @@
       "notes": "",
       "files": [
         "npc-ionis",
-        "npc-kelvin"
+        "npc-kelvin",
+        "npc-sacha"
       ]
     },
     "hair/bangs_bun": {
@@ -346,7 +358,8 @@
       "notes": "Original by bluecarrot16, animated by ElizaWy.",
       "files": [
         "npc-ionis",
-        "classmate-2"
+        "classmate-2",
+        "npc-maelle"
       ]
     },
     "facial/glasses/glasses": {
@@ -406,7 +419,8 @@
         "classmate-0",
         "classmate-2",
         "classmate-5",
-        "npc-kelvin"
+        "npc-kelvin",
+        "npc-maelle"
       ]
     },
     "hair/long_straight": {
@@ -447,7 +461,8 @@
       "notes": "original by ElizaWy; spellcast/thrust/shoot/hurt/male adapted from original by JaidynReiman",
       "files": [
         "classmate-1",
-        "classmate-5"
+        "classmate-5",
+        "npc-maelle"
       ]
     },
     "hair/curly_short": {
@@ -503,6 +518,92 @@
       "notes": "Original by bluecarrot16. Edited and animated by ElizaWy.",
       "files": [
         "classmate-5"
+      ]
+    },
+    "feet/boots/basic": {
+      "authors": [
+        "JaidynReiman",
+        "bluecarrot16",
+        "Nila122"
+      ],
+      "licenses": [
+        "OGA-BY 3.0",
+        "CC-BY-SA 3.0",
+        "GPL 2.0",
+        "GPL 3.0"
+      ],
+      "urls": [
+        "https://opengameart.org/content/lpc-clothes-and-hair",
+        "https://opengameart.org/content/lpc-expanded-socks-shoes"
+      ],
+      "notes": "original by Nila122, edited for male and v3 bases by bluecarrot16, Jump/Sit/Emote/Run/Revised Combat by JaidynReiman",
+      "files": [
+        "player-hydrologue",
+        "npc-maelle",
+        "npc-sacha"
+      ]
+    },
+    "feet/boots/basic/thin": {
+      "authors": [
+        "JaidynReiman",
+        "bluecarrot16",
+        "Nila122"
+      ],
+      "licenses": [
+        "OGA-BY 3.0",
+        "CC-BY-SA 3.0",
+        "GPL 2.0",
+        "GPL 3.0"
+      ],
+      "urls": [
+        "https://opengameart.org/content/lpc-clothes-and-hair",
+        "https://opengameart.org/content/lpc-expanded-socks-shoes"
+      ],
+      "notes": "original by Nila122, edited for v3 bases by bluecarrot16, Jump/Sit/Emote/Run/Revised Combat by JaidynReiman",
+      "files": [
+        "player-hydrologue",
+        "npc-maelle",
+        "npc-sacha"
+      ]
+    },
+    "torso/aprons/overalls": {
+      "authors": [
+        "ElizaWy",
+        "bluecarrot16",
+        "JaidynReiman"
+      ],
+      "licenses": [
+        "OGA-BY 3.0",
+        "GPL 3.0"
+      ],
+      "urls": [
+        "https://opengameart.org/content/lpc-revised-character-basics",
+        "http://opengameart.org/content/lpc-clothing-updates"
+      ],
+      "notes": "original overalls by ElizaWy, extended to all animation frames, adapted from teen to male base, and edited for v3 bases by bluecarrot16; extended to combat animations by JaidynReiman",
+      "files": [
+        "player-hydrologue",
+        "npc-maelle"
+      ]
+    },
+    "legs/shorts/shorts": {
+      "authors": [
+        "ElizaWy",
+        "JaidynReiman",
+        "Johannes Sjölund (wulax)",
+        "Stephen Challener (Redshrike)"
+      ],
+      "licenses": [
+        "OGA-BY 3.0"
+      ],
+      "urls": [
+        "https://github.com/ElizaWy/LPC/tree/main/Characters/Clothing",
+        "https://opengameart.org/content/lpc-expanded-sit-run-jump-more",
+        "https://opengameart.org/content/lpc-expanded-pants"
+      ],
+      "notes": "Original bases by Redshrike, thrust/shoot bases by Wulax, original shorts by ElizaWy, climb/jump/run/sit/emotes/revised combat by JaidynReiman",
+      "files": [
+        "npc-sacha"
       ]
     }
   }

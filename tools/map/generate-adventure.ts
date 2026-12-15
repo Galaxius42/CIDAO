@@ -136,7 +136,7 @@ const ART = path.join(ROOT, 'content/art/lpc');
     point('depuis-academie', 3.5, 26.2, [pr('facing', 'right')]),
     point('devant-complexe', 7.5, 5.6, [pr('facing', 'down')]),
     point('npc-maelle', 27.5, 21.4, [pr('facing', 'down')]),
-    point('npc-ionis-terrain', 26.6, 16.2, [pr('facing', 'down')]),
+    point('npc-sacha', 26.6, 16.2, [pr('facing', 'down')]),
   ];
   const interactions = [
     area('chemin-academie', 1, 25, 1.2, 2),
@@ -221,7 +221,7 @@ const ART = path.join(ROOT, 'content/art/lpc');
     C.area('caisse-outils', 2.6, 11.8, 1.2, 1.2),
     C.area('coffre-archives', 7.9, 11.6, 1.2, 1.2),
     C.area('vanne-secours', 9.6, 8, 1, 1),
-    C.area('porte-cuve', 11, 9, 1, 1),
+    C.area('porte-cuve', 11, 9, 1, 2),
     C.area('cuve-instable', 16, 8.4, 2, 1.6),
     C.area('bureau-chercheur', 19.4, 11.2, 1.4, 1.4),
   ];

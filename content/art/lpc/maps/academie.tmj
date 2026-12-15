@@ -10,8 +10,8 @@
  "tileheight": 32,
  "infinite": false,
  "backgroundcolor": "#101b23",
- "nextlayerid": 189,
- "nextobjectid": 189,
+ "nextlayerid": 192,
+ "nextobjectid": 192,
  "properties": [
   {
    "name": "artPack",
@@ -26,7 +26,7 @@
  ],
  "layers": [
   {
-   "id": 169,
+   "id": 172,
    "name": "Sol",
    "type": "group",
    "x": 0,
@@ -35,7 +35,7 @@
    "visible": true,
    "layers": [
     {
-     "id": 167,
+     "id": 170,
      "name": "Ground",
      "type": "tilelayer",
      "width": 40,
@@ -1008,7 +1008,7 @@
      ]
     },
     {
-     "id": 168,
+     "id": 171,
      "name": "Ground Details",
      "type": "tilelayer",
      "width": 40,
@@ -1983,7 +1983,7 @@
    ]
   },
   {
-   "id": 173,
+   "id": 176,
    "name": "Murs",
    "type": "group",
    "x": 0,
@@ -1992,7 +1992,7 @@
    "visible": true,
    "layers": [
     {
-     "id": 170,
+     "id": 173,
      "name": "Wall Base",
      "type": "tilelayer",
      "width": 40,
@@ -2965,7 +2965,7 @@
      ]
     },
     {
-     "id": 171,
+     "id": 174,
      "name": "Wall Details",
      "type": "tilelayer",
      "width": 40,
@@ -3938,7 +3938,7 @@
      ]
     },
     {
-     "id": 172,
+     "id": 175,
      "name": "Static Shadows",
      "type": "tilelayer",
      "width": 40,
@@ -4913,7 +4913,7 @@
    ]
   },
   {
-   "id": 177,
+   "id": 180,
    "name": "Scène",
    "type": "group",
    "x": 0,
@@ -4922,7 +4922,7 @@
    "visible": true,
    "layers": [
     {
-     "id": 174,
+     "id": 177,
      "name": "Furniture",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -5642,7 +5642,7 @@
      ]
     },
     {
-     "id": 175,
+     "id": 178,
      "name": "Objects",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -5825,7 +5825,7 @@
      ]
     },
     {
-     "id": 176,
+     "id": 179,
      "name": "Entities",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -5919,13 +5919,32 @@
          "type": "string"
         }
        ]
+      },
+      {
+       "id": 138,
+       "name": "depuis-riviere",
+       "type": "",
+       "x": 624,
+       "y": 652.8,
+       "width": 0,
+       "height": 0,
+       "point": true,
+       "rotation": 0,
+       "visible": true,
+       "properties": [
+        {
+         "name": "facing",
+         "value": "up",
+         "type": "string"
+        }
+       ]
       }
      ]
     }
    ]
   },
   {
-   "id": 180,
+   "id": 183,
    "name": "Dessus",
    "type": "group",
    "x": 0,
@@ -5934,7 +5953,7 @@
    "visible": true,
    "layers": [
     {
-     "id": 178,
+     "id": 181,
      "name": "Foreground",
      "type": "tilelayer",
      "width": 40,
@@ -6907,7 +6926,7 @@
      ]
     },
     {
-     "id": 179,
+     "id": 182,
      "name": "Ceiling",
      "type": "tilelayer",
      "width": 40,
@@ -7882,7 +7901,7 @@
    ]
   },
   {
-   "id": 188,
+   "id": 191,
    "name": "Logique",
    "type": "group",
    "x": 0,
@@ -7891,7 +7910,7 @@
    "visible": true,
    "layers": [
     {
-     "id": 181,
+     "id": 184,
      "name": "Lighting",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -7901,7 +7920,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 138,
+       "id": 139,
        "name": "fenetre-biblio-4",
        "type": "",
        "x": 144,
@@ -7935,7 +7954,7 @@
        ]
       },
       {
-       "id": 139,
+       "id": 140,
        "name": "fenetre-biblio-9",
        "type": "",
        "x": 304,
@@ -7969,7 +7988,7 @@
        ]
       },
       {
-       "id": 140,
+       "id": 141,
        "name": "fenetre-hall-15",
        "type": "",
        "x": 496,
@@ -8003,7 +8022,7 @@
        ]
       },
       {
-       "id": 141,
+       "id": 142,
        "name": "fenetre-hall-18",
        "type": "",
        "x": 592,
@@ -8037,7 +8056,7 @@
        ]
       },
       {
-       "id": 142,
+       "id": 143,
        "name": "fenetre-hall-21",
        "type": "",
        "x": 688,
@@ -8071,7 +8090,7 @@
        ]
       },
       {
-       "id": 143,
+       "id": 144,
        "name": "fenetre-hall-24",
        "type": "",
        "x": 784,
@@ -8105,7 +8124,7 @@
        ]
       },
       {
-       "id": 144,
+       "id": 145,
        "name": "fenetre-labo-30",
        "type": "",
        "x": 976,
@@ -8139,7 +8158,7 @@
        ]
       },
       {
-       "id": 145,
+       "id": 146,
        "name": "fenetre-labo-35",
        "type": "",
        "x": 1136,
@@ -8173,7 +8192,7 @@
        ]
       },
       {
-       "id": 146,
+       "id": 147,
        "name": "plafonnier-labo-1",
        "type": "",
        "x": 979.2,
@@ -8202,7 +8221,7 @@
        ]
       },
       {
-       "id": 147,
+       "id": 148,
        "name": "plafonnier-labo-2",
        "type": "",
        "x": 1132.8,
@@ -8233,7 +8252,7 @@
      ]
     },
     {
-     "id": 182,
+     "id": 185,
      "name": "Effects",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -8243,7 +8262,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 161,
+       "id": 164,
        "name": "poussiere-bibliotheque",
        "type": "",
        "x": 64,
@@ -8261,7 +8280,7 @@
        ]
       },
       {
-       "id": 162,
+       "id": 165,
        "name": "poussiere-grand-hall",
        "type": "",
        "x": 416,
@@ -8279,7 +8298,7 @@
        ]
       },
       {
-       "id": 163,
+       "id": 166,
        "name": "poussiere-laboratoire",
        "type": "",
        "x": 896,
@@ -8297,7 +8316,7 @@
        ]
       },
       {
-       "id": 164,
+       "id": 167,
        "name": "bulles-paillasse-1",
        "type": "",
        "x": 966.4,
@@ -8321,7 +8340,7 @@
        ]
       },
       {
-       "id": 165,
+       "id": 168,
        "name": "bulles-paillasse-2",
        "type": "",
        "x": 1148.8,
@@ -8347,7 +8366,7 @@
      ]
     },
     {
-     "id": 183,
+     "id": 186,
      "name": "Collisions",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -9052,7 +9071,7 @@
      ]
     },
     {
-     "id": 184,
+     "id": 187,
      "name": "Interactions",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -9062,7 +9081,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 156,
+       "id": 157,
        "name": "porte-bibliotheque",
        "type": "",
        "x": 192,
@@ -9085,7 +9104,7 @@
        ]
       },
       {
-       "id": 157,
+       "id": 158,
        "name": "porte-grand-hall",
        "type": "",
        "x": 576,
@@ -9108,7 +9127,7 @@
        ]
       },
       {
-       "id": 158,
+       "id": 159,
        "name": "porte-laboratoire",
        "type": "",
        "x": 1024,
@@ -9131,7 +9150,7 @@
        ]
       },
       {
-       "id": 159,
+       "id": 160,
        "name": "porte-reserve",
        "type": "",
        "x": 1088,
@@ -9142,7 +9161,7 @@
        "visible": true
       },
       {
-       "id": 160,
+       "id": 161,
        "name": "armoire-reactifs",
        "type": "",
        "x": 1152,
@@ -9151,11 +9170,33 @@
        "height": 64,
        "rotation": 0,
        "visible": true
+      },
+      {
+       "id": 162,
+       "name": "tableau-missions",
+       "type": "",
+       "x": 512,
+       "y": 678.4,
+       "width": 32,
+       "height": 25.6,
+       "rotation": 0,
+       "visible": true
+      },
+      {
+       "id": 163,
+       "name": "chemin-riviere",
+       "type": "",
+       "x": 592,
+       "y": 681.6,
+       "width": 64,
+       "height": 22.4,
+       "rotation": 0,
+       "visible": true
       }
      ]
     },
     {
-     "id": 185,
+     "id": 188,
      "name": "Navigation",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -9165,7 +9206,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 166,
+       "id": 169,
        "name": "ronde-couloir",
        "type": "path",
        "x": 0,
@@ -9198,7 +9239,7 @@
      ]
     },
     {
-     "id": 186,
+     "id": 189,
      "name": "Audio Zones",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -9208,7 +9249,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 152,
+       "id": 153,
        "name": "ambiance-bibliotheque",
        "type": "",
        "x": 64,
@@ -9231,7 +9272,7 @@
        ]
       },
       {
-       "id": 153,
+       "id": 154,
        "name": "ambiance-grand-hall",
        "type": "",
        "x": 416,
@@ -9254,7 +9295,7 @@
        ]
       },
       {
-       "id": 154,
+       "id": 155,
        "name": "ambiance-laboratoire",
        "type": "",
        "x": 896,
@@ -9277,7 +9318,7 @@
        ]
       },
       {
-       "id": 155,
+       "id": 156,
        "name": "ambiance-couloir",
        "type": "",
        "x": 64,
@@ -9302,7 +9343,7 @@
      ]
     },
     {
-     "id": 187,
+     "id": 190,
      "name": "Zones",
      "type": "objectgroup",
      "draworder": "topdown",
@@ -9312,7 +9353,7 @@
      "visible": true,
      "objects": [
       {
-       "id": 148,
+       "id": 149,
        "name": "bibliotheque",
        "type": "",
        "x": 64,
@@ -9350,7 +9391,7 @@
        ]
       },
       {
-       "id": 149,
+       "id": 150,
        "name": "grand-hall",
        "type": "",
        "x": 416,
@@ -9388,7 +9429,7 @@
        ]
       },
       {
-       "id": 150,
+       "id": 151,
        "name": "laboratoire",
        "type": "",
        "x": 896,
@@ -9426,7 +9467,7 @@
        ]
       },
       {
-       "id": 151,
+       "id": 152,
        "name": "couloir",
        "type": "",
        "x": 64,
@@ -10323,8 +10364,8 @@
    "firstgid": 76,
    "name": "props",
    "tilewidth": 160,
-   "tileheight": 96,
-   "tilecount": 35,
+   "tileheight": 123,
+   "tilecount": 67,
    "columns": 0,
    "margin": 0,
    "spacing": 0,
@@ -10785,6 +10826,422 @@
       {
        "name": "asset",
        "value": "coffee-maker",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 35,
+     "image": "../props/tree-oak.png",
+     "imagewidth": 94,
+     "imageheight": 93,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "tree-oak",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 36,
+     "image": "../props/tree-oak-b.png",
+     "imagewidth": 94,
+     "imageheight": 100,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "tree-oak-b",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 37,
+     "image": "../props/tree-pine.png",
+     "imagewidth": 85,
+     "imageheight": 104,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "tree-pine",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 38,
+     "image": "../props/tree-pine-b.png",
+     "imagewidth": 85,
+     "imageheight": 111,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "tree-pine-b",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 39,
+     "image": "../props/tree-dead.png",
+     "imagewidth": 90,
+     "imageheight": 123,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "tree-dead",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 40,
+     "image": "../props/bush-round.png",
+     "imagewidth": 32,
+     "imageheight": 32,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "bush-round",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 41,
+     "image": "../props/bush-leafy.png",
+     "imagewidth": 32,
+     "imageheight": 31,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "bush-leafy",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 42,
+     "image": "../props/shrub-tall.png",
+     "imagewidth": 29,
+     "imageheight": 57,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "shrub-tall",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 43,
+     "image": "../props/fern.png",
+     "imagewidth": 55,
+     "imageheight": 51,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "fern",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 44,
+     "image": "../props/reeds.png",
+     "imagewidth": 25,
+     "imageheight": 53,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "reeds",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 45,
+     "image": "../props/grass-tuft.png",
+     "imagewidth": 22,
+     "imageheight": 32,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "grass-tuft",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 46,
+     "image": "../props/lily-pad.png",
+     "imagewidth": 26,
+     "imageheight": 16,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "lily-pad",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 47,
+     "image": "../props/rock-grey-big.png",
+     "imagewidth": 64,
+     "imageheight": 91,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "rock-grey-big",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 48,
+     "image": "../props/rock-grey.png",
+     "imagewidth": 50,
+     "imageheight": 62,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "rock-grey",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 49,
+     "image": "../props/rock-flat.png",
+     "imagewidth": 58,
+     "imageheight": 30,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "rock-flat",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 50,
+     "image": "../props/rock-limestone.png",
+     "imagewidth": 50,
+     "imageheight": 62,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "rock-limestone",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 51,
+     "image": "../props/rock-limestone-small.png",
+     "imagewidth": 29,
+     "imageheight": 24,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "rock-limestone-small",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 52,
+     "image": "../props/pebbles.png",
+     "imagewidth": 27,
+     "imageheight": 14,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "pebbles",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 53,
+     "image": "../props/flowers-wild.png",
+     "imagewidth": 39,
+     "imageheight": 27,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "flowers-wild",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 54,
+     "image": "../props/mushrooms.png",
+     "imagewidth": 8,
+     "imageheight": 18,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "mushrooms",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 55,
+     "image": "../props/lamp-post.png",
+     "imagewidth": 18,
+     "imageheight": 80,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "lamp-post",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 56,
+     "image": "../props/outflow-pipe.png",
+     "imagewidth": 26,
+     "imageheight": 66,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "outflow-pipe",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 57,
+     "image": "../props/sign-board.png",
+     "imagewidth": 24,
+     "imageheight": 24,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "sign-board",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 58,
+     "image": "../props/barrel.png",
+     "imagewidth": 28,
+     "imageheight": 37,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "barrel",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 59,
+     "image": "../props/crate.png",
+     "imagewidth": 32,
+     "imageheight": 32,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "crate",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 60,
+     "image": "../props/chest.png",
+     "imagewidth": 32,
+     "imageheight": 32,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "chest",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 61,
+     "image": "../props/bucket.png",
+     "imagewidth": 21,
+     "imageheight": 24,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "bucket",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 62,
+     "image": "../props/copper-ore.png",
+     "imagewidth": 29,
+     "imageheight": 28,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "copper-ore",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 63,
+     "image": "../props/cauldron-tank.png",
+     "imagewidth": 27,
+     "imageheight": 30,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "cauldron-tank",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 64,
+     "image": "../props/smelter.png",
+     "imagewidth": 64,
+     "imageheight": 40,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "smelter",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 65,
+     "image": "../props/slime-puddle.png",
+     "imagewidth": 30,
+     "imageheight": 22,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "slime-puddle",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "id": 66,
+     "image": "../props/cobweb.png",
+     "imagewidth": 23,
+     "imageheight": 23,
+     "properties": [
+      {
+       "name": "asset",
+       "value": "cobweb",
        "type": "string"
       }
      ]

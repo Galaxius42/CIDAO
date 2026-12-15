@@ -231,6 +231,8 @@ const spawns = [
   point('npc-kelvin', 'spawn', 24.5, 16.6),
   // Retour de la réserve (porte du laboratoire)
   point('retour-reserve', 'spawn', 38.5, 4.4, [{ name: 'facing', type: 'string', value: 'down' }]),
+  // Retour de la rivière d'Argent
+  point('depuis-riviere', 'spawn', 22, 36.4, [{ name: 'facing', type: 'string', value: 'up' }]),
 ];
 
 const lights = [
@@ -275,7 +277,13 @@ const zones = [
 ];
 
 /** Objets interactifs du contenu (interactables.json) : le nom du rectangle = identifiant de l'objet. */
-const interactions = [rect('porte-reserve', 'interaction', 38, 2, 1, 1), rect('armoire-reactifs', 'interaction', 40, 3, 2, 1)];
+const interactions = [
+  rect('porte-reserve', 'interaction', 38, 2, 1, 1),
+  rect('armoire-reactifs', 'interaction', 40, 3, 2, 1),
+  // Aventure : avis de mission et chemin de la rivière d'Argent (sortie sud de la cour)
+  rect('tableau-missions', 'interaction', 19, 37, 1, 1),
+  rect('chemin-riviere', 'interaction', 21, 38.4, 2, 0.6),
+];
 
 /* ------------------------------ export ------------------------------ */
 const tileLayer = (id: number, name: LayerName) => ({

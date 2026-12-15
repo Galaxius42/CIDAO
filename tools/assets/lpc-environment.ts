@@ -343,7 +343,7 @@ writeFileSync(path.join(OUT, 'CREDITS-lpc-revised.md'), creditText);
 /* ============================ Registre du pack ============================ */
 
 const chars = JSON.parse(readFileSync(path.join(OUT, 'credits-characters.json'), 'utf8')) as { rows: string[]; layers: Record<string, { authors: string[] }> };
-const CHAR_IDS = ['player', 'npc-ionis', 'npc-leo', 'npc-kelvin', ...Array.from({ length: 6 }, (_, i) => `classmate-${i}`)];
+const CHAR_IDS = ['player', 'npc-ionis', 'npc-leo', 'npc-kelvin', ...Array.from({ length: 6 }, (_, i) => `classmate-${i}`), 'npc-maelle', 'npc-sacha', 'player-hydrologue'];
 const DIRS = ['up', 'left', 'down', 'right'] as const;
 const ANIM_COLS: Record<string, number> = { walk: 9, idle: 2, emote: 3, sit: 3 };
 const animations: Record<string, { frames: number[]; fps: number; repeat: number }> = {};

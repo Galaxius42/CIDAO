@@ -276,6 +276,93 @@
           "gold"
         ]
       ]
+    },
+    "player-hydrologue": {
+      "body": "teen",
+      "skin": "light",
+      "layers": [
+        [
+          "feet/boots/feet_boots_basic.json",
+          "brown"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "charcoal"
+        ],
+        [
+          "torso/shirts/longsleeve/torso_clothes_longsleeve2_buttoned.json",
+          "white"
+        ],
+        [
+          "torso/aprons/torso_aprons_overalls.json",
+          "teal"
+        ],
+        [
+          "head/heads/human/heads_human_male.json"
+        ],
+        [
+          "hair/short/hair_bedhead.json",
+          "dark_brown"
+        ]
+      ]
+    },
+    "npc-maelle": {
+      "body": "female",
+      "skin": "bronze",
+      "layers": [
+        [
+          "feet/boots/feet_boots_basic.json",
+          "black"
+        ],
+        [
+          "legs/pants/legs_pants.json",
+          "forest"
+        ],
+        [
+          "torso/shirts/longsleeve/torso_clothes_longsleeve2_polo.json",
+          "forest"
+        ],
+        [
+          "torso/aprons/torso_aprons_overalls.json",
+          "brown"
+        ],
+        [
+          "head/heads/human/heads_human_female.json"
+        ],
+        [
+          "hair/braids/hair_bangs_bun.json",
+          "black"
+        ]
+      ]
+    },
+    "npc-sacha": {
+      "body": "teen",
+      "skin": "light",
+      "layers": [
+        [
+          "feet/boots/feet_boots_basic.json",
+          "brown"
+        ],
+        [
+          "legs/shorts/legs_shorts.json",
+          "navy"
+        ],
+        [
+          "torso/shirts/shortsleeve/torso_clothes_tshirt.json",
+          "lavender"
+        ],
+        [
+          "head/heads/human/heads_human_male.json"
+        ],
+        [
+          "hair/short/hair_bedhead.json",
+          "white"
+        ],
+        [
+          "headwear/accessories/glasses/facial_glasses_round.json",
+          "silver"
+        ]
+      ]
     }
   }
 }

@@ -159,6 +159,8 @@ const spawns = [
   point('npc-kelvin', 27.5, 18.4),
   // Retour de la réserve (porte du laboratoire)
   point('retour-reserve', 34.5, 6.4, [pr('facing', 'down')]),
+  // Retour de la rivière d'Argent
+  point('depuis-riviere', 19.5, 20.4, [pr('facing', 'up')]),
 ];
 const lightsObjs = [
   // Lumière du jour par les fenêtres (couleur selon la pièce)
@@ -185,6 +187,9 @@ const interactions = [
   // Objets interactifs du contenu (interactables.json) : le nom de l'objet = identifiant.
   area('porte-reserve', 34, 4, 1, 1),
   area('armoire-reactifs', 36, 4, 1, 2),
+  // Aventure : avis de mission et sortie vers la rivière d'Argent (bas du couloir)
+  area('tableau-missions', 16, 21.2, 1, 0.8),
+  area('chemin-riviere', 18.5, 21.3, 2, 0.7),
 ];
 const effects = [
   ...['bibliotheque', 'grand-hall', 'laboratoire'].map((id) => {
