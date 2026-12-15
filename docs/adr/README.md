@@ -20,3 +20,4 @@ version majeure, changement de format de contenu) ajoute un fichier numéroté i
 | [0013](0013-edition-du-monde-dans-le-studio.md) | Édition du monde dans le studio : personnages, quêtes, placement sur les cartes |
 | [0014](0014-cartes-multiples-et-objets-interactifs.md) | Cartes multiples, portes et objets interactifs (calque Interactions, état en drapeaux) |
 | [0015](0015-editeur-de-carte-du-studio.md) | Éditeur de carte du studio : placement à la souris, objets interactifs sans JSON |
+| [0016](0016-mode-aventure.md) | Mode Aventure : inventaire, recettes sur les mini-jeux existants, rencontres-énigmes, LPC par défaut |

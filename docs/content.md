@@ -174,6 +174,44 @@ effets) et la présence de chaque rectangle et de chaque point d'arrivée sur to
 Captures (test e2e `interactions.spec.ts`) : `docs/images/interactions/` — porte verrouillée, réserve,
 porte du stockage ouverte, fiche lue, réserve en rendu classique.
 
+### Mode Aventure
+
+Fichiers du dossier `aventure/` du pack, déclarés dans `pack.json` (`items`, `recipes`, `codex`,
+`campaign`, `encounters`, `cosmetics`). Conception : [`game-design.md`](game-design.md) ; univers :
+[`lore.md`](lore.md) ; décision : ADR 0016. Pas encore d'éditeur dans le studio : JSON validé par
+`pnpm content:validate` et par le serveur.
+
+| Fichier | Contenu | Champs principaux |
+| --- | --- | --- |
+| `items.json` | objets | `id`, `name`, `description`, `category` (ressource, mineral, vegetal, echantillon, substance, materiel, outil, composant, quete, document, collection), `icon` (emoji), `rarity`, `stack`, `key` (objet-clé), `science[]`, `fiction`, `origin` |
+| `recipes.json` | fabrication et analyses | `id`, `name`, `kind` (fabrication, analyse, reparation, separation, preparation), `station`, `inputs[{item,count,keep}]`, `tools[]`, `requires` (condition), `activity {minigame,target}`, `outputs[]`, `effects[]`, `discover[]`, `science`, `safety`, `once` |
+| `codex.json` | carnet scientifique | `id`, `category`, `title`, `icon`, `summary`, `body`, `status` (`valide`, `a-verifier`, `fiction`), `element` |
+| `campaign.json` | campagne | `title`, `level`, `summary`, `chapters[{id,title,summary,quests[],unlock,regions[]}]`, `ending` |
+| `encounters.json` | rencontres-énigmes | `id`, `title`, `intro`, `gauge`, `phases[{id,title,text,hint,solve,success}]`, `outro`, `rewards[]` ; `solve` = `choice` (options avec `correct` et `feedback`), `item` (`item`, `consume`) ou `minigame` (`minigame`, `target`) |
+| `cosmetics.json` | tenues | `id`, `name`, `description`, `sprite` (personnage du pack d'art) |
+
+Objets interactifs propres à l'aventure (`interactables.json`) :
+
+- `resource` + `gather: { item, count, tool?, renew? }` — collecte ; sans `renew`, le gisement s'épuise.
+- `station` + `station: "<id>"` — ouvre la station (recettes dont `station` vaut cet identifiant).
+- `encounter` + `encounter: "<id>"` — lance (ou reprend) la rencontre ; masqué une fois réussie.
+
+Effets ajoutés : `giveItem`, `takeItem`, `discover`, `unlockCosmetic`, `openStation`, `startEncounter`,
+`startQuest`. Conditions ajoutées : `hasItem`, `discovered`, `recipeDone`, `encounterDone`.
+Déclencheurs d'objectifs ajoutés : `item` (posséder N objets), `craft`, `discover`, `encounter` ; ils se
+valident aussi d'eux-mêmes si l'état est déjà atteint. Une recette avec `activity` ouvre le mini-jeu
+indiqué sur la seule cible `target` ; sa réussite réalise la recette (pas d'XP de mini-jeu en double :
+`completionXp: 0` pour les mini-jeux dédiés).
+
+**Cartes réservées à un pack d'art** : `maps[]` accepte `art: "lpc"` sans `file` ; la carte n'existe
+alors que dans ce pack (générée par `pnpm map:benchmark` : `riviere-argent`, `complexe`). En style
+classique, la porte qui y mène affiche un avis. Les personnages de ces cartes n'ont besoin d'apparence
+que dans ce pack.
+
+**Astuce** : une étape validée par un dialogue (« parler à X » suivi d'un choix) se règle par un effet
+`completeObjective` dans le nœud de dialogue plutôt que par un déclencheur `talk` (qui se valide dès
+l'ouverture du dialogue).
+
 ### Art
 
 `pnpm art:generate` régénère le tileset et les sprites. Un PNG d'artiste peut remplacer un PNG généré à

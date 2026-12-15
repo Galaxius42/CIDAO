@@ -2,7 +2,7 @@
 
 ## Périmètre volontairement réduit (première livraison)
 
-- **Un seul pack, deux cartes** (l'Académie et la réserve de chimie), trois quêtes, six mini-jeux (construction d'atomes,
+- **Un seul pack, quatre cartes** (l'Académie, la réserve de chimie et, en style LPC, la rivière d'Argent et le complexe), six quêtes, six mini-jeux (construction d'atomes,
   équilibrage d'équations, changements d'état, tableau périodique, tests d'ions, pH). Le programme
   complet n'est pas couvert.
 - **Mode classe en direct** volontairement simple : réactions prédéfinies, pas de discussion ni
@@ -65,8 +65,9 @@
 
 ## Refonte graphique v2 (Art Benchmark)
 
-- Le pack `lpc` n'est pas encore le défaut (`?art=lpc` ou réglage « Style graphique ») : à valider.
-- Une seule carte en couches (académie). Pas de portes animées ni de montants de porte.
+- Le pack `lpc` est le style par défaut depuis le mode Aventure ; `?art=classic` ou le réglage « Style
+  graphique » ramène l'ancien rendu (la rivière et le complexe n'existent qu'en LPC).
+- Cartes en couches : académie, réserve, rivière d'Argent, complexe. Pas de portes animées ni de montants de porte.
 - Laboratoire sans matériel de chimie dédié (hotte, verrerie variée, tableau périodique) ; le robot
   Bécher garde son sprite 16 px agrandi ×2 par repli. Voir la liste d'achats (`docs/asset-pipeline.md`).
 - Sons synthétiques provisoires ; aucune musique (le bus existe).
@@ -90,3 +91,18 @@
    courbe de changement d'état (température en fonction du temps), pH-mètre et titrages au lycée.
 4. Éditeur de quêtes nodal (React Flow) et prévisualisation du dialogue dans le studio.
 5. Nouvelles zones et cartes, art final.
+
+## Mode Aventure
+
+- **Un seul chapitre jouable** (« Le mystère de la rivière d'Argent ») de la campagne « L'équilibre
+  brisé » ; les chapitres suivants sont annoncés mais pas écrits.
+- **Pas d'éditeur studio** pour objets, recettes, carnet, rencontres, campagne et tenues : édition du
+  JSON (validé). Les objets `resource`, `station`, `encounter` se placent dans l'éditeur de carte mais
+  leurs réglages propres (`gather`, `station`, `encounter`) se renseignent dans le JSON.
+- Fiches scientifiques du carnet au statut « à vérifier » : relecture enseignante à faire.
+- Recettes à ingrédients fixes (pas d'artisanat libre ni d'expérimentation ouverte), pas de commerce,
+  pas d'objets équipables autres que les tenues, pas d'aventure à plusieurs.
+- Rencontres linéaires (phases dans l'ordre) ; la jauge est narrative, sans échec définitif.
+- Rivière et complexe réservés au style LPC (pas de version 16 px).
+- Les notifications peuvent recouvrir le haut d'un atelier ouvert depuis une station ; la porte ouverte
+  de l'académie (LPC) ressemble à un montant ; l'avis des missions est une simple plaque.
